@@ -24,7 +24,7 @@
         --gold: #efc33a;
         --cream: #f8f7f2;
         --muted: #466267;
-        --header-h: 76px;
+        --header-h: 100px;
     }
 
     html {
@@ -92,10 +92,24 @@
     .faq details p { margin: 12px 0 0; line-height: 1.7; color: var(--muted); }
 
     /* Fixed header with a constant height; only the shadow changes on scroll (see .is-scrolled in app.js) */
-    .site-header { position: fixed; inset: 0 0 auto; height: var(--header-h); background: #fff; border-bottom: 1px solid #e3eae5; transition: box-shadow 0.25s; }
+    .site-header { position: fixed; inset: 0 0 auto; height: var(--header-h); background: #fff; border-bottom: 1px solid #e3eae5; transition: box-shadow 0.25s, background-color 0.25s, border-color 0.25s; }
     .site-header .header-bar { height: 100%; }
-    .header-logo { display: block; height: 52px; width: auto; }
+    .header-logo { display: block; height: 84px; width: auto; }
     .site-header.is-scrolled { box-shadow: 0 6px 24px #123c4214; }
+
+    /* Transparent header over the hero; turns white once scrolled or with the mobile menu open.
+       To go back to the always-white header, delete this block and the 'menu-open' line in app.js. */
+    .site-shell { padding-top: 0; }
+    .home-hero-content, .page-hero-content { margin-top: var(--header-h); }
+    .site-header:not(.is-scrolled):not(.menu-open) { background: transparent; border-bottom-color: transparent; }
+    .site-header:not(.is-scrolled):not(.menu-open) .nav-link,
+    .site-header:not(.is-scrolled):not(.menu-open) .dropdown-toggle,
+    .site-header:not(.is-scrolled):not(.menu-open) #menu-toggle { color: #fff; }
+    .site-header:not(.is-scrolled):not(.menu-open) .nav-link:hover { color: #fff; background: #ffffff1f; }
+    .site-header:not(.is-scrolled):not(.menu-open) .nav-link[aria-current='page'] { color: var(--gold); }
+    .site-header:not(.is-scrolled):not(.menu-open) #menu-toggle { border-color: #ffffff59; }
+    .site-header:not(.is-scrolled):not(.menu-open) #menu-toggle:hover { background: #ffffff1f; }
+
 
     .nav-link {
         position: relative;
@@ -165,16 +179,19 @@
     .offer-list a::after { content: '→'; color: var(--teal); }
     .offer-list a:hover { color: var(--teal); padding-left: 6px; }
 
-    .site-footer { background: #fff; border-top: 4px solid var(--teal); }
-    .footer-logo { display: block; height: 64px; width: auto; }
-    .footer-heading { margin-bottom: 16px; color: var(--ink); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
-    .footer-link { color: var(--muted); font-size: 0.95rem; text-decoration: none; transition: color 0.2s; }
-    .footer-contact { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); }
-    .footer-contact svg { flex-shrink: 0; margin-top: 2px; color: var(--teal); }
-    .site-footer .social-icon { width: 38px; height: 38px; border-radius: 10px; color: var(--ink); transition: background-color 0.2s, color 0.2s; }
-    .site-footer .social-icon:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .site-footer { background: var(--ink); border-top: 4px solid var(--gold); color: #d3e2df; }
+    /* The logo JPG has a white background, so it sits on a white card */
+    .footer-logo { display: block; height: 64px; width: auto; padding: 6px 10px; border-radius: 10px; background: #fff; box-sizing: content-box; }
+    .site-footer .body-copy { color: #c3d6d2; }
+    .footer-heading { margin-bottom: 16px; color: var(--gold); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .footer-link { color: #d3e2df; font-size: 0.95rem; text-decoration: none; transition: color 0.2s; }
+    .footer-contact { display: flex; align-items: flex-start; gap: 10px; color: #d3e2df; }
+    .footer-contact svg { flex-shrink: 0; margin-top: 2px; color: var(--gold); }
+    .site-footer .social-icon { width: 38px; height: 38px; border-radius: 10px; border-color: #ffffff33; background: #ffffff14; color: #fff; transition: background-color 0.2s, color 0.2s; }
+    .site-footer .social-icon:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
     .site-footer .social-icon svg { width: 18px; height: 18px; }
-    .footer-link:hover { color: var(--teal); }
+    .footer-link:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid #ffffff26; color: #a9c2be; }
 
     @media (prefers-reduced-motion: reduce) {
         .site-header, .site-header *, .site-header *::after { transition: none !important; }
@@ -232,19 +249,15 @@
     .home-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .home-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #123c42e6 0%, #123c42b3 50%, #123c4240 100%); }
     .home-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
-    .home-hero-content { position: relative; z-index: 2; padding-top: 40px; padding-bottom: 120px; }
+    .home-hero-content { position: relative; z-index: 2; padding-top: 110px; padding-bottom: 60px; }
     .home-hero-content h1 { line-height: 1.08; }
-    .home-hero-toggle { position: absolute; left: clamp(20px, 4vw, 48px); bottom: 24px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid #ffffff59; border-radius: 50%; background: #123c4266; color: #fff; transition: background-color 0.2s; }
-    .home-hero-toggle:hover { background: #123c42cc; }
-    .home-hero-toggle .icon-play, .home-hero-toggle.is-paused .icon-pause { display: none; }
-    .home-hero-toggle.is-paused .icon-play { display: block; }
     .rise { animation: rise 0.65s both; }
 
     @media (max-width: 767px) {
         .form-grid { grid-template-columns: 1fr; }
         .wide { grid-column: auto; }
-        :root { --header-h: 64px; }
-        .header-logo { height: 42px; }
+        :root { --header-h: 80px; }
+        .header-logo { height: 64px; }
         .home-hero { min-height: 520px; }
         .home-hero::before { background: #123c42cc; }
         .whatsapp-float-icon { width: 52px; height: 52px; }

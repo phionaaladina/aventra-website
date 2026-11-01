@@ -12,6 +12,7 @@ function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     toggle.innerHTML = open ? ICONS.close : ICONS.menu;
+    document.getElementById('site-header').classList.toggle('menu-open', open);
 }
 
 toggle.addEventListener('click', () => setMenu(menu.hidden));
@@ -53,20 +54,9 @@ const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 2
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// Home hero video: pause/play button, and start paused for reduced-motion users
+// Home hero video: stays paused for reduced-motion users
 const heroVideo = document.querySelector('.home-hero-video');
-const heroToggle = document.getElementById('hero-video-toggle');
-
-if (heroVideo) {
-    const setPlaying = (playing) => {
-        if (playing) heroVideo.play().catch(() => {});
-        else heroVideo.pause();
-        heroToggle.classList.toggle('is-paused', !playing);
-        heroToggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
-    };
-    heroToggle.addEventListener('click', () => setPlaying(heroVideo.paused));
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);
-}
+if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroVideo.pause();
 
 // Thin progress bar under the header showing how far down the page you are
 const progress = document.querySelector('.scroll-progress');

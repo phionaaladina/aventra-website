@@ -41,14 +41,14 @@
         </div>
     </div>
 
-    <div class="border-t border-[#e3eae5]">
-        <div class="wrap flex flex-col sm:flex-row items-center justify-between gap-3 py-5 text-[0.875rem] text-muted">
+    <div class="footer-bottom">
+        <div class="wrap flex flex-col sm:flex-row items-center justify-between gap-3 py-5 text-[0.875rem]">
             <p>&copy; {{ date('Y') }} Aventra International Agency Ltd. All rights reserved.</p>
             <div class="flex items-center gap-5">
                 <a class="footer-link" href="{{ route('about') }}">About</a>
                 <a class="footer-link" href="{{ route('faqs') }}">FAQs</a>
                 <a class="footer-link" href="{{ route('contact') }}">Contact</a>
-                <a class="footer-link font-bold text-teal" href="#top">Back to top ↑</a>
+                <a class="footer-link font-bold text-gold" href="#top">Back to top ↑</a>
             </div>
         </div>
     </div>
