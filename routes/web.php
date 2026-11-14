@@ -5,10 +5,15 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 Route::view('/about', 'about')->name('about');
-Route::view('/programs', 'programs')->name('programs');
 Route::view('/services', 'services')->name('services');
+Route::view('/tour-packages', 'tours')->name('tours');
+Route::view('/safaris', 'safaris')->name('safaris');
+Route::view('/study-abroad', 'study-abroad')->name('study-abroad');
 Route::view('/faqs', 'faqs')->name('faqs');
 Route::view('/contact', 'contact')->name('contact');
+
+// The old Programs page was split between Study Abroad and Our Services
+Route::permanentRedirect('/programs', '/study-abroad')->name('programs');
 
 Route::post('/enquiries', [EnquiryController::class, 'store'])
     ->middleware('throttle:10,1')

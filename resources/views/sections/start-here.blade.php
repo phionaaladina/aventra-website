@@ -9,7 +9,7 @@
                 <div class="p-7">
                     <h3 class="display mb-3 leading-[normal] text-ink font-heading font-semibold text-[1.1875rem]">Study Abroad</h3>
                     <p class="body-copy mb-5 leading-[normal] text-muted font-normal text-[1rem]">Explore courses, admissions, scholarships and practical preparation for international study.</p>
-                    <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('programs') }}#study-abroad">Explore Study Abroad</a>
+                    <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('study-abroad') }}#study">Explore Study Abroad</a>
                 </div>
             </article>
             <article class="card">
@@ -22,9 +22,9 @@
             </article>
         </div>
         <div class="grid sm:grid-cols-3 gap-4 mt-6">
-            <a href="{{ route('programs') }}#agriculture" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">Agriculture Paid Internships →</span></a>
-            <a href="{{ route('programs') }}#careers" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">International Career Opportunities →</span></a>
-            <a href="{{ route('services') }}#packages" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">Safaris &amp; Tour Packages →</span></a>
+            <a href="{{ route('services') }}#agriculture" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">Agriculture Paid Internships →</span></a>
+            <a href="{{ route('services') }}#careers" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">International Career Opportunities →</span></a>
+            <a href="{{ route('tours') }}" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">Tour Packages &amp; Safaris →</span></a>
         </div>
     </div>
 </section>

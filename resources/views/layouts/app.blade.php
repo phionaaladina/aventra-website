@@ -28,5 +28,7 @@
 
         @include('partials.whatsapp-float')
     </div>
+
+    @include('partials.enquiry-modals')
 </body>
 </html>

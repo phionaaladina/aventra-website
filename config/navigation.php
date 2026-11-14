@@ -1,19 +1,43 @@
 <?php
 
-// Sub-pages listed in the header dropdowns and footer: anchor => [title, description]
+/*
+|--------------------------------------------------------------------------
+| Site navigation
+|--------------------------------------------------------------------------
+|
+| 'main' is the header menu, in order. An item with 'children' gets a
+| dropdown; each child links to an anchor on a page.
+|
+*/
+
 return [
-    'programs' => [
-        'study-abroad' => ['Study Abroad', 'Admissions, scholarships and visa guidance'],
-        'china-scholarships' => ['China Scholarships', 'Ongoing opportunities with no fixed deadline'],
-        'agriculture' => ['Agriculture Internships', 'Paid farm internships in Europe'],
-        'ielts' => ['IELTS', 'Coaching and test scheduling support'],
-        'careers' => ['International Careers', 'Work opportunities across six sectors'],
+    'main' => [
+        ['route' => 'home', 'label' => 'Home'],
+        ['route' => 'services', 'label' => 'Our Services', 'children' => [
+            ['route' => 'services', 'anchor' => 'air-ticketing', 'title' => 'Air Ticketing', 'description' => 'Flights, reservations and changes'],
+            ['route' => 'services', 'anchor' => 'visas', 'title' => 'Visa Assistance', 'description' => 'Documentation and application support'],
+            ['route' => 'services', 'anchor' => 'hotels', 'title' => 'Hotels & Accommodation', 'description' => 'Hotel bookings for your stay abroad'],
+            ['route' => 'services', 'anchor' => 'insurance', 'title' => 'Travel Insurance', 'description' => 'Cover for your journey abroad'],
+            ['route' => 'services', 'anchor' => 'agriculture', 'title' => 'Agriculture Internships', 'description' => 'Paid farm internships in Europe'],
+            ['route' => 'services', 'anchor' => 'careers', 'title' => 'International Careers', 'description' => 'Work opportunities across six sectors'],
+        ]],
+        ['route' => 'tours', 'label' => 'Tour Packages'],
+        ['route' => 'safaris', 'label' => 'Safaris'],
+        ['route' => 'study-abroad', 'label' => 'Study Abroad', 'children' => [
+            ['route' => 'study-abroad', 'anchor' => 'study', 'title' => 'Study Abroad', 'description' => 'Admissions, scholarships and visa guidance'],
+            ['route' => 'study-abroad', 'anchor' => 'china-scholarships', 'title' => 'China Scholarships', 'description' => 'Ongoing opportunities with no fixed deadline'],
+            ['route' => 'study-abroad', 'anchor' => 'ielts', 'title' => 'IELTS', 'description' => 'Coaching and test scheduling support'],
+        ]],
+        ['route' => 'about', 'label' => 'About Us'],
+        ['route' => 'contact', 'label' => 'Contact'],
     ],
-    'services' => [
-        'air-ticketing' => ['Air Ticketing', 'Flights, reservations and changes'],
-        'visas' => ['Visa Assistance', 'Documentation and application support'],
-        'hotels' => ['Hotels & Accommodation', 'Hotel bookings for your stay abroad'],
-        'packages' => ['Safaris & Tour Packages', 'Uganda safaris and holiday destinations'],
-        'insurance' => ['Travel Insurance', 'Cover for your journey abroad'],
+
+    /*
+    | Company email addresses shown in the footer and on the contact page.
+    */
+    'emails' => [
+        'info@aventraug.com' => 'General enquiries',
+        'sales@aventraug.com' => 'Sales enquiries',
+        'christine@aventraug.com' => 'Christine',
     ],
 ];

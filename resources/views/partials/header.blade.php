@@ -1,13 +1,8 @@
 @php
-    $navItems = [
-        'home' => 'Home',
-        'about' => 'About Us',
-        'programs' => 'Programs',
-        'services' => 'Services',
-        'faqs' => 'FAQs',
-    ];
-
-    $dropdowns = config('navigation');
+    // The last item (Contact) is shown as the call-to-action button
+    $navItems = config('navigation.main');
+    $cta = array_pop($navItems);
+    $childUrl = fn (array $child): string => route($child['route']).'#'.$child['anchor'];
 @endphp
 <header id="site-header" class="site-header z-40">
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -15,64 +10,66 @@
         <a href="{{ route('home') }}" aria-label="Aventra home" class="shrink-0">
             <img class="header-logo" width="514" height="317" loading="eager" alt="Official Aventra International Agency Ltd logo, with teal aircraft and teal and gold swooshes" src="{{ asset('images/logo-header-transparent.png') }}">
         </a>
-        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-8 whitespace-nowrap">
-            <ul class="flex items-center gap-1">
-                @foreach ($navItems as $route => $label)
-                    @if (isset($dropdowns[$route]))
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-6 whitespace-nowrap">
+            <ul class="flex items-center gap-0.5">
+                @foreach ($navItems as $item)
+                    @php($current = request()->routeIs($item['route']))
+                    @isset($item['children'])
                         <li class="has-dropdown">
                             <div class="flex items-center">
-                                <a class="nav-link pr-1" href="{{ route($route) }}" @if (request()->routeIs($route)) aria-current="page" @endif>{{ $label }}</a>
-                                <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="{{ $route }}-menu" aria-label="Show {{ strtolower($label) }}">
+                                <a class="nav-link pr-1" href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a>
+                                <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="{{ $item['route'] }}-menu" aria-label="Show {{ strtolower($item['label']) }} menu">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                                 </button>
                             </div>
-                            <div id="{{ $route }}-menu" class="dropdown">
+                            <div id="{{ $item['route'] }}-menu" class="dropdown">
                                 <ul class="dropdown-panel">
-                                    @foreach ($dropdowns[$route] as $anchor => [$title, $description])
+                                    @foreach ($item['children'] as $child)
                                         <li>
-                                            <a class="dropdown-link" href="{{ route($route) }}#{{ $anchor }}">
-                                                <span class="dropdown-title">{{ $title }}</span>
-                                                <span class="dropdown-desc">{{ $description }}</span>
+                                            <a class="dropdown-link" href="{{ $childUrl($child) }}">
+                                                <span class="dropdown-title">{{ $child['title'] }}</span>
+                                                <span class="dropdown-desc">{{ $child['description'] }}</span>
                                             </a>
                                         </li>
                                     @endforeach
-                                    <li><a class="dropdown-all" href="{{ route($route) }}">View all {{ strtolower($label) }} →</a></li>
+                                    <li><a class="dropdown-all" href="{{ route($item['route']) }}">View all {{ strtolower($item['label']) }} →</a></li>
                                 </ul>
                             </div>
                         </li>
                     @else
-                        <li><a class="nav-link" href="{{ route($route) }}" @if (request()->routeIs($route)) aria-current="page" @endif>{{ $label }}</a></li>
-                    @endif
+                        <li><a class="nav-link" href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a></li>
+                    @endisset
                 @endforeach
             </ul>
-            <a class="btn nav-cta bg-sun hover:bg-gold leading-[normal] text-white font-bold" href="{{ route('contact') }}" @if (request()->routeIs('contact')) aria-current="page" @endif>
-                Contact Us
+            <a class="btn nav-cta bg-sun hover:bg-gold leading-[normal] text-white font-bold" href="{{ route($cta['route']) }}" @if (request()->routeIs($cta['route'])) aria-current="page" @endif>
+                {{ $cta['label'] }}
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
         </nav>
-        <button id="menu-toggle" type="button" class="lg:hidden rounded-xl border border-[#cbdad5] p-3 shrink-0 text-ink transition-colors hover:bg-mist" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" class="lucide lucide-menu"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button>
+        <button id="menu-toggle" type="button" class="xl:hidden rounded-xl border border-[#cbdad5] p-3 shrink-0 text-ink transition-colors hover:bg-mist" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
     </div>
-    <nav id="mobile-nav" aria-label="Mobile navigation" class="lg:hidden border-t border-[#e3eae5] bg-white" hidden="">
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="xl:hidden border-t border-[#e3eae5] bg-white" hidden="">
         <div class="wrap grid gap-1 py-4">
-            @foreach ($navItems as $route => $label)
-                @if (isset($dropdowns[$route]))
+            @foreach ($navItems as $item)
+                @php($current = request()->routeIs($item['route']))
+                @isset($item['children'])
                     <details class="mobile-group">
-                        <summary class="mobile-link" @if (request()->routeIs($route)) aria-current="page" @endif>
-                            {{ $label }}
+                        <summary class="mobile-link" @if ($current) aria-current="page" @endif>
+                            {{ $item['label'] }}
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                         </summary>
                         <div class="grid pl-4 pb-2">
-                            <a class="mobile-sublink font-bold" href="{{ route($route) }}">All {{ strtolower($label) }}</a>
-                            @foreach ($dropdowns[$route] as $anchor => [$title])
-                                <a class="mobile-sublink" href="{{ route($route) }}#{{ $anchor }}">{{ $title }}</a>
+                            <a class="mobile-sublink font-bold" href="{{ route($item['route']) }}">All {{ strtolower($item['label']) }}</a>
+                            @foreach ($item['children'] as $child)
+                                <a class="mobile-sublink" href="{{ $childUrl($child) }}">{{ $child['title'] }}</a>
                             @endforeach
                         </div>
                     </details>
                 @else
-                    <a class="mobile-link" href="{{ route($route) }}" @if (request()->routeIs($route)) aria-current="page" @endif>{{ $label }}</a>
-                @endif
+                    <a class="mobile-link" href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a>
+                @endisset
             @endforeach
-            <a class="btn nav-cta bg-sun hover:bg-gold mt-3 leading-[normal] text-white font-bold text-[1rem]" href="{{ route('contact') }}">Contact Us</a>
+            <a class="btn nav-cta bg-sun hover:bg-gold mt-3 leading-[normal] text-white font-bold text-[1rem]" href="{{ route($cta['route']) }}">{{ $cta['label'] }}</a>
         </div>
     </nav>
 </header>
