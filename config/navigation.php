@@ -17,6 +17,7 @@ return [
             ['route' => 'services', 'anchor' => 'air-ticketing', 'title' => 'Air Ticketing', 'description' => 'Flights, reservations and changes'],
             ['route' => 'services', 'anchor' => 'visas', 'title' => 'Visa Assistance', 'description' => 'Documentation and application support'],
             ['route' => 'services', 'anchor' => 'hotels', 'title' => 'Hotels & Accommodation', 'description' => 'Hotel bookings for your stay abroad'],
+            ['route' => 'services', 'anchor' => 'airport-transfers', 'title' => 'Airport Transfers', 'description' => 'Pick-ups, drop-offs and hotel transport'],
             ['route' => 'services', 'anchor' => 'insurance', 'title' => 'Travel Insurance', 'description' => 'Cover for your journey abroad'],
             ['route' => 'services', 'anchor' => 'agriculture', 'title' => 'Agriculture Internships', 'description' => 'Paid farm internships in Europe'],
             ['route' => 'services', 'anchor' => 'careers', 'title' => 'International Careers', 'description' => 'Work opportunities across six sectors'],

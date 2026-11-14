@@ -197,6 +197,7 @@ export const AIRPORTS = AIRPORT_DATA.trim()
 // Featured tours and safaris shown first in the trip form
 export const FEATURED_TRIPS = [
     'Zanzibar',
+    'Uganda Holidays',
     'Dubai',
     'Maldives',
     'Seychelles',
@@ -204,10 +205,14 @@ export const FEATURED_TRIPS = [
     'Egypt',
     'Mauritius',
     'Georgia',
-    'Murchison Falls, Uganda',
-    'Queen Elizabeth National Park, Uganda',
-    'Bwindi Impenetrable National Park, Uganda',
-    'Masai Mara National Reserve, Kenya',
+    'Namugongo Martyrs Shrine',
+    'Mecca and Medina',
+    'Jerusalem and Bethlehem',
+    'Murchison Falls National Park',
+    'Queen Elizabeth National Park',
+    'Bwindi Impenetrable National Park',
+    'Pian Upe Wildlife Reserve',
+    'Masai Mara, Kenya',
     'Rwanda Wildlife Safaris',
 ];
 

@@ -2,9 +2,12 @@
 
 @section('content')
     @include('sections.home')
-    @include('sections.start-here')
+    @include('sections.home-strip')
+    @include('sections.home-about')
     @include('sections.highlights')
+    @include('sections.home-services')
     @include('sections.airlines')
-    @include('sections.how-we-work')
+    @include('sections.home-trips')
+    @include('sections.home-more')
     @include('sections.cta')
 @endsection

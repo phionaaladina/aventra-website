@@ -6,6 +6,7 @@
         'study' => ['Study Abroad Enquiry', 'Tell us where and what you would like to study and we will guide you through admissions and scholarships.'],
         'trip' => ['Check Availability & Get a Quote', 'Share your dates and group size. We will check options and send a quotation; this form does not book or reserve travel.'],
         'hotel' => ['Hotel Enquiry', 'Tell us where and when you need to stay. Rates and availability are confirmed individually.'],
+        'transfer' => ['Airport Transfer Enquiry', 'Arrange airport pick-ups, drop-offs and airport-to-hotel transport. Vehicles and prices are confirmed on enquiry.'],
         'general' => ['Send an Enquiry', 'Tell us what you would like to explore and Aventra will help you understand the next practical step.'],
     ];
 @endphp

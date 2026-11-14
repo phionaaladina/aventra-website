@@ -2,13 +2,15 @@
     <div class="wrap">
         <div class="grid lg:grid-cols-2 gap-10 items-center mb-10">
             <div class="image-frame h-[340px] lg:h-[510px]">
-                <img loading="eager" alt="Professionals discussing plans in a modern office" src="{{ asset('images/professionals-discussing-plans-in-a-modern-office.jpg') }}">
+                <img loading="eager" alt="Aventra consultant shaking hands with a client" src="{{ asset('images/professionals-discussing-plans-in-a-modern-office.jpg') }}">
             </div>
             <div>
-                <p class="eyebrow mb-3 leading-[normal] text-teal font-normal text-[1.5625rem]">About us</p>
-                <h2 class="display mb-5 leading-[normal] text-ink font-heading font-semibold text-[1.6875rem]">Opportunity begins with good guidance.</h2>
-                <p class="body-copy mb-4 leading-[normal] text-muted font-normal text-[1rem]">Aventra International Agency Ltd is an Ugandan based education, travel and career consultancy dedicated to helping people access international opportunities. We provide guidance and support for university admissions, scholarships, international career opportunities, agricultural paid internships, visa application assistance and travel arrangements.</p>
-                <p class="body-copy leading-[normal] text-muted font-normal text-[1rem]">We support clients from their initial consultation through the relevant application, preparation, booking or placement process. We believe that a person’s background should never limit their future. Through personalised guidance, transparency and professional support, we help students, professionals and travellers pursue opportunities beyond borders.</p>
+                <p class="eyebrow mb-3">About us</p>
+                <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem]">About Aventra</h2>
+                <p class="body-copy mb-4 text-[1rem]">Aventra International Agency Ltd is a Uganda-based international travel and tourism agency serving individuals, families, groups and organisations.</p>
+                <p class="body-copy mb-4 text-[1rem]">Our approach combines personalised guidance, transparency and dependable support across travel, education and career enquiries.</p>
+                <p class="body-copy mb-7 text-[1rem]">From air ticketing, visas, hotels and airport transfers to tour packages, safaris, study abroad and international careers, we support clients from their first consultation through the relevant application, preparation or booking process.</p>
+                <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('contact') }}">Talk to Aventra</a>
             </div>
         </div>
         <div class="grid md:grid-cols-2 gap-5">

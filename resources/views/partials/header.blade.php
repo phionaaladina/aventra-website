@@ -3,6 +3,20 @@
     $navItems = config('navigation.main');
     $cta = array_pop($navItems);
     $childUrl = fn (array $child): string => route($child['route']).'#'.$child['anchor'];
+
+    // Dropdown icons (Lucide paths), keyed by the child's anchor
+    $dropdownIcons = [
+        'air-ticketing' => '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+        'visas' => '<rect width="16" height="20" x="4" y="2" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',
+        'hotels' => '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+        'airport-transfers' => '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+        'insurance' =>'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        'agriculture' => '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+        'careers' => '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+        'study' => '<path d="M21.42 10.92a1 1 0 0 0-.02-1.84l-8.57-3.9a2 2 0 0 0-1.66 0l-8.57 3.9a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+        'china-scholarships' => '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+        'ielts' => '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    ];
 @endphp
 <header id="site-header" class="site-header z-40">
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -22,18 +36,28 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                                 </button>
                             </div>
-                            <div id="{{ $item['route'] }}-menu" class="dropdown">
-                                <ul class="dropdown-panel">
-                                    @foreach ($item['children'] as $child)
-                                        <li>
-                                            <a class="dropdown-link" href="{{ $childUrl($child) }}">
-                                                <span class="dropdown-title">{{ $child['title'] }}</span>
-                                                <span class="dropdown-desc">{{ $child['description'] }}</span>
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                    <li><a class="dropdown-all" href="{{ route($item['route']) }}">View all {{ strtolower($item['label']) }} →</a></li>
-                                </ul>
+                            <div id="{{ $item['route'] }}-menu" class="dropdown @if (count($item['children']) > 4) dropdown-wide @endif">
+                                <div class="dropdown-panel">
+                                    <ul class="dropdown-grid">
+                                        @foreach ($item['children'] as $child)
+                                            <li>
+                                                <a class="dropdown-link" href="{{ $childUrl($child) }}">
+                                                    <span class="dropdown-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $dropdownIcons[$child['anchor']] ?? '<circle cx="12" cy="12" r="9"/>' !!}</svg>
+                                                    </span>
+                                                    <span>
+                                                        <span class="dropdown-title">{{ $child['title'] }}</span>
+                                                        <span class="dropdown-desc">{{ $child['description'] }}</span>
+                                                    </span>
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                    <a class="dropdown-all" href="{{ route($item['route']) }}">
+                                        View all {{ strtolower($item['label']) }}
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                    </a>
+                                </div>
                             </div>
                         </li>
                     @else
@@ -41,7 +65,7 @@
                     @endisset
                 @endforeach
             </ul>
-            <a class="btn nav-cta bg-sun hover:bg-gold leading-[normal] text-white font-bold" href="{{ route($cta['route']) }}" @if (request()->routeIs($cta['route'])) aria-current="page" @endif>
+            <a class="btn nav-cta bg-sun hover:bg-gold leading-[normal] text-ink font-bold" href="{{ route($cta['route']) }}" @if (request()->routeIs($cta['route'])) aria-current="page" @endif>
                 {{ $cta['label'] }}
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
@@ -69,7 +93,7 @@
                     <a class="mobile-link" href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a>
                 @endisset
             @endforeach
-            <a class="btn nav-cta bg-sun hover:bg-gold mt-3 leading-[normal] text-white font-bold text-[1rem]" href="{{ route($cta['route']) }}">{{ $cta['label'] }}</a>
+            <a class="btn nav-cta bg-sun hover:bg-gold mt-3 leading-[normal] text-ink font-bold text-[1rem]" href="{{ route($cta['route']) }}">{{ $cta['label'] }}</a>
         </div>
     </nav>
 </header>
