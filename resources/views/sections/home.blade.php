@@ -20,7 +20,7 @@
                             <p class="hero-slide-title">{{ $title }}</p>
                         @endif
                         <p class="hero-slide-line">{{ $line }}</p>
-                        <a class="btn hero-btn bg-gold text-ink" href="{{ $url }}" @unless ($loop->first) tabindex="-1" @endunless>
+                        <a class="btn hero-btn bg-teal text-white hover:bg-[#127a82]" href="{{ $url }}" @unless ($loop->first) tabindex="-1" @endunless>
                             {{ $button }}
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </a>
