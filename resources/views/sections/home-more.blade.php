@@ -2,7 +2,7 @@
     $additional = [
         ['Study Abroad', 'students-walking-together-on-a-university-campus.jpg', 'Students walking together on a university campus', 'Ask about courses, admissions and scholarship possibilities.', 'Explore Study Abroad', route('study-abroad').'#study'],
         ['IELTS Programmes', 'student-preparing-for-an-examination-with-books-an.jpg', 'Student preparing for an examination with books and notes', 'Preparation for Listening, Reading, Writing and Speaking.', 'Explore IELTS', route('study-abroad').'#ielts'],
-        ['Careers Abroad', 'professionals-collaborating-in-a-modern-workplace.jpg', 'Professionals collaborating in a modern workplace', 'Discuss possible international career pathways and paid internships.', 'Explore Careers', route('services').'#careers'],
+        ['Careers Abroad', 'professionals-collaborating-in-a-modern-workplace.jpg', 'Professionals collaborating in a modern workplace', 'Discuss possible international career pathways and paid internships.', 'Explore Careers', route('study-abroad').'#careers'],
     ];
 @endphp
 <section id="additional-services" class="section-pad">

@@ -1,10 +1,10 @@
-{{-- General enquiry (contact page, insurance, IELTS, internships, careers). Expects: $prefix --}}
+{{-- General enquiry (contact page, IELTS, internships, careers). Expects: $prefix --}}
 @php
     $interests = [
-        'Study Abroad', 'China Scholarships', 'IELTS', 'Agriculture Paid Internships', 'International Career Opportunities',
+        'Study Abroad', 'China Scholarships', 'IELTS', 'Hospitality Internships', 'Agriculture Paid Internships', 'International Career Opportunities',
         'Hospitality & Tourism', 'Healthcare & Caregiving', 'Agriculture & Farm Operations', 'Manufacturing & Industrial Services',
         'Food Production & Processing', 'Skilled Trades & Technical Services', 'Air Ticketing', 'Visa Application Assistance',
-        'Hotel Bookings & Accommodation', 'Tour Packages', 'Safaris', 'Travel Insurance', 'Other enquiry',
+        'Hotel Bookings & Accommodation', 'Tour Packages', 'Safaris', 'Airport Transfers', 'Other enquiry',
     ];
 @endphp
 <x-form.enquiry type="general" :prefix="$prefix" message-label="Message" :message-required="true">

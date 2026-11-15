@@ -17,7 +17,6 @@
             <a class="btn mt-6 bg-teal leading-[normal] text-white font-normal text-[1rem]" href="https://wa.me/256786306670" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
             <h3 class="mt-10 mb-3 leading-[normal] text-ink font-normal text-[1.1875rem]">Follow Aventra</h3>
             @include('partials.socials')
-            <p class="body-copy mt-3 leading-[normal] text-muted font-normal text-[1rem]">Follow Aventra on Instagram, Facebook, TikTok, LinkedIn and X for updates.</p>
         </div>
         <div class="card p-6 md:p-9">
             <h3 class="display mb-6 leading-[normal] text-ink font-heading font-semibold text-[1.1875rem]">Send an enquiry</h3>

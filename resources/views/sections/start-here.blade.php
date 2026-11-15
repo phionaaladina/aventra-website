@@ -22,8 +22,8 @@
             </article>
         </div>
         <div class="grid sm:grid-cols-3 gap-4 mt-6">
-            <a href="{{ route('services') }}#agriculture" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">Agriculture Paid Internships →</span></a>
-            <a href="{{ route('services') }}#careers" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">International Career Opportunities →</span></a>
+            <a href="{{ route('study-abroad') }}#agriculture" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">Agriculture Paid Internships →</span></a>
+            <a href="{{ route('study-abroad') }}#careers" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">International Career Opportunities →</span></a>
             <a href="{{ route('tours') }}" class="card block p-5"><span class="block leading-[normal] text-ink font-normal text-[1rem]">Tour Packages &amp; Safaris →</span></a>
         </div>
     </div>

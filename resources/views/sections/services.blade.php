@@ -30,16 +30,16 @@
             'buttons' => [['label' => 'Enquire About Transfers', 'enquiry' => 'transfer', 'interest' => 'Airport Transfers']],
         ],
         [
-            'id' => 'trips', 'title' => 'Tour Packages & Safaris',
-            'image' => 'safari-vehicles-crossing-an-african-savanna.jpg', 'alt' => 'Safari vehicles crossing an African savanna',
-            'text' => 'Holidays, pilgrimages and cultural journeys worldwide, plus wildlife safaris in Uganda and East Africa. Browse each collection, then request availability and a personalised quote.',
-            'buttons' => [['label' => 'Tour Packages', 'url' => route('tours')], ['label' => 'Safaris', 'url' => route('safaris'), 'outline' => true]],
+            'id' => 'tour-packages', 'title' => 'Tour Packages',
+            'image' => 'zanzibar-coast-with-turquoise-water-white-sand-and.jpg', 'alt' => 'Zanzibar coast with turquoise water and white sand',
+            'text' => 'Holidays, sightseeing, pilgrimages and cultural journeys worldwide. Browse the collection, then request availability and a personalised quote.',
+            'buttons' => [['label' => 'Explore Tour Packages', 'url' => route('tours')]],
         ],
         [
-            'id' => 'insurance', 'title' => 'Travel Insurance',
-            'image' => 'passport-globe-and-suitcase-representing-travel-pr.jpg', 'alt' => 'Passport, globe and suitcase representing travel preparation',
-            'text' => 'Ask about travel insurance when preparing for your journey. Providers, policies, cover, exclusions and prices are reviewed and confirmed with you before any purchase.',
-            'buttons' => [['label' => 'Enquire About Insurance', 'enquiry' => 'general', 'interest' => 'Travel Insurance']],
+            'id' => 'safaris', 'title' => 'Safaris',
+            'image' => 'safari-vehicles-crossing-an-african-savanna.jpg', 'alt' => 'Safari vehicles crossing an African savanna',
+            'text' => 'Wildlife-focused journeys through parks, reserves and forests in Uganda and East Africa. Dates, permits and prices are confirmed for each proposal.',
+            'buttons' => [['label' => 'Explore Wildlife Safaris', 'url' => route('safaris')]],
         ],
     ];
 @endphp

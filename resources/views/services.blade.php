@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Our Services | Aventra International Agency')
-@section('description', 'Air ticketing, visa application assistance, hotel bookings, travel insurance, agriculture internships and international careers from Aventra in Kampala, Uganda.')
+@section('description', 'Air ticketing, visa application assistance, hotel bookings, airport transfers, tour packages and safaris from Aventra in Kampala, Uganda.')
 
 @section('content')
     @include('partials.page-hero', [
@@ -13,6 +13,5 @@
     ])
     @include('sections.services')
     @include('sections.airlines')
-    @include('sections.careers')
     @include('sections.cta')
 @endsection

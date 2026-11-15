@@ -3,8 +3,9 @@
         ['Study Abroad', route('study-abroad').'#study'],
         ['China Scholarship Opportunities', route('study-abroad').'#china-scholarships'],
         ['IELTS Preparation', route('study-abroad').'#ielts'],
-        ['Agriculture Paid Internships in Europe', route('services').'#agriculture'],
-        ['International Career Opportunities', route('services').'#careers'],
+        ['Hospitality Internships', route('study-abroad').'#hospitality'],
+        ['Agriculture Paid Internships in Europe', route('study-abroad').'#agriculture'],
+        ['Careers Abroad', route('study-abroad').'#careers'],
     ];
 
     $services = [
@@ -14,7 +15,6 @@
         ['Airport Transfers', route('services').'#airport-transfers'],
         ['Tour Packages', route('tours')],
         ['Safaris', route('safaris')],
-        ['Travel Insurance', route('services').'#insurance'],
     ];
 @endphp
 <section id="what-we-offer" class="section-pad">

@@ -18,8 +18,8 @@
                 <p class="leading-[normal] text-muted font-normal text-[1rem]">No. The six career areas are enquiry pathways, not advertised openings. Employers, eligibility, permits and role conditions must be verified for a particular opportunity.</p>
             </details>
             <details>
-                <summary class="leading-[normal] text-ink font-normal text-[1rem]">Can Aventra help with flights, hotels and travel insurance?</summary>
-                <p class="leading-[normal] text-muted font-normal text-[1rem]">Yes, you can enquire about air ticketing, accommodation and travel insurance. Flights, property availability and insurance terms require individual confirmation.</p>
+                <summary class="leading-[normal] text-ink font-normal text-[1rem]">Can Aventra help with flights, hotels and airport transfers?</summary>
+                <p class="leading-[normal] text-muted font-normal text-[1rem]">Yes, you can enquire about air ticketing, accommodation and airport pick-ups or drop-offs. Flights, property availability and transfer arrangements require individual confirmation.</p>
             </details>
             <details>
                 <summary class="leading-[normal] text-ink font-normal text-[1rem]">Is visa approval guaranteed?</summary>
