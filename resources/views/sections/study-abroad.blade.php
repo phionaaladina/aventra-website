@@ -29,7 +29,7 @@
 
             <div class="spotlight-collage is-mirrored order-1 lg:order-2">
                 <img class="spotlight-main" loading="eager" alt="Students studying together in a bright modern library" src="{{ asset('images/students-studying-together-in-a-bright-modern-libr.jpg') }}">
-                <img class="spotlight-inset" loading="lazy" alt="Students standing outside a modern university building" src="{{ asset('images/students-standing-outside-a-modern-educational-bui.jpg') }}">
+                <img class="spotlight-inset" loading="eager" alt="Students standing outside a modern university building" src="{{ asset('images/students-standing-outside-a-modern-educational-bui.jpg') }}">
                 <p class="spotlight-badge">
                     <span class="spotlight-badge-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84l-8.57-3.9a2 2 0 0 0-1.66 0l-8.57 3.9a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>

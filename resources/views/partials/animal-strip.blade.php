@@ -8,7 +8,6 @@
     ];
 @endphp
 <div class="animal-strip">
-    <p class="animal-strip-title">Who you might meet</p>
     <ul class="animal-list">
         @foreach ($animals as [$name, $place, $image, $alt])
             <li class="animal-item">

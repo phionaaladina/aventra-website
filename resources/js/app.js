@@ -66,8 +66,46 @@ window.addEventListener('scroll', onProgress, { passive: true });
 window.addEventListener('resize', onProgress);
 onProgress();
 
-
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Home hero slideshow: the slides inside the dark box change every 5 seconds; dots switch them, hovering pauses
+document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
+    const slides = [...slider.querySelectorAll('.hero-slide')];
+    const dots = [...slider.querySelectorAll('.hero-dot')];
+    let current = 0;
+
+    const show = (index) => {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+            const isActive = i === current;
+            slide.classList.toggle('is-active', isActive);
+            slide.toggleAttribute('aria-hidden', !isActive);
+            slide.querySelectorAll('a').forEach((link) => (isActive ? link.removeAttribute('tabindex') : (link.tabIndex = -1)));
+        });
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === current);
+            dot.toggleAttribute('aria-current', i === current);
+        });
+    };
+
+    let timer = null;
+    const start = () => {
+        clearInterval(timer);
+        if (!prefersReducedMotion) timer = setInterval(() => show(current + 1), 5000);
+    };
+
+    dots.forEach((dot, i) =>
+        dot.addEventListener('click', () => {
+            show(i);
+            start();
+        }),
+    );
+    slider.addEventListener('mouseenter', () => clearInterval(timer));
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('focusin', () => clearInterval(timer));
+    slider.addEventListener('focusout', start);
+    start();
+});
 
 // Background videos play only while on screen, so several never download or decode at once.
 // Reduced-motion and data-saver visitors keep the still poster image.
@@ -95,7 +133,8 @@ const REVEAL_EFFECTS = [
     ['main h1, main h2', 'reveal-words'],
     ['main .body-copy', 'reveal-rise'],
     ['main .wrap > h3', 'reveal-rise'],
-    ['.card, .programme-tile, .destination-card', 'reveal-zoom'],
+    ['.card, .programme-tile, .destination-card, .trip-tile', 'reveal-zoom'],
+    ['.offer-panel', 'reveal-zoom'],
     ['.package-number', 'reveal-drop'],
     ['.package-text > *', 'reveal-rise'],
     ['.soft-panel, .cta-band', 'reveal-zoom'],
@@ -163,7 +202,7 @@ if (!prefersReducedMotion) {
         (entries) =>
             entries
                 .filter((entry) => entry.isIntersecting)
-                .forEach(({ target }, order) => show(target, Math.min(order, 8) * 90)),
+                .forEach(({ target }, order) => show(target, Math.min(order, 6) * 60)),
         { rootMargin: '0px 0px -6% 0px' },
     );
     const resetter = new IntersectionObserver((entries) =>

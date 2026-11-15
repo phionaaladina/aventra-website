@@ -9,8 +9,8 @@
     <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {{-- Photo collage: large photo, round inset and a floating badge --}}
         <div class="spotlight-collage">
-            <img class="spotlight-main" loading="lazy" alt="Lion and lioness resting together on a rock" src="{{ asset('images/lion2.webp') }}" width="1280" height="853">
-            <img class="spotlight-inset" loading="lazy" alt="Lion resting on the grass beside its cub" src="{{ asset('images/lion.jpg') }}" width="678" height="452">
+            <img class="spotlight-main" loading="eager" alt="Lion and lioness resting together on a rock" src="{{ asset('images/lion2.webp') }}" width="1280" height="853">
+            <img class="spotlight-inset" loading="eager" alt="Lion resting on the grass beside its cub" src="{{ asset('images/lion.jpg') }}" width="678" height="452">
             <p class="spotlight-badge">
                 <span class="spotlight-badge-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11c-3 0-6 3.6-6 6.4C6 19.4 7.5 20 9 20c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.5 0 3-.6 3-2.6C18 14.6 15 11 12 11z"/></svg>

@@ -30,8 +30,8 @@
 
         {{-- Photo collage, mirrored from the safari spotlight: round inset bottom-left, badge on the right --}}
         <div class="spotlight-collage is-mirrored order-1 lg:order-2">
-            <img class="spotlight-main" loading="lazy" alt="Students walking together on a university campus" src="{{ asset('images/students-walking-together-on-a-university-campus.jpg') }}">
-            <img class="spotlight-inset" loading="lazy" alt="Student preparing for an examination with books and notes" src="{{ asset('images/student-preparing-for-an-examination-with-books-an.jpg') }}">
+            <img class="spotlight-main" loading="eager" alt="Students walking together on a university campus" src="{{ asset('images/students-walking-together-on-a-university-campus.jpg') }}">
+            <img class="spotlight-inset" loading="eager" alt="Student preparing for an examination with books and notes" src="{{ asset('images/student-preparing-for-an-examination-with-books-an.jpg') }}">
             <p class="spotlight-badge">
                 <span class="spotlight-badge-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>

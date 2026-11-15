@@ -11,9 +11,21 @@
 <section id="travel-services" class="section-pad bg-mist">
     <div class="wrap">
         <x-section-heading eyebrow="Plan with confidence" title="Our Travel Services" intro="Flights, tours, safaris and practical travel support, planned around your needs."/>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {{-- All six services at once: photo tiles with the details over the photo (same tile style as Popular Trips) --}}
+        <div class="service-grid">
             @foreach ($services as [$title, $image, $alt, $text, $label, $url])
-                <x-highlight-card :image="$image" :alt="$alt" :title="$title" :text="$text" :href="$url" :cta="$label" />
+                <a class="trip-tile" href="{{ $url }}">
+                    <img class="trip-tile-img" loading="lazy" alt="{{ $alt }}" src="{{ asset('images/'.$image) }}">
+                    <span class="trip-tile-tag">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="trip-tile-body">
+                        <span class="trip-tile-title">{{ $title }}</span>
+                        <span class="trip-tile-text">{{ $text }}</span>
+                        <span class="trip-tile-cta">
+                            {{ $label }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </span>
+                </a>
             @endforeach
         </div>
         <div class="mt-10 flex justify-center">

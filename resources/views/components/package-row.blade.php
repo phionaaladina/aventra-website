@@ -5,9 +5,9 @@
 @props(['number', 'title', 'text', 'location', 'image', 'alt', 'inset' => null, 'insetAlt' => '', 'kind', 'interest', 'button' => 'Enquire About This Trip', 'flip' => false])
 <article {{ $attributes->merge(['class' => 'package-row grid md:grid-cols-2 gap-10 lg:gap-16 items-center']) }}>
     <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $flip])>
-        <img class="spotlight-main" loading="lazy" alt="{{ $alt }}" src="{{ asset('images/'.$image) }}">
+        <img class="spotlight-main" loading="eager" alt="{{ $alt }}" src="{{ asset('images/'.$image) }}">
         @if ($inset)
-            <img class="spotlight-inset" loading="lazy" alt="{{ $insetAlt }}" src="{{ asset('images/'.$inset) }}">
+            <img class="spotlight-inset" loading="eager" alt="{{ $insetAlt }}" src="{{ asset('images/'.$inset) }}">
         @endif
     </div>
     <div @class(['package-text', 'md:order-1' => $flip])>
