@@ -30,7 +30,7 @@
         </div>
         <ul class="airline-grid">
             @foreach ($airlines as $slug => $name)
-                <li class="airline-logo">
+                <li class="airline-logo" style="--i: {{ $loop->index }}">
                     <img src="{{ asset("images/airlines/{$slug}.png") }}" alt="{{ $name }}" title="{{ $name }}" width="400" height="160" loading="lazy">
                 </li>
             @endforeach

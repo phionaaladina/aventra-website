@@ -56,10 +56,6 @@ const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 2
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// Home hero video: stays paused for reduced-motion users
-const heroVideo = document.querySelector('.home-hero-video');
-if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroVideo.pause();
-
 // Thin progress bar under the header showing how far down the page you are
 const progress = document.querySelector('.scroll-progress');
 const onProgress = () => {
@@ -73,6 +69,23 @@ onProgress();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Background videos play only while on screen, so several never download or decode at once.
+// Reduced-motion and data-saver visitors keep the still poster image.
+const backgroundVideos = document.querySelectorAll('[data-bg-video]');
+if (prefersReducedMotion || navigator.connection?.saveData) {
+    backgroundVideos.forEach((video) => video.pause());
+} else {
+    const videoWatcher = new IntersectionObserver(
+        (entries) =>
+            entries.forEach(({ target, isIntersecting }) => {
+                if (isIntersecting) target.play().catch(() => {});
+                else target.pause();
+            }),
+        { threshold: 0.15 },
+    );
+    backgroundVideos.forEach((video) => videoWatcher.observe(video));
+}
+
 // Scroll reveal: text and images fade, slide or rise into view as they enter the viewport,
 // staggered among siblings. Added from JS so content stays visible without JS or with reduced motion.
 const REVEAL = [
@@ -85,9 +98,13 @@ const REVEAL = [
     '.soft-panel',
     '.value-pill',
     '.image-frame',
+    '.spotlight-collage',
+    '.programme-tile',
+    '.animal-item',
     '.faq details',
     '.offer-list li',
     '.cta-band',
+    '.photo-banner-content > *',
     '.airline-grid',
     '.site-footer .wrap > *',
 ].join(', ');

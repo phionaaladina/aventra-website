@@ -1,6 +1,10 @@
-{{-- Inner-page banner. Expects: $image, $alt, $title, $text; optional $eyebrow --}}
+{{-- Inner-page banner. Expects: $image, $alt, $title, $text; optional $eyebrow, and $video (file in public/videos, with $image as its poster) --}}
 <section class="page-hero">
-    <img class="page-hero-img" loading="eager" alt="{{ $alt }}" src="{{ asset('images/'.$image) }}">
+    @isset($video)
+        <x-bg-video class="page-hero-img" :src="$video" :poster="$image" />
+    @else
+        <img class="page-hero-img" loading="eager" alt="{{ $alt }}" src="{{ asset('images/'.$image) }}">
+    @endisset
     <div class="wrap page-hero-content">
         <nav aria-label="Breadcrumb" class="page-hero-crumbs">
             <a href="{{ route('home') }}">Home</a>

@@ -32,13 +32,4 @@ return [
         ['route' => 'about', 'label' => 'About Us'],
         ['route' => 'contact', 'label' => 'Contact'],
     ],
-
-    /*
-    | Company email addresses shown in the footer and on the contact page.
-    */
-    'emails' => [
-        'info@aventraug.com' => 'General enquiries',
-        'sales@aventraug.com' => 'Sales enquiries',
-        'christine@aventraug.com' => 'Christine',
-    ],
 ];

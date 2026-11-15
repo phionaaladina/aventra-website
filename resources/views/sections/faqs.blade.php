@@ -39,7 +39,7 @@
             </details>
             <details>
                 <summary class="leading-[normal] text-ink font-normal text-[1rem]">How can I contact Aventra about an enquiry?</summary>
-                <p class="leading-[normal] text-muted font-normal text-[1rem]">Use the relevant enquiry form, email info@aventraug.com (general enquiries) or sales@aventraug.com (sales), or call or WhatsApp +256 786 306 670.</p>
+                <p class="leading-[normal] text-muted font-normal text-[1rem]">Use the relevant enquiry form, email info@aventraug.com, or call or WhatsApp +256 786 306 670.</p>
             </details>
         </div>
     </div>

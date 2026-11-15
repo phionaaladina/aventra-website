@@ -5,6 +5,7 @@
 
 @section('content')
     @include('partials.page-hero', [
+        'video' => 'hero.mp4', // Placeholder video: swap for a page-specific clip
         'image' => 'passport-globe-and-suitcase-representing-travel-pr.jpg',
         'alt' => 'Passport, globe and suitcase representing travel preparation',
         'eyebrow' => 'Who we are',

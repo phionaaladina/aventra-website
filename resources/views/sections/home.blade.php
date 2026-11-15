@@ -1,7 +1,5 @@
 <section id="home" class="home-hero">
-    <video class="home-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-        <source src="{{ asset('videos/hero-2.mp4') }}" type="video/mp4">
-    </video>
+    <x-bg-video class="home-hero-video" src="hero-2.mp4" poster="african-elephant-on-the-grasslands-of-the-masai-ma.jpg" eager />
     <div class="wrap home-hero-content">
         <div class="rise max-w-[600px]">
             <p class="hero-eyebrow mb-4">International travel, thoughtfully arranged</p>

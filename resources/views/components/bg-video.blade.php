@@ -1,0 +1,9 @@
+{{--
+    Muted, looping background video. app.js plays it only while it is on screen, so several videos never
+    download or decode at once. The poster image shows straight away and stays for reduced-motion or data-saver visitors.
+    $eager: the first thing on the page (home hero), so it starts loading and playing immediately.
+--}}
+@props(['src', 'poster', 'eager' => false])
+<video {{ $attributes }} muted loop playsinline @if ($eager) autoplay preload="auto" @else preload="none" @endif poster="{{ asset('images/'.$poster) }}" aria-hidden="true" data-bg-video>
+    <source src="{{ asset('videos/'.$src) }}" type="video/mp4">
+</video>

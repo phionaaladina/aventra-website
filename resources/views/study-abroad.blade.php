@@ -5,6 +5,7 @@
 
 @section('content')
     @include('partials.page-hero', [
+        'video' => 'hero.mp4', // Placeholder video: swap for a page-specific clip
         'image' => 'students-walking-together-on-a-university-campus.jpg',
         'alt' => 'Students walking together on a university campus',
         'eyebrow' => 'Your education, beyond borders',

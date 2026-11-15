@@ -5,6 +5,7 @@
 
 @section('content')
     @include('partials.page-hero', [
+        'video' => 'hero.mp4', // Placeholder video: swap for a page-specific clip
         'image' => 'zanzibar-coast-with-turquoise-water-white-sand-and.jpg',
         'alt' => 'Zanzibar coast with turquoise water, white sand and palms',
         'eyebrow' => 'Holidays shaped around you',

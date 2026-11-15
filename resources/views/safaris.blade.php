@@ -5,6 +5,7 @@
 
 @section('content')
     @include('partials.page-hero', [
+        'video' => 'hero.mp4', // Placeholder video: swap for a page-specific clip
         'image' => 'safari-vehicles-crossing-an-african-savanna.jpg',
         'alt' => 'Safari vehicles crossing an African savanna',
         'eyebrow' => 'Wildlife and wild places',
