@@ -23,7 +23,7 @@
             <div class="flex items-center gap-5">
                 <a class="footer-link" href="{{ route('faqs') }}">FAQs</a>
                 <a class="footer-link" href="{{ route('contact') }}">Contact</a>
-                <a class="footer-link font-bold text-teal" href="#top">Back to top ↑</a>
+                <a class="footer-link font-bold text-gold" href="#top">Back to top ↑</a>
             </div>
         </div>
     </div>

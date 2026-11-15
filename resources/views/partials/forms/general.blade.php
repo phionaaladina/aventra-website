@@ -2,8 +2,7 @@
 @php
     $interests = [
         'Study Abroad', 'China Scholarships', 'IELTS', 'Hospitality Internships', 'Agriculture Paid Internships', 'International Career Opportunities',
-        'Hospitality & Tourism', 'Healthcare & Caregiving', 'Agriculture & Farm Operations', 'Manufacturing & Industrial Services',
-        'Food Production & Processing', 'Skilled Trades & Technical Services', 'Air Ticketing', 'Visa Application Assistance',
+        'Air Ticketing', 'Visa Application Assistance',
         'Hotel Bookings & Accommodation', 'Tour Packages', 'Safaris', 'Airport Transfers', 'Other enquiry',
     ];
 @endphp

@@ -175,16 +175,19 @@
     .offer-list a::after { content: '→'; color: var(--teal); }
     .offer-list a:hover { color: var(--teal); padding-left: 6px; }
 
-    /* Footer: light and minimal, like the reference site: logo and tagline on the left, approved contacts on the right */
-    .site-footer { background: #fff; border-top: 1px solid #e3eae5; color: var(--muted); }
-    .footer-logo { display: block; height: 56px; width: auto; }
+    /* Footer: dark brand ink with a gold top line; logo and tagline on the left, approved contacts on the right */
+    .site-footer { background: var(--ink); border-top: 4px solid var(--gold); color: #c3d6d2; }
+    .site-footer .body-copy { color: #c3d6d2; }
+    /* The logo JPG has a white background, so it sits on a white card */
+    .footer-logo { display: block; height: 56px; width: auto; padding: 6px 10px; border-radius: 12px; background: #fff; box-sizing: content-box; }
     .footer-contacts { display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; }
-    .footer-link { color: var(--muted); font-size: 0.95rem; text-decoration: underline; text-decoration-color: #b9d3cf; text-underline-offset: 3px; transition: color 0.2s; }
-    .footer-link:hover { color: var(--teal); }
-    .site-footer .social-icon { width: 38px; height: 38px; border-radius: 10px; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-    .site-footer .social-icon:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .footer-contacts .text-ink { color: #fff; font-weight: 700; }
+    .footer-link { color: #d3e2df; font-size: 0.95rem; text-decoration: underline; text-decoration-color: #ffffff40; text-underline-offset: 3px; transition: color 0.2s; }
+    .footer-link:hover { color: var(--gold); }
+    .site-footer .social-icon { width: 38px; height: 38px; border-radius: 10px; border-color: #ffffff33; background: #ffffff14; color: #fff; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .site-footer .social-icon:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
     .site-footer .social-icon svg { width: 18px; height: 18px; }
-    .footer-bottom { border-top: 1px solid #e3eae5; color: var(--muted); }
+    .footer-bottom { border-top: 1px solid #ffffff26; color: #a9c2be; }
     .footer-bottom .footer-link { text-decoration: none; }
 
     /* Contact page: approved contact lines, underlined like the reference site */
@@ -219,6 +222,62 @@
     .animal-place { display: block; margin-top: 2px; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
     @media (max-width: 1023px) { .animal-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; } }
     @media (max-width: 479px) { .animal-list { grid-template-columns: 1fr; } }
+
+    /* Tours and safaris: wide numbered trip rows separated by dashed dividers */
+    .package-row { padding-block: clamp(40px, 5vw, 64px); }
+    .package-row + .package-row { border-top: 1px dashed #c9dad4; }
+    .package-row .spotlight-collage { padding-bottom: 40px; }
+    .package-row .spotlight-main { width: 92%; }
+    .package-row .spotlight-inset { width: 38%; }
+    .package-number { display: block; margin-bottom: 6px; font-family: Montserrat, sans-serif; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--teal); opacity: 0.45; }
+    .package-location { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; color: var(--teal); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* Dark destination cards with a large gold name */
+    .destination-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: var(--ink); box-shadow: 0 18px 44px #123c4224; transition: transform 0.3s, box-shadow 0.3s; }
+    .destination-card:hover { transform: translateY(-6px); box-shadow: 0 26px 56px #123c4238; }
+    .destination-card-media { position: relative; overflow: hidden; }
+    .destination-card-media::after { content: ''; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--ink)); }
+    .destination-card-img { display: block; width: 100%; height: 230px; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .destination-card:hover .destination-card-img { transform: scale(1.07); }
+    .destination-card-body { display: flex; flex: 1; flex-direction: column; padding: 4px 26px 26px; }
+    .destination-card-name { margin-bottom: 6px; color: var(--gold); font-family: Montserrat, sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1.15; text-transform: uppercase; }
+    .destination-card-subtitle { margin-bottom: 8px; color: #fff; font-weight: 700; }
+    .destination-card-text { flex: 1; margin-bottom: 20px; color: #c3d6d2; line-height: 1.65; }
+    .destination-card-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 11px 20px; border: 1px solid #ffffff40; border-radius: 999px; color: #fff; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .destination-card-link svg { transition: transform 0.2s; }
+    .destination-card-link:hover { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+    .destination-card-link:hover svg { transform: translateX(4px); }
+
+    /* Scroll-linked zoom (scale and corner radius are set by app.js as the section scrolls in and out) */
+    .scroll-zoom { transform-origin: center center; will-change: scale; }
+
+    /* Ambient motion on the tours and safaris pages */
+    .reveal-drop { --reveal-ease: cubic-bezier(0.34, 1.56, 0.64, 1); translate: 0 -36px; scale: 1.3; }
+    .package-row .spotlight-inset { animation: gentle-float 5s ease-in-out infinite; }
+    .package-row:nth-child(odd) .spotlight-inset { animation-delay: -2.5s; }
+    .spotlight-collage::before { animation: slow-spin 40s linear infinite; }
+    .package-location svg { animation: pin-bounce 2.4s ease-in-out infinite; }
+    .package-row:hover .package-number { opacity: 0.9; -webkit-text-stroke-color: var(--gold); }
+    .package-number { transition: opacity 0.4s, -webkit-text-stroke-color 0.4s; }
+    .package-row .spotlight-main { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+    .package-row:hover .spotlight-main { transform: scale(1.02) rotate(-0.6deg); }
+    /* Light sweeps across a destination photo on hover */
+    .destination-card-media::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(110deg, transparent 30%, #ffffff47 50%, transparent 70%); translate: -110% 0; transition: translate 0.9s ease; pointer-events: none; }
+    .destination-card:hover .destination-card-media::before { translate: 110% 0; }
+    .destination-card-name { padding-bottom: 6px; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 3px no-repeat; transition: background-size 0.4s ease; }
+    .destination-card:hover .destination-card-name { background-size: 48px 3px; }
+
+    /* Study Abroad page: feature cards with a badge on the photo, IELTS skill chips and the compact agriculture fact list */
+    .feature-card-media { position: relative; overflow: hidden; }
+    .feature-card .card-img { height: 260px; }
+    .feature-badge { position: absolute; left: 18px; bottom: 18px; padding: 8px 16px; border-radius: 999px; background: var(--gold); box-shadow: 0 10px 24px #123c4233; color: var(--ink); font-size: 0.82rem; font-weight: 700; animation: gentle-float 4s ease-in-out infinite; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-chips li { padding: 6px 14px; border-radius: 999px; background: #d8ece9; color: var(--teal); font-size: 0.85rem; font-weight: 700; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+    .skill-chips li:hover { background: var(--teal); color: #fff; transform: translateY(-2px); }
+    .fact-list { display: grid; gap: 8px; padding: 14px 16px; border-left: 4px solid var(--gold); border-radius: 12px; background: #f4f8f6; font-size: 0.9rem; }
+    .fact-list dt { display: inline; color: var(--ink); font-weight: 700; }
+    .fact-list dt::after { content: ": "; }
+    .fact-list dd { display: inline; margin: 0; color: var(--muted); }
 
     /* Home study abroad tiles: small clickable cards with a tinted icon */
     .programme-tile { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border: 1px solid #dce7e2; border-radius: 18px; background: #fff; color: inherit; text-decoration: none; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
@@ -258,19 +317,42 @@
     /* Scroll animations (classes added by app.js) */
     .scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--gold)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--reveal-delay, 0ms); }
-    .reveal.is-visible { opacity: 1; transform: none; }
-    .image-frame.reveal img { transform: scale(1.08); transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    /* Reveal effects. Uses the separate translate/scale/rotate properties so hover transforms are never overridden */
+    .reveal { --reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1); opacity: 0; transition: opacity 0.8s ease, translate 0.9s var(--reveal-ease), scale 0.9s var(--reveal-ease), rotate 0.9s var(--reveal-ease), letter-spacing 1s var(--reveal-ease), filter 0.8s ease; transition-delay: var(--reveal-delay, 0ms); }
+    .reveal.is-visible { opacity: 1; translate: none; scale: none; rotate: none; filter: none; }
+    .reveal-rise { translate: 0 40px; filter: blur(4px); }
+    .reveal-zoom { translate: 0 56px; scale: 0.9; }
+    .reveal-pop { --reveal-ease: cubic-bezier(0.34, 1.56, 0.64, 1); scale: 0.6; translate: 0 18px; }
+    .reveal-slide { translate: -40px 0; }
+    .reveal-from-left { translate: -80px 0; }
+    .reveal-from-right { translate: 80px 0; }
+    .reveal-eyebrow { letter-spacing: 0.5em; translate: 0 10px; }
+    .reveal-eyebrow.is-visible { letter-spacing: 0.16em; }
+    .image-frame.reveal img { transform: scale(1.15); transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .image-frame.reveal.is-visible img { transform: scale(1); }
-    .reveal-left { transform: translateX(-40px); }
-    .reveal-right { transform: translateX(40px); }
-    .card.reveal .card-img { transform: scale(1.06); transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .card.reveal .card-img { transform: scale(1.12); transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .card.reveal.is-visible .card-img { transform: scale(1); }
 
+    /* Photo collages: the main photo wipes open, the round inset spins and bounces in, then the badge slides in */
+    .reveal.reveal-collage { opacity: 1; filter: none; }
+    .reveal-collage .spotlight-main { clip-path: inset(0 100% 0 0 round 28px); transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms); }
+    .reveal-collage.is-mirrored .spotlight-main { clip-path: inset(0 0 0 100% round 28px); }
+    .reveal-collage.is-visible .spotlight-main { clip-path: inset(0 0 0 0 round 28px); }
+    .reveal-collage .spotlight-inset { opacity: 0; scale: 0.4; rotate: -25deg; transition: opacity 0.5s ease, scale 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--reveal-delay, 0ms) + 0.6s); }
+    .reveal-collage.is-visible .spotlight-inset { opacity: 1; scale: none; rotate: none; }
+    .reveal-collage .spotlight-badge { opacity: 0; translate: -40px 0; transition: opacity 0.6s ease, translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--reveal-delay, 0ms) + 1s); }
+    .reveal-collage.is-mirrored .spotlight-badge { translate: 40px 0; }
+    .reveal-collage.is-visible .spotlight-badge { opacity: 1; translate: none; }
+    .reveal-collage::before { opacity: 0; scale: 0.4; transition: opacity 0.8s ease, scale 1s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: calc(var(--reveal-delay, 0ms) + 0.4s); }
+    .reveal-collage.is-visible::before { opacity: 0.55; scale: none; }
+
     /* Headings: the words rise in one after another */
-    .reveal.reveal-words { opacity: 1; transform: none; }
-    .reveal-words .word { display: inline-block; opacity: 0; transform: translateY(0.5em); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--reveal-delay, 0ms) + var(--i) * 60ms); }
+    .reveal.reveal-words { opacity: 1; translate: none; filter: none; }
+    .reveal-words .word { display: inline-block; opacity: 0; transform: translateY(0.6em) rotate(4deg); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--reveal-delay, 0ms) + var(--i) * 70ms); }
     .reveal-words.is-visible .word { opacity: 1; transform: none; }
+
+    /* Airline logos keep their own staggered pop */
+    .reveal.reveal-logos { opacity: 1; filter: none; }
 
     article.card, a.card { transition: transform 0.3s, box-shadow 0.3s; }
     article.card:hover, a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px #123c4218; }
@@ -278,7 +360,9 @@
     .card:hover .card-img { transform: scale(1.04); }
 
     @media (prefers-reduced-motion: no-preference) {
-        .page-hero-img { animation: hero-zoom 8s ease-out both; }
+        .page-hero-img, .home-hero-video { animation: hero-zoom 8s ease-out both; }
+        /* Room for the banner video to drift (parallax in app.js) without showing its edges */
+        .photo-banner-img { scale: 1.25; }
     }
 
     /* Floating WhatsApp button, bottom-right on every page */
@@ -290,7 +374,12 @@
     .whatsapp-float:hover .whatsapp-float-label, .whatsapp-float:focus-visible .whatsapp-float-label { opacity: 1; transform: none; }
 
     /* About page: welcome note and core values */
-    .welcome-card { border-left: 5px solid var(--gold); }
+    /* About page welcome note: frosted glass panel over a full-width photo banner */
+    .welcome-banner { min-height: 560px; }
+    .welcome-glass { position: relative; max-width: 720px; padding: clamp(28px, 4vw, 48px); border: 1px solid #ffffff2e; border-radius: 28px; background: #123c4252; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 30px 70px #0a252966; }
+    .welcome-quote { position: absolute; top: -34px; right: 28px; color: var(--gold); font-family: Georgia, serif; font-size: 9rem; line-height: 1; opacity: 0.9; animation: gentle-float 5s ease-in-out infinite; }
+    .welcome-text { margin-bottom: 14px; color: #d5e4e1; font-size: 1.02rem; line-height: 1.7; }
+    .welcome-signoff { display: inline-block; margin-top: 8px; padding-top: 14px; border-top: 2px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 1.1rem; }
     .values-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
     .value-pill { padding: 14px 26px; border: 1.5px solid #a9c9c4; border-radius: 999px; background: #fff; color: var(--ink); font-family: Montserrat, 'DM Sans', sans-serif; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); font-weight: 600; transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s; }
     .value-pill:hover { background: var(--teal); border-color: var(--teal); color: #fff; transform: translateY(-2px); }
@@ -361,7 +450,6 @@
     .airline-logo:hover { transform: translateY(-4px); border-color: #cfe0da; box-shadow: 0 14px 30px #123c4214; }
     .airline-logo img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.25s; }
     .airline-logo:hover img { transform: scale(1.06); }
-    .airline-grid.reveal { opacity: 1; transform: none; }
     .airline-grid.reveal:not(.is-visible) .airline-logo { opacity: 0; }
     .airline-grid.is-visible .airline-logo { animation: logo-pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
     @media (max-width: 1023px) { .airline-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -457,6 +545,14 @@
 
 @keyframes gentle-float {
     50% { transform: translateY(-8px); }
+}
+
+@keyframes slow-spin {
+    to { rotate: 360deg; }
+}
+
+@keyframes pin-bounce {
+    50% { transform: translateY(-3px); }
 }
 
 @keyframes logo-pop {

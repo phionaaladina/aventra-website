@@ -86,28 +86,30 @@ if (prefersReducedMotion || navigator.connection?.saveData) {
     backgroundVideos.forEach((video) => videoWatcher.observe(video));
 }
 
-// Scroll reveal: text and images fade, slide or rise into view as they enter the viewport,
-// staggered among siblings. Added from JS so content stays visible without JS or with reduced motion.
-const REVEAL = [
-    '.page-hero-content > *',
-    'main .eyebrow',
-    'main h2',
-    'main .wrap > .body-copy',
-    'main .wrap > h3',
-    '.card',
-    '.soft-panel',
-    '.value-pill',
-    '.image-frame',
-    '.spotlight-collage',
-    '.programme-tile',
-    '.animal-item',
-    '.faq details',
-    '.offer-list li',
-    '.cta-band',
-    '.photo-banner-content > *',
-    '.airline-grid',
-    '.site-footer .wrap > *',
-].join(', ');
+// Scroll reveal: as each item scrolls into view it animates in with an effect suited to it
+// (rise, zoom, pop, slide, wipe). Items arriving together are staggered, so single-column phone
+// layouts reveal one by one without waiting. Added from JS, so content stays visible without JS or with reduced motion.
+const REVEAL_EFFECTS = [
+    ['.page-hero-content > *', 'reveal-rise'],
+    ['main .eyebrow', 'reveal-eyebrow'],
+    ['main h1, main h2', 'reveal-words'],
+    ['main .body-copy', 'reveal-rise'],
+    ['main .wrap > h3', 'reveal-rise'],
+    ['.card, .programme-tile, .destination-card', 'reveal-zoom'],
+    ['.package-number', 'reveal-drop'],
+    ['.package-text > *', 'reveal-rise'],
+    ['.soft-panel, .cta-band', 'reveal-zoom'],
+    ['.value-pill, .animal-item', 'reveal-pop'],
+    ['.image-frame', 'reveal-side'],
+    ['.spotlight-collage', 'reveal-collage'],
+    ['.offer-list li, .spotlight-list li, .contact-details > *', 'reveal-slide'],
+    ['main .btn, main .view-all-link', 'reveal-pop'],
+    ['.faq details', 'reveal-rise'],
+    ['.photo-banner-content > *', 'reveal-rise'],
+    ['.airline-grid', 'reveal-logos'],
+    ['.site-footer > .wrap > *', 'reveal-rise'],
+];
+const REVEAL = REVEAL_EFFECTS.map(([selector]) => selector).join(', ');
 
 // Splits a plain-text heading into words so they can rise in one after another
 function splitWords(heading) {
@@ -130,39 +132,137 @@ if (!prefersReducedMotion) {
         (el) => !el.closest('.rise, dialog') && !el.parentElement.closest(REVEAL),
     );
 
+    // Shows an element: it animates in, then settles into its natural state so hover effects work normally
+    const settleHandlers = new WeakMap();
+    const show = (el, delay = 0) => {
+        el.style.setProperty('--reveal-delay', `${delay}ms`);
+        el.classList.add('is-visible');
+        const settle = (event) => {
+            // Only the element's own transition counts (not a child's, nor its ::before decoration)
+            if (event.target !== el || event.pseudoElement) return;
+            el.removeEventListener('transitionend', settle);
+            settleHandlers.delete(el);
+            el.classList.remove('reveal', 'is-visible', el.dataset.reveal);
+        };
+        settleHandlers.set(el, settle);
+        el.addEventListener('transitionend', settle);
+    };
+
+    // Hides an element again once it is fully off screen, so it animates in every time it comes back (up or down)
+    const reset = (el) => {
+        const pendingSettle = settleHandlers.get(el);
+        if (pendingSettle) {
+            el.removeEventListener('transitionend', pendingSettle);
+            settleHandlers.delete(el);
+        }
+        el.classList.remove('is-visible');
+        el.classList.add('reveal', el.dataset.reveal);
+    };
+
     const revealer = new IntersectionObserver(
         (entries) =>
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                const el = entry.target;
-                revealer.unobserve(el);
-                el.classList.add('is-visible');
-                // Drop the reveal classes afterwards so hover transitions run without the delay
-                const done = (event) => {
-                    if (event.target !== el) return;
-                    el.classList.remove('reveal', 'is-visible', 'reveal-left', 'reveal-right');
-                    el.removeEventListener('transitionend', done);
-                };
-                el.addEventListener('transitionend', done);
-            }),
-        { rootMargin: '0px 0px -8% 0px' },
+            entries
+                .filter((entry) => entry.isIntersecting)
+                .forEach(({ target }, order) => show(target, Math.min(order, 8) * 90)),
+        { rootMargin: '0px 0px -6% 0px' },
+    );
+    const resetter = new IntersectionObserver((entries) =>
+        entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) return;
+            // Re-check the live position: during fast scrolling a stale "left the screen" report can arrive late
+            const box = target.getBoundingClientRect();
+            if (box.bottom <= 0 || box.top >= window.innerHeight) reset(target);
+        }),
     );
 
     targets.forEach((el) => {
-        const siblings = [...el.parentElement.children].filter((child) => targets.includes(child));
-        el.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(el), 5) * 90}ms`);
-        el.classList.add('reveal');
+        let effect = REVEAL_EFFECTS.find(([selector]) => el.matches(selector))[1];
 
-        if (el.matches('.image-frame')) {
+        if (effect === 'reveal-words' && el.children.length > 0) effect = 'reveal-rise';
+        if (effect === 'reveal-words') splitWords(el);
+        if (effect === 'reveal-side') {
             // Pictures slide in from the side they sit on
-            el.classList.add(el.parentElement.firstElementChild === el ? 'reveal-left' : 'reveal-right');
-        } else if (el.matches('h2') && el.children.length === 0) {
-            el.classList.add('reveal-words');
-            splitWords(el);
+            effect = el.parentElement.firstElementChild === el ? 'reveal-from-left' : 'reveal-from-right';
         }
 
+        el.dataset.reveal = effect;
+        el.classList.add('reveal', effect);
         revealer.observe(el);
+        resetter.observe(el);
     });
+
+    // At the very bottom of the page the last items can never cross the reveal line, so show any still waiting on screen
+    const revealRemainingAtBottom = () => {
+        if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
+        targets
+            .filter((el) => el.classList.contains('reveal') && !el.classList.contains('is-visible'))
+            .filter((el) => {
+                const box = el.getBoundingClientRect();
+                return box.bottom > 0 && box.top < window.innerHeight;
+            })
+            .forEach((el) => show(el));
+    };
+
+    // Scroll-linked zoom: coloured sections and photo banners grow from a small rounded card to full width
+    // as they scroll in, and shrink again as they scroll out, in both directions
+    const zoomSections = document.querySelectorAll('main section.bg-mist, .photo-banner');
+    zoomSections.forEach((section) => section.classList.add('scroll-zoom'));
+
+    // Banner videos drift slower than the page (parallax)
+    const parallaxLayers = document.querySelectorAll('.photo-banner-img');
+
+    let ticking = false;
+    const onScrollFrame = () => {
+        const viewport = window.innerHeight;
+        const smallest = window.innerWidth < 768 ? 0.9 : 0.84;
+
+        zoomSections.forEach((section) => {
+            const box = section.getBoundingClientRect();
+            if (box.bottom < 0 || box.top > viewport) return;
+            const entering = (viewport - box.top) / (viewport * 0.55);
+            const leaving = box.bottom / (viewport * 0.55);
+            const progress = Math.max(0, Math.min(1, entering, leaving));
+            section.style.scale = (smallest + (1 - smallest) * progress).toFixed(4);
+            section.style.borderRadius = `${((1 - progress) * 48).toFixed(1)}px`;
+        });
+
+        parallaxLayers.forEach((layer) => {
+            const box = layer.parentElement.getBoundingClientRect();
+            if (box.bottom < 0 || box.top > viewport) return;
+            layer.style.translate = `0 ${((box.top + box.height / 2 - viewport / 2) * -0.12).toFixed(1)}px`;
+        });
+
+        revealRemainingAtBottom();
+        ticking = false;
+    };
+
+    // Safety net for very fast scrolling: once scrolling pauses, show anything on screen and reset anything off it
+    const syncReveals = () => {
+        const viewport = window.innerHeight;
+        targets.forEach((el) => {
+            const box = el.getBoundingClientRect();
+            const waiting = el.classList.contains('reveal') && !el.classList.contains('is-visible');
+            if (box.bottom <= 0 || box.top >= viewport) {
+                if (!waiting) reset(el);
+            } else if (waiting && box.top < viewport * 0.94) {
+                show(el);
+            }
+        });
+        revealRemainingAtBottom();
+    };
+    let scrollPause = null;
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!ticking) requestAnimationFrame(onScrollFrame);
+            ticking = true;
+            clearTimeout(scrollPause);
+            scrollPause = setTimeout(syncReveals, 160);
+        },
+        { passive: true },
+    );
+    window.addEventListener('resize', onScrollFrame);
+    onScrollFrame();
 }
 
 // Without JS, "Enquire about…" links go to the contact page, which pre-selects the interest

@@ -14,8 +14,8 @@
                 <p class="leading-[normal] text-muted font-normal text-[1rem]">Support can cover Listening, Reading, Writing, Speaking, mock tests, feedback and test strategies. Coaching does not guarantee a score or admission.</p>
             </details>
             <details>
-                <summary class="leading-[normal] text-ink font-normal text-[1rem]">Are the international career areas confirmed vacancies?</summary>
-                <p class="leading-[normal] text-muted font-normal text-[1rem]">No. The six career areas are enquiry pathways, not advertised openings. Employers, eligibility, permits and role conditions must be verified for a particular opportunity.</p>
+                <summary class="leading-[normal] text-ink font-normal text-[1rem]">Are careers abroad confirmed vacancies?</summary>
+                <p class="leading-[normal] text-muted font-normal text-[1rem]">No. Careers abroad are enquiry pathways, not advertised openings. Employers, eligibility, permits and role conditions must be verified for a particular opportunity.</p>
             </details>
             <details>
                 <summary class="leading-[normal] text-ink font-normal text-[1rem]">Can Aventra help with flights, hotels and airport transfers?</summary>
