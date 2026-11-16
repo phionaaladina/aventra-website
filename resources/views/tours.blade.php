@@ -5,9 +5,9 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'video' => 'hero.mp4', // Placeholder video: swap for a page-specific clip
-        'image' => 'zanzibar-coast-with-turquoise-water-white-sand-and.jpg',
-        'alt' => 'Zanzibar coast with turquoise water, white sand and palms',
+        'image' => 'tiger.jpg',
+        'position' => '56% 35%',
+        'alt' => 'Tiger resting in tall golden grass and looking towards the camera',
         'eyebrow' => 'Holidays shaped around you',
         'title' => 'Tour Packages',
         'text' => 'Choose a destination, share your dates and group size, and we will check availability and send a tailored quotation.',

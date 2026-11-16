@@ -68,7 +68,8 @@ onProgress();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Home hero slideshow: the slides inside the dark box change every 5 seconds; dots switch them, hovering pauses
+// Home hero slideshow: the slides change on their own every 3.5 seconds for everyone (reduced-motion visitors get
+// a plain fade, see app.css); dots switch them, and hovering or keyboard focus pauses
 document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     const slides = [...slider.querySelectorAll('.hero-slide')];
     const dots = [...slider.querySelectorAll('.hero-dot')];
@@ -91,7 +92,7 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     let timer = null;
     const start = () => {
         clearInterval(timer);
-        if (!prefersReducedMotion) timer = setInterval(() => show(current + 1), 5000);
+        timer = setInterval(() => show(current + 1), 3500);
     };
 
     dots.forEach((dot, i) =>
@@ -105,6 +106,35 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     slider.addEventListener('focusin', () => clearInterval(timer));
     slider.addEventListener('focusout', start);
     start();
+});
+
+// Image swap: [data-img-swap] holds two stacked photos. Hovering switches to the other photo, and while on
+// screen they also switch every 4.5 seconds (paused during hover). It is only a fade, so it runs for everyone.
+document.querySelectorAll('[data-img-swap]').forEach((holder) => {
+    const [first, second] = holder.querySelectorAll('img');
+    const swap = () => {
+        const isSwapped = holder.classList.toggle('is-swapped');
+        first.toggleAttribute('aria-hidden', isSwapped);
+        second.toggleAttribute('aria-hidden', !isSwapped);
+    };
+    second.setAttribute('aria-hidden', 'true');
+
+    let timer = null;
+    let isOnScreen = false;
+    const start = () => {
+        clearInterval(timer);
+        if (isOnScreen) timer = setInterval(swap, 4500);
+    };
+
+    holder.addEventListener('mouseenter', () => {
+        clearInterval(timer);
+        swap();
+    });
+    holder.addEventListener('mouseleave', start);
+    new IntersectionObserver(([entry]) => {
+        isOnScreen = entry.isIntersecting;
+        isOnScreen ? start() : clearInterval(timer);
+    }).observe(holder);
 });
 
 // Background videos play only while on screen, so several never download or decode at once.
@@ -134,7 +164,7 @@ const REVEAL_EFFECTS = [
     ['main .body-copy', 'reveal-rise'],
     ['main .wrap > h3', 'reveal-rise'],
     ['.card, .programme-tile, .destination-card, .trip-tile', 'reveal-zoom'],
-    ['.offer-panel', 'reveal-zoom'],
+    ['.offer-panel, .intern-panel', 'reveal-zoom'],
     ['.package-number', 'reveal-drop'],
     ['.package-text > *', 'reveal-rise'],
     ['.soft-panel, .cta-band', 'reveal-zoom'],
@@ -145,6 +175,8 @@ const REVEAL_EFFECTS = [
     ['main .btn, main .view-all-link', 'reveal-pop'],
     ['.faq details', 'reveal-rise'],
     ['.photo-banner-content > *', 'reveal-rise'],
+    ['.cta-split-content > *', 'reveal-rise'],
+    ['.welcome-hero-text > *', 'reveal-rise'],
     ['.airline-grid', 'reveal-logos'],
     ['.site-footer > .wrap > *', 'reveal-rise'],
 ];

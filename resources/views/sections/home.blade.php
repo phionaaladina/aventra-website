@@ -9,7 +9,7 @@
 <section id="home" class="home-hero" aria-roledescription="carousel" aria-label="Aventra highlights">
     <x-bg-video class="home-hero-video" src="hero-2.mp4" poster="african-elephant-on-the-grasslands-of-the-masai-ma.jpg" eager />
     <div class="wrap home-hero-content">
-        {{-- Clear video with one dark box for the text; app.js rotates the slides and the dots switch them --}}
+        {{-- White text on a dark gradient over the video; app.js rotates the slides and the dots switch them --}}
         <div class="hero-box rise" data-hero-slider>
             <div class="hero-slides">
                 @foreach ($heroSlides as [$title, $line, $button, $url])

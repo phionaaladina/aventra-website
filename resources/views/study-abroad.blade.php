@@ -5,9 +5,8 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'video' => 'hero.mp4', // Placeholder video: swap for a page-specific clip
-        'image' => 'students-walking-together-on-a-university-campus.jpg',
-        'alt' => 'Students walking together on a university campus',
+        'image' => 'students-hero.jpg',
+        'alt' => 'Three students reading through books and notes together on campus',
         'eyebrow' => 'Your education, beyond borders',
         'title' => 'Study Abroad',
         'text' => 'University admissions, scholarships, IELTS preparation, internships and careers abroad, from your first consultation to arrival.',

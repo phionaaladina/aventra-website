@@ -6,27 +6,29 @@
     $services = [
         [
             'id' => 'air-ticketing', 'title' => 'Air Ticketing', 'label' => 'One-way, return and multi-city',
-            'image' => 'commercial-airliner-approaching-an-airport.jpg', 'alt' => 'Smiling traveller holding her passport and boarding pass',
-            'inset' => 'passengers-waiting-beside-aircraft-at-an-airport-t.jpg', 'insetAlt' => 'Flight attendant welcoming travellers beside an aircraft',
+            'image' => 'airticket-web.jpg', 'alt' => 'Air tickets tucked in a passport beside a model plane and a globe',
+            'inset' => 'airticket2-web.jpg', 'insetAlt' => 'Smiling travel agent at his desk handing over an air ticket',
             'text' => 'Domestic and international flights, reservations, re-issues, cancellations, one-way, return and multi-city journeys, group bookings and corporate travel. Routes and fares are confirmed on enquiry.',
             'buttons' => [['label' => 'Enquire About Air Tickets', 'enquiry' => 'flight', 'interest' => 'Air Ticketing']],
         ],
         [
             'id' => 'visas', 'title' => 'Visa Application Assistance', 'label' => 'Canada · UK · Schengen · Dubai',
             'image' => 'open-passport-with-travel-stamps.jpg', 'alt' => 'Open passport with travel stamps',
+            'inset' => 'couple.jpg', 'insetAlt' => 'Happy couple holding up their passports beside a suitcase at an airport',
             'text' => 'Documentation guidance, application and interview preparation for Canada, the United Kingdom, Schengen countries, Dubai and selected African countries. Requirements vary.',
             'note' => 'Advisory support only. Visa decisions rest with the embassy and approval is not guaranteed.',
             'buttons' => [['label' => 'Enquire About Visa Assistance', 'enquiry' => 'visa', 'interest' => 'Visa Application Assistance']],
         ],
         [
             'id' => 'hotels', 'title' => 'Hotel Bookings & Accommodation', 'label' => 'Local and international stays',
-            'image' => 'bright-modern-hotel-room-with-neutral-decor.jpg', 'alt' => 'Bright modern hotel room with neutral decor',
+            'image' => 'hotel1.jpg', 'alt' => 'Modern hotel bedroom overlooking a city skyline at dusk',
+            'swap' => 'hotel.jpg', 'swapAlt' => 'Warm hotel bedroom with wooden accents and a garden-view window',
             'text' => 'Local and international hotels, from budget to higher-rated options, for individuals, families, groups and corporate stays. Rates and availability are confirmed individually.',
             'buttons' => [['label' => 'Enquire About Accommodation', 'enquiry' => 'hotel', 'interest' => 'Hotel Bookings & Accommodation']],
         ],
         [
             'id' => 'airport-transfers', 'title' => 'Airport Transfers', 'label' => 'Pick-ups and drop-offs',
-            'image' => 'taxis-lined-up-at-an-airport-transport-hub.jpg', 'alt' => 'Taxis lined up at an airport transport hub',
+            'image' => 'airport.jpg', 'alt' => 'Businessman working on a laptop in the back seat of a private car',
             'text' => 'Airport pick-ups, drop-offs and airport-to-hotel transport for individuals, families and groups. Vehicles, timings and prices are confirmed on enquiry.',
             'buttons' => [['label' => 'Enquire About Transfers', 'enquiry' => 'transfer', 'interest' => 'Airport Transfers']],
         ],
@@ -56,8 +58,12 @@
 
         @foreach ($services as $service)
             <article id="{{ $service['id'] }}" class="package-row grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
-                <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $loop->even])>
+                <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $loop->even]) @isset($service['swap']) data-img-swap @endisset>
                     <img class="spotlight-main" loading="eager" alt="{{ $service['alt'] }}" src="{{ asset('images/'.$service['image']) }}">
+                    {{-- Optional second photo, crossfaded in by app.js on hover and every few seconds --}}
+                    @isset($service['swap'])
+                        <img class="spotlight-main img-swap-alt" loading="eager" alt="{{ $service['swapAlt'] }}" src="{{ asset('images/'.$service['swap']) }}">
+                    @endisset
                     @isset($service['inset'])
                         <img class="spotlight-inset" loading="eager" alt="{{ $service['insetAlt'] }}" src="{{ asset('images/'.$service['inset']) }}">
                     @endisset

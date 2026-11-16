@@ -1,11 +1,11 @@
 @php
     $holidays = [
         ['Zanzibar', 'zanzibar-coast-with-turquoise-water-white-sand-and.jpg', 'Zanzibar coast with turquoise water, white sand and palms', 'Beaches, coastal scenery and local culture, shaped around your preferred dates.'],
-        ['Uganda Holidays', 'kampala-city-skyline-at-sunset.jpg', 'Kampala city skyline at sunset', 'Local leisure, sightseeing and scenic getaways across Uganda.'],
+        ['Uganda Holidays', 'Uganda-Equator-1.jpg', 'The Uganda Equator monument ring marking the line between north and south', 'Local leisure, sightseeing and scenic getaways across Uganda.'],
         ['Dubai', 'dubai-skyline-illuminated-at-night.jpg', 'Dubai skyline illuminated at night', 'City sights, shopping and leisure with an itinerary tailored to you.'],
         ['Maldives', 'overwater-bungalows-above-clear-blue-water-in-the-.jpg', 'Overwater bungalows above clear blue water in the Maldives', 'An island escape suited to your dates and accommodation preferences.'],
         ['Seychelles', 'seychelles-beach-with-granite-rocks-and-turquoise-.jpg', 'Seychelles beach with granite rocks and turquoise sea', 'Discover island landscapes and request a trip designed around your plans.'],
-        ['Thailand', 'golden-temple-in-bangkok-thailand.jpg', 'Golden temple in Bangkok, Thailand', 'Ask about a journey combining the places and experiences you prefer.'],
+        ['Thailand', 'thailand.jpg', 'Wooden longtail boat on a white-sand beach below limestone cliffs in Thailand', 'Ask about a journey combining the places and experiences you prefer.'],
         ['Egypt', 'visitors-near-the-pyramids-of-giza-in-egypt.jpg', 'Visitors near the Pyramids of Giza in Egypt', 'Explore historic sights through a proposal matched to your travel dates.'],
         ['Mauritius', 'mauritius-beach-with-palms-and-clear-ocean.jpg', 'Mauritius beach with palms and clear ocean', 'Plan an island getaway based on your group and preferred accommodation.'],
         ['Georgia', 'historic-architecture-and-hillside-views-in-tbilis.jpg', 'Historic architecture and hillside views in Tbilisi, Georgia', 'Discover a destination with a journey planned around your interests.'],

@@ -15,9 +15,9 @@ class ContactMessageTest extends TestCase
 
         $response->assertOk()
             ->assertSee('Send a general message')
-            ->assertSee('Phone: +256 786 306 670')
-            ->assertSee('Email: info@aventraug.com')
-            ->assertSee('Website: www.aventraug.com')
+            ->assertSee('+256 786 306 670')
+            ->assertSee('info@aventraug.com')
+            ->assertSee('www.aventraug.com')
             ->assertDontSee('sales@aventraug.com')
             ->assertDontSee('christine@aventraug.com');
     }

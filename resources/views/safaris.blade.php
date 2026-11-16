@@ -5,9 +5,9 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'video' => 'hero.mp4', // Placeholder video: swap for a page-specific clip
-        'image' => 'safari-vehicles-crossing-an-african-savanna.jpg',
-        'alt' => 'Safari vehicles crossing an African savanna',
+        'image' => 'lion2.webp',
+        'position' => '60% 35%',
+        'alt' => 'Lion and lioness resting together on a rock',
         'eyebrow' => 'Wildlife and wild places',
         'title' => 'Safaris',
         'text' => 'Gorillas, game drives and great waterfalls. Tell us when you would like to travel and we will check availability and pricing.',
