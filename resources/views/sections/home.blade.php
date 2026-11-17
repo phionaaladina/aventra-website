@@ -7,7 +7,7 @@
     ];
 @endphp
 <section id="home" class="home-hero" aria-roledescription="carousel" aria-label="Aventra highlights">
-    <x-bg-video class="home-hero-video" src="hero-2.mp4" poster="african-elephant-on-the-grasslands-of-the-masai-ma.jpg" eager />
+    <x-bg-video class="home-hero-video" src="hero.mp4" poster="african-elephant-on-the-grasslands-of-the-masai-ma.jpg" eager />
     <div class="wrap home-hero-content">
         {{-- White text on a dark gradient over the video; app.js rotates the slides and the dots switch them --}}
         <div class="hero-box rise" data-hero-slider>
