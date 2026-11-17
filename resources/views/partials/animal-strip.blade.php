@@ -1,7 +1,7 @@
 {{-- "Who you might meet": round animal photos with where to see them (home wildlife section and safaris page) --}}
 @php
     $animals = [
-        ['Mountain gorillas', 'Bwindi Impenetrable Forest', 'mountain-gorilla-in-the-lush-forests-of-western-ug.jpg', 'Mountain gorilla in a lush green forest'],
+        ['Mountain gorillas', 'Bwindi Impenetrable Forest', 'gorilla.jpg', 'Silverback mountain gorilla standing among green forest ferns'],
         ['Hippos', 'Kazinga Channel, Queen Elizabeth', 'hippo.jpg', 'Hippo walking beside its calf at the water’s edge'],
         ['Rothschild’s giraffes', 'Murchison Falls National Park', 'girafee.jpg', 'Group of giraffes standing together in green bush'],
         ['Grey crowned cranes', 'Uganda’s national bird', 'crane.jpg', 'Two grey crowned cranes facing each other'],

@@ -167,7 +167,7 @@ const REVEAL_EFFECTS = [
     ['.offer-panel, .intern-panel', 'reveal-zoom'],
     ['.package-number', 'reveal-drop'],
     ['.package-text > *', 'reveal-rise'],
-    ['.soft-panel, .cta-band', 'reveal-zoom'],
+    ['.soft-panel, .cta-band, .explore-banner, .trip-notes', 'reveal-zoom'],
     ['.value-pill, .animal-item', 'reveal-pop'],
     ['.image-frame', 'reveal-side'],
     ['.spotlight-collage', 'reveal-collage'],

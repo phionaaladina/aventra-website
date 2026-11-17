@@ -14,5 +14,10 @@
     ])
     @include('sections.about')
     @include('sections.how-we-work')
-    @include('sections.cta', ['image' => 'travel1.jpg'])
+    @include('sections.cta', [
+        'image' => 'travel1.jpg',
+        'title' => 'Start your journey with Aventra',
+        'text' => 'Whether you are planning to study, work or travel abroad, talk to our Kampala team and we will guide you from the very first step.',
+        'button' => 'Talk to Our Team',
+    ])
 @endsection

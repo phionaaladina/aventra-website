@@ -31,12 +31,23 @@
             @endforeach
         </div>
 
-        <div class="card mt-8 flex flex-col md:flex-row md:items-center justify-between gap-5 p-6 md:p-8">
-            <div>
-                <h3 class="display mb-2 text-ink font-heading font-semibold text-[1.25rem]">More places to explore</h3>
-                <p class="body-copy text-[1rem]">Explore these examples or request a journey to another country or city.</p>
+        {{-- Closing prompt for destinations not listed: bright gradient banner with a compass tile and a faint globe --}}
+        <div class="explore-banner mt-10">
+            <svg class="explore-banner-globe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/><path d="M4.5 6.5h15"/><path d="M4.5 17.5h15"/></svg>
+            <div class="explore-banner-body">
+                <span class="explore-banner-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
+                </span>
+                <div>
+                    <p class="explore-banner-eyebrow">Don’t see your destination?</p>
+                    <h3 class="display mb-2 text-white font-heading font-semibold text-[1.5rem] md:text-[1.875rem] leading-[1.2]">More places to explore</h3>
+                    <p class="max-w-xl leading-[1.6] text-[#e6f4f6] text-[1.0625rem]">These are just examples. Tell us any country or city you have in mind and we will plan the journey around you.</p>
+                </div>
             </div>
-            <a class="btn enquiry-link shrink-0 bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="trip" data-kind="Tour package" data-interest="Tour Packages" href="{{ route('contact') }}">Enquire About a Holiday</a>
+            <a class="btn enquiry-link explore-banner-btn shrink-0 bg-gold leading-[normal] text-ink font-bold text-[1rem]" data-enquiry="trip" data-kind="Tour package" data-interest="Tour Packages" href="{{ route('contact') }}">
+                Enquire About a Holiday
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
         </div>
     </div>
 </section>

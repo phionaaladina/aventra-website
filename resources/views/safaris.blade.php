@@ -13,5 +13,12 @@
         'text' => 'Gorillas, game drives and great waterfalls. Tell us when you would like to travel and we will check availability and pricing.',
     ])
     @include('sections.safaris')
-    @include('sections.cta')
+    @include('sections.cta', [
+        'background' => 'tiger.jpg',
+        'position' => '60% 30%',
+        'title' => 'Ready for your next wildlife adventure?',
+        'text' => 'Tell us the parks and animals you would love to see, your dates and group size, and we will put together a safari quotation for you.',
+        'button' => 'Plan My Safari',
+        'interest' => 'Safaris',
+    ])
 @endsection

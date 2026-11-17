@@ -1,7 +1,7 @@
 @php
     $trips = [
         ['Zanzibar', 'zanzibar-coast-with-turquoise-water-white-sand-and.jpg', 'Zanzibar coast with turquoise water, white sand and palms', 'Beaches, coastal scenery and local culture.', 'Tour package', 'Tour Packages'],
-        ['Bwindi Impenetrable National Park', 'mountain-gorilla-in-the-lush-forests-of-western-ug.jpg', 'Mountain gorilla in the lush forests of western Uganda', 'Forest scenery and gorilla trekking, subject to permits.', 'Wildlife safari', 'Safaris'],
+        ['Bwindi Impenetrable National Park', 'gorilla.jpg', 'Silverback mountain gorilla standing among green forest ferns in Uganda', 'Forest scenery and gorilla trekking, subject to permits.', 'Wildlife safari', 'Safaris'],
         ['Dubai', 'dubai-skyline-illuminated-at-night.jpg', 'Dubai skyline illuminated at night', 'City sights, shopping and leisure.', 'Tour package', 'Tour Packages'],
         ['Murchison Falls National Park', 'murchison-falls-cascading-through-a-green-landscap.jpg', 'Murchison Falls cascading through a green landscape in Uganda', 'River landscapes, wildlife and game drives.', 'Wildlife safari', 'Safaris'],
     ];

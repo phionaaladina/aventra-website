@@ -13,5 +13,11 @@
     ])
     @include('sections.study-abroad')
     @include('sections.careers')
-    @include('sections.cta')
+    @include('sections.cta', [
+        'background' => 'adults-studying-in-a-modern-library.jpg',
+        'title' => 'Ready to study abroad?',
+        'text' => 'Talk to us about the course and country you have in mind, and we will help you prepare your application and plan your move.',
+        'button' => 'Start My Application',
+        'interest' => 'Study Abroad',
+    ])
 @endsection

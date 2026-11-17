@@ -13,5 +13,11 @@
         'text' => 'Choose a destination, share your dates and group size, and we will check availability and send a tailored quotation.',
     ])
     @include('sections.tours')
-    @include('sections.cta')
+    @include('sections.cta', [
+        'image' => 'open-passport-with-travel-stamps.jpg',
+        'title' => 'Ready for your next holiday?',
+        'text' => 'Share your dream destination, travel dates and group size, and we will send you a tailored holiday quotation.',
+        'button' => 'Plan My Holiday',
+        'interest' => 'Tour Packages',
+    ])
 @endsection

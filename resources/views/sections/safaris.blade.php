@@ -2,7 +2,7 @@
     $ugandaSafaris = [
         ['Murchison Falls National Park', 'Northwestern Uganda', 'murchison-falls-cascading-through-a-green-landscap.jpg', 'Murchison Falls cascading through a green landscape in Uganda', 'River landscapes, wildlife and game drives.', 'girafee.jpg', 'Rothschild’s giraffes standing together in green bush'],
         ['Queen Elizabeth National Park', 'Western Uganda', 'lioness-resting-on-a-tree-branch-in-western-uganda.jpg', 'Lioness resting on a tree branch in western Uganda', 'Savannah wildlife and memorable landscapes.', 'hippo.jpg', 'Hippo walking beside its calf at the water’s edge'],
-        ['Bwindi Impenetrable National Park', 'Southwestern Uganda', 'mountain-gorilla-in-the-lush-forests-of-western-ug.jpg', 'Mountain gorilla in the lush forests of western Uganda', 'Forest scenery and gorilla trekking, subject to permits.', null, ''],
+        ['Bwindi Impenetrable National Park', 'Southwestern Uganda', 'gorilla.jpg', 'Silverback mountain gorilla standing among green forest ferns in Uganda', 'Forest scenery and gorilla trekking, subject to permits.', null, ''],
         ['Pian Upe Wildlife Reserve', 'Northeastern Uganda', 'antelopes-in-dry-grasslands.jpg', 'Antelopes grazing in open dry grasslands', 'Open landscapes and wildlife in northeastern Uganda.', null, ''],
     ];
 

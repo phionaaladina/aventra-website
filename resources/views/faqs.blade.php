@@ -12,5 +12,10 @@
         'text' => 'Common questions about our programs, scholarships, internships, visas and travel services.',
     ])
     @include('sections.faqs')
-    @include('sections.cta')
+    @include('sections.cta', [
+        'title' => 'Still have a question?',
+        'text' => 'If you could not find your answer here, our team is happy to help by phone, email or WhatsApp.',
+        'button' => 'Ask Our Team',
+        'faqLink' => false,
+    ])
 @endsection
