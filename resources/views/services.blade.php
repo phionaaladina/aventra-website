@@ -15,6 +15,8 @@
     @include('sections.services')
     @include('sections.airlines')
     @include('sections.cta', [
+        'background' => 'taxis-lined-up-at-an-airport-transport-hub.jpg',
+        'position' => '60% 55%',
         'title' => 'Need help with your next trip?',
         'text' => 'From flights and visas to hotels and airport transfers, tell us what you need and we will take care of the details.',
         'button' => 'Request a Service',

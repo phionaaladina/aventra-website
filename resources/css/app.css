@@ -500,9 +500,9 @@
     /* CTA band with a full photo background (Study Abroad): a dark neutral wash on the text side keeps white text readable without repeating the green footer */
     .cta-band-cover { position: relative; display: grid; gap: 26px; align-content: end; overflow: hidden; min-height: 380px; padding: 32px 28px; }
     .cta-band-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-    .cta-band-cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #0d1117f2 0%, #0d1117cc 55%, #0d111759 100%); }
+    .cta-band-cover::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, #0d1117f2 0%, #0d1117cc 55%, #0d111759 100%); }
     .cta-band-cover h2, .cta-band-cover p { text-shadow: 0 2px 12px #0009; }
-    .cta-band-cover .cta-band-text, .cta-band-cover .cta-band-actions { position: relative; z-index: 1; }
+    .cta-band-cover .cta-band-text, .cta-band-cover .cta-band-actions { position: relative; z-index: 2; }
     .cta-band-ghost { background: #ffffff1a; backdrop-filter: blur(6px); }
     .cta-band-ghost:hover { background: #ffffff33; }
     @media (min-width: 768px) {
