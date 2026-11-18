@@ -10,7 +10,6 @@
         'alt' => 'Two smiling young professionals reviewing plans on a tablet outside an office',
         'eyebrow' => 'Who we are',
         'title' => 'About Us',
-        'text' => 'A Kampala-based education, travel and career consultancy helping students, professionals and travellers pursue opportunities beyond borders.',
     ])
     @include('sections.about')
     @include('sections.how-we-work')

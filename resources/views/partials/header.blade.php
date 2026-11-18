@@ -5,6 +5,7 @@
     $childUrl = fn (array $child): string => route($child['route']).'#'.$child['anchor'];
 @endphp
 <header id="site-header" class="site-header z-40">
+    @include('partials.topbar')
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="wrap header-bar flex items-center justify-between gap-5">
         <a href="{{ route('home') }}" aria-label="Aventra home" class="shrink-0">

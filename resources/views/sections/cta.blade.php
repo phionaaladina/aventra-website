@@ -5,7 +5,7 @@
     - $faqLink: false hides the "read our FAQs" sentence (e.g. on the FAQs page itself)
     Optional photo (files in public/images):
     - $image: a light card with the photo on the right fading into white, so it does not repeat the dark green footer
-    - $background: the photo fills the whole card under a dark neutral wash, with white text on top; $position sets its focal point (CSS object-position)
+    - $background: the photo fills the whole card under a dark neutral wash, with white text on top; $position sets its focal point (CSS object-position); $credit shows a small photo credit (for licences that require attribution)
 --}}
 @php
     $isLightCard = isset($image) && ! isset($background);
@@ -26,6 +26,9 @@
         ])>
             @isset($background)
                 <img class="cta-band-cover-img" loading="lazy" alt="" src="{{ asset('images/'.$background) }}" @isset($position) style="object-position: {{ $position }}" @endisset>
+                @isset($credit)
+                    <small class="cta-band-credit">{{ $credit }}</small>
+                @endisset
             @elseif ($isLightCard)
                 <img class="cta-band-img" loading="lazy" alt="" src="{{ asset('images/'.$image) }}">
             @endisset
@@ -42,7 +45,7 @@
                 <a class="btn bg-gold leading-[normal] text-ink text-[1rem]" href="{{ $ctaHref }}">{{ $ctaButton }}</a>
                 <a @class([
                     'btn border leading-[normal] text-[1rem]',
-                    'border-[#4d7378] text-white' => $isPlain,
+                    'border-white/50 text-white' => $isPlain,
                     'border-teal text-teal' => $isLightCard,
                     'cta-band-ghost border-white/70 text-white' => isset($background),
                 ]) href="https://wa.me/256786306670" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>

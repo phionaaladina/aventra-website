@@ -5,11 +5,11 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'image' => 'students-hero.jpg',
-        'alt' => 'Three students reading through books and notes together on campus',
+        'image' => 'students-walking-together-on-a-university-campus.jpg',
+        'position' => 'center 30%',
+        'alt' => 'Four smiling students from different backgrounds walking together on a university campus with their notebooks',
         'eyebrow' => 'Your education, beyond borders',
         'title' => 'Study Abroad',
-        'text' => 'University admissions, scholarships, IELTS preparation, internships and careers abroad, from your first consultation to arrival.',
     ])
     @include('sections.study-abroad')
     @include('sections.careers')

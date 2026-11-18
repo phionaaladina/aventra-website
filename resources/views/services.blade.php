@@ -10,7 +10,6 @@
         'alt' => 'Blue suitcase with passport and tickets beside an aircraft and world landmarks',
         'eyebrow' => 'Practical support for every journey',
         'title' => 'Our Services',
-        'text' => 'From your first flight enquiry to accommodation and travel planning, find the service that fits your next step.',
     ])
     @include('sections.services')
     @include('sections.airlines')

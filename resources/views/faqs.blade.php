@@ -9,7 +9,6 @@
         'alt' => 'Open passport with travel stamps',
         'eyebrow' => 'Clear answers',
         'title' => 'Frequently Asked Questions',
-        'text' => 'Common questions about our programs, scholarships, internships, visas and travel services.',
     ])
     @include('sections.faqs')
     @include('sections.cta', [

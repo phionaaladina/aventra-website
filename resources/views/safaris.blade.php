@@ -10,7 +10,6 @@
         'alt' => 'Lion and lioness resting together on a rock',
         'eyebrow' => 'Wildlife and wild places',
         'title' => 'Safaris',
-        'text' => 'Gorillas, game drives and great waterfalls. Tell us when you would like to travel and we will check availability and pricing.',
     ])
     @include('sections.safaris')
     @include('sections.cta', [

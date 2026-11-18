@@ -5,16 +5,17 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'image' => 'tiger.jpg',
-        'position' => '56% 35%',
-        'alt' => 'Tiger resting in tall golden grass and looking towards the camera',
+        'image' => 'thailand.jpg',
+        'position' => 'center 52%',
+        'alt' => 'Wooden longtail boat on a white-sand beach below limestone cliffs in Thailand',
         'eyebrow' => 'Holidays shaped around you',
         'title' => 'Tour Packages',
-        'text' => 'Choose a destination, share your dates and group size, and we will check availability and send a tailored quotation.',
     ])
     @include('sections.tours')
     @include('sections.cta', [
-        'image' => 'open-passport-with-travel-stamps.jpg',
+        'background' => 'maldives-aerial.jpg',
+        'position' => '50% 62%',
+        'credit' => 'Photo: Matheenfaiz, CC BY-SA 4.0',
         'title' => 'Ready for your next holiday?',
         'text' => 'Share your dream destination, travel dates and group size, and we will send you a tailored holiday quotation.',
         'button' => 'Plan My Holiday',

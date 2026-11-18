@@ -69,10 +69,9 @@ onProgress();
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Home hero slideshow: the slides change on their own every 3.5 seconds for everyone (reduced-motion visitors get
-// a plain fade, see app.css); dots switch them, and hovering or keyboard focus pauses
+// a plain fade, see app.css); the back and forward arrows step through them, and hovering or keyboard focus pauses
 document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     const slides = [...slider.querySelectorAll('.hero-slide')];
-    const dots = [...slider.querySelectorAll('.hero-dot')];
     let current = 0;
 
     const show = (index) => {
@@ -83,10 +82,7 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
             slide.toggleAttribute('aria-hidden', !isActive);
             slide.querySelectorAll('a').forEach((link) => (isActive ? link.removeAttribute('tabindex') : (link.tabIndex = -1)));
         });
-        dots.forEach((dot, i) => {
-            dot.classList.toggle('is-active', i === current);
-            dot.toggleAttribute('aria-current', i === current);
-        });
+        slider.dispatchEvent(new CustomEvent('hero:slide', { detail: { index: current, count: slides.length } }));
     };
 
     let timer = null;
@@ -95,17 +91,56 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         timer = setInterval(() => show(current + 1), 3500);
     };
 
-    dots.forEach((dot, i) =>
-        dot.addEventListener('click', () => {
-            show(i);
-            start();
-        }),
-    );
+    slider.querySelector('[data-hero-prev]')?.addEventListener('click', () => show(current - 1));
+    slider.querySelector('[data-hero-next]')?.addEventListener('click', () => show(current + 1));
     slider.addEventListener('mouseenter', () => clearInterval(timer));
     slider.addEventListener('mouseleave', start);
     slider.addEventListener('focusin', () => clearInterval(timer));
     slider.addEventListener('focusout', start);
     start();
+});
+
+// Home hero video follows the slides: the one video is treated as equal parts (one per slide). When the slide
+// changes, the video dips to dark, jumps to that slide's part and plays it on a loop until the next change.
+// To use separate clips later, give each slide its own video file instead.
+document.querySelectorAll('[data-hero-video]').forEach((video) => {
+    const slider = video.closest('section')?.querySelector('[data-hero-slider]');
+    if (!slider) {
+        return;
+    }
+    const slideCount = slider.querySelectorAll('.hero-slide').length;
+    let segmentIndex = 0;
+
+    const segmentBounds = () => {
+        const length = video.duration / slideCount;
+        return [segmentIndex * length, (segmentIndex + 1) * length];
+    };
+
+    const jumpToSegment = () => {
+        if (!Number.isFinite(video.duration)) {
+            return;
+        }
+        video.classList.add('is-switching');
+        window.setTimeout(() => {
+            video.currentTime = segmentBounds()[0];
+        }, 250);
+    };
+
+    video.addEventListener('seeked', () => video.classList.remove('is-switching'));
+    // Keep playback inside the current slide's part
+    video.addEventListener('timeupdate', () => {
+        if (!Number.isFinite(video.duration) || video.classList.contains('is-switching')) {
+            return;
+        }
+        const [start, end] = segmentBounds();
+        if (video.currentTime >= end - 0.15 || video.currentTime < start - 0.5) {
+            video.currentTime = start;
+        }
+    });
+    slider.addEventListener('hero:slide', (event) => {
+        segmentIndex = event.detail.index;
+        jumpToSegment();
+    });
 });
 
 // Image swap: [data-img-swap] holds two stacked photos. Hovering switches to the other photo, and while on
