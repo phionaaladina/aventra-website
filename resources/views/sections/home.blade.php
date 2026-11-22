@@ -1,31 +1,27 @@
-@php
-    // [title, gold-highlighted end of title, button label, button link]
-    $heroSlides = [
-        ['Connecting flights, destinations and', 'experiences', 'Explore Travel Services', route('services')],
-        ['Unforgettable wildlife', 'safaris', 'Explore Safaris', route('safaris')],
-        ['Holiday packages to', 'iconic places', 'Explore Tour Packages', route('tours')],
-        ['Study abroad and', 'internships', 'Explore Study Abroad', route('study-abroad')],
-    ];
-@endphp
+@php($hero = $page->section('hero'))
 <section id="home" class="home-hero" aria-roledescription="carousel" aria-label="Aventra highlights">
-    <x-bg-video class="home-hero-video" src="hero.mp4" poster="african-elephant-on-the-grasslands-of-the-masai-ma.jpg" eager data-hero-video />
+    @if (filled($hero['video']))
+        <x-bg-video class="home-hero-video" :src="$hero['video']" :poster="$hero['poster']" eager data-hero-video />
+    @else
+        <img class="home-hero-video object-cover" loading="eager" alt="" src="{{ asset($hero['poster']) }}">
+    @endif
     <div class="wrap home-hero-content">
         {{-- White text on a dark gradient over the video; app.js rotates the slides on its own and the arrows step through them --}}
         <div class="hero-box rise" data-hero-slider>
             <div class="hero-slides">
-                @foreach ($heroSlides as [$title, $accent, $button, $url])
+                @foreach ($page->items('hero', 'slides') as $slide)
                     <div @class(['hero-slide', 'is-active' => $loop->first]) role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $loop->count }}" @unless ($loop->first) aria-hidden="true" @endunless>
                         @if ($loop->first)
-                            <h1 class="hero-slide-title">{{ $title }} <span class="hero-accent">{{ $accent }}</span></h1>
+                            <h1 class="hero-slide-title">{{ $slide['title'] }} <span class="hero-accent">{{ $slide['accent'] ?? '' }}</span></h1>
                         @else
-                            <p class="hero-slide-title">{{ $title }} <span class="hero-accent">{{ $accent }}</span></p>
+                            <p class="hero-slide-title">{{ $slide['title'] }} <span class="hero-accent">{{ $slide['accent'] ?? '' }}</span></p>
                         @endif
                         <div class="hero-actions">
-                            <a class="btn hero-btn hero-btn-primary" href="{{ $url }}" @unless ($loop->first) tabindex="-1" @endunless>
-                                {{ $button }}
+                            <a class="btn hero-btn hero-btn-primary" href="{{ \App\Cms\Links::url($slide['link'] ?? null) }}" @unless ($loop->first) tabindex="-1" @endunless>
+                                {{ $slide['button'] }}
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </a>
-                            <a class="btn hero-btn hero-btn-glass text-white" href="{{ route('contact') }}" @unless ($loop->first) tabindex="-1" @endunless>Talk to Us</a>
+                            <a class="btn hero-btn hero-btn-glass text-white" href="{{ route('contact') }}" @unless ($loop->first) tabindex="-1" @endunless>{{ $hero['secondary_button'] }}</a>
                         </div>
                     </div>
                 @endforeach

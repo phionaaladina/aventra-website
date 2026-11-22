@@ -1,14 +1,8 @@
 @php
-    // Opened by any element with data-enquiry="<type>" (see app.js)
-    $modals = [
-        'flight' => ['Air Ticket Enquiry', 'Tell us where and when you would like to fly. We will check routes and fares and get back to you.'],
-        'visa' => ['Visa Enquiry', 'Share your destination and travel plans. Aventra provides advisory and documentation support; visa decisions rest with the embassy.'],
-        'study' => ['Study Abroad Enquiry', 'Tell us where and what you would like to study and we will guide you through admissions and scholarships.'],
-        'trip' => ['Check Availability & Get a Quote', 'Share your dates and group size. We will check options and send a quotation; this form does not book or reserve travel.'],
-        'hotel' => ['Hotel Enquiry', 'Tell us where and when you need to stay. Rates and availability are confirmed individually.'],
-        'transfer' => ['Airport Transfer Enquiry', 'Arrange airport pick-ups, drop-offs and airport-to-hotel transport. Vehicles and prices are confirmed on enquiry.'],
-        'general' => ['Send an Enquiry', 'Tell us what you would like to explore and Aventra will help you understand the next practical step.'],
-    ];
+    // Opened by any element with data-enquiry="<type>" (see app.js); headings and intros come from Site-wide settings
+    $forms = $site->section('enquiry_forms');
+    $modals = collect(['flight', 'visa', 'study', 'trip', 'hotel', 'transfer', 'general'])
+        ->mapWithKeys(fn (string $type) => [$type => [$forms["{$type}_title"], $forms["{$type}_intro"]]]);
 @endphp
 @foreach ($modals as $type => [$title, $intro])
     <dialog id="enquiry-{{ $type }}" class="enquiry-modal" aria-labelledby="enquiry-{{ $type }}-title">

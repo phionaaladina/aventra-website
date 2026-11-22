@@ -1,20 +1,12 @@
-{{-- "Who you might meet": round animal photos with where to see them (home wildlife section and safaris page) --}}
-@php
-    $animals = [
-        ['Mountain gorillas', 'Bwindi Impenetrable Forest', 'gorilla.jpg', 'Silverback mountain gorilla standing among green forest ferns'],
-        ['Hippos', 'Kazinga Channel, Queen Elizabeth', 'hippo.jpg', 'Hippo walking beside its calf at the water’s edge'],
-        ['Rothschild’s giraffes', 'Murchison Falls National Park', 'girafee.jpg', 'Group of giraffes standing together in green bush'],
-        ['Grey crowned cranes', 'Uganda’s national bird', 'crane.jpg', 'Two grey crowned cranes facing each other'],
-    ];
-@endphp
+{{-- "Who you might meet": round animal photos with where to see them (home wildlife section and safaris page), from Site-wide settings --}}
 <div class="animal-strip">
     <ul class="animal-list">
-        @foreach ($animals as [$name, $place, $image, $alt])
+        @foreach ($site->items('animals', 'items') as $animal)
             <li class="animal-item">
-                <img class="animal-photo" loading="lazy" alt="{{ $alt }}" src="{{ asset('images/'.$image) }}">
+                <img class="animal-photo" loading="lazy" alt="{{ $animal['alt'] ?? '' }}" src="{{ asset($animal['image']) }}">
                 <span>
-                    <strong class="animal-name">{{ $name }}</strong>
-                    <span class="animal-place">{{ $place }}</span>
+                    <strong class="animal-name">{{ $animal['name'] }}</strong>
+                    <span class="animal-place">{{ $animal['place'] }}</span>
                 </span>
             </li>
         @endforeach

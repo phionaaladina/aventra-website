@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="@yield('description', 'Aventra International Agency Ltd — education, international careers and travel services in Uganda.')">
-    <title>@yield('title', 'Aventra International Agency Ltd | Study, Travel & Work Without Borders')</title>
+    <meta name="description" content="{{ ($page ?? $site)->metaDescription() }}">
+    <title>{{ ($page ?? $site)->metaTitle() }}</title>
 
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">

@@ -1,0 +1,112 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Cms\Pages\HomePage;
+use App\Models\Page;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class PageContentTest extends TestCase
+{
+    use RefreshDatabase;
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function pagesWithStartingContent(): array
+    {
+        return [
+            'home' => ['home', 'Popular Trips'],
+            'about' => ['about', 'Our Core Values'],
+            'services' => ['services', 'Visa Application Assistance'],
+            'tours' => ['tours', 'Holiday Packages'],
+            'safaris' => ['safaris', 'Regional Safaris'],
+            'study abroad' => ['study-abroad', 'China Scholarship Opportunities'],
+            'faqs' => ['faqs', 'Is visa approval guaranteed?'],
+            'contact' => ['contact', 'Send a general message'],
+        ];
+    }
+
+    #[DataProvider('pagesWithStartingContent')]
+    public function test_page_shows_its_starting_content_before_an_admin_saves_anything(string $routeName, string $expectedText): void
+    {
+        $this->get(route($routeName))
+            ->assertOk()
+            ->assertSee($expectedText);
+    }
+
+    public function test_saved_section_content_replaces_the_starting_content(): void
+    {
+        Page::factory()->slug('faqs')->create([
+            'content' => [
+                'faqs' => ['items' => [['question' => 'Do you arrange group tours?', 'answer' => 'Yes, for any group size.']]],
+            ],
+        ]);
+
+        $this->get(route('faqs'))
+            ->assertOk()
+            ->assertSee('Do you arrange group tours?')
+            ->assertDontSee('Is visa approval guaranteed?');
+    }
+
+    public function test_fields_missing_from_a_saved_section_fall_back_to_the_starting_content(): void
+    {
+        Page::factory()->slug('about')->create([
+            'content' => ['values' => ['title' => 'What we stand for']],
+        ]);
+
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('What we stand for')
+            ->assertSee('Integrity');
+    }
+
+    public function test_site_wide_contact_details_are_shown_on_every_page(): void
+    {
+        $contact = ['phone' => '+256 700 111 222', 'email' => 'hello@example.com', 'whatsapp' => '256700111222'];
+        Page::factory()->slug(Page::SITE)->create(['content' => ['contact' => $contact]]);
+
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('+256 700 111 222')
+            ->assertSee('href="tel:+256700111222"', false)
+            ->assertSee('hello@example.com')
+            ->assertSee('https://wa.me/256700111222', false)
+            ->assertDontSee('+256 786 306 670');
+    }
+
+    public function test_page_uses_its_saved_search_engine_title_or_the_standard_one(): void
+    {
+        $this->get(route('home'))->assertSee('<title>'.e((new HomePage)->metaTitle()).'</title>', false);
+
+        Page::factory()->slug('home')->create(['meta_title' => 'Aventra | Travel from Kampala']);
+
+        $this->get(route('home'))->assertSee('<title>Aventra | Travel from Kampala</title>', false);
+    }
+
+    public function test_admin_text_is_escaped_when_shown_on_the_website(): void
+    {
+        Page::factory()->slug('about')->create([
+            'content' => ['values' => ['title' => '<script>alert(1)</script>']],
+        ]);
+
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertDontSee('<script>alert(1)</script>', false)
+            ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
+    }
+
+    public function test_button_with_an_unknown_link_goes_to_the_home_page(): void
+    {
+        Page::factory()->slug('home')->create([
+            'content' => ['hero' => ['slides' => [['title' => 'Fly with us', 'button' => 'Book now', 'link' => 'not-a-page']]]],
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Fly with us')
+            ->assertSee('href="'.route('home').'"', false);
+    }
+}

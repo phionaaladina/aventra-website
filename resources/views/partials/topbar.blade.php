@@ -1,10 +1,11 @@
 @php
-    // Contact details that scroll from left to right across the top bar
+    // Contact details (Site-wide settings) that scroll from left to right across the top bar
+    $contact = $site->section('contact');
     $topbarItems = [
-        ['tel:+256786306670', '+256 786 306 670', 'phone'],
-        ['mailto:info@aventraug.com', 'info@aventraug.com', 'mail'],
-        [null, 'Amponye Complex, Ntinda · First Floor, Room 228', 'pin'],
-        ['https://wa.me/256786306670', 'WhatsApp us', 'chat'],
+        ['tel:'.preg_replace('/[^\d+]/', '', $contact['phone']), $contact['phone'], 'phone'],
+        ['mailto:'.$contact['email'], $contact['email'], 'mail'],
+        [null, $contact['address_topbar'], 'pin'],
+        ['https://wa.me/'.$contact['whatsapp'], 'WhatsApp us', 'chat'],
     ];
     $topbarIcons = [
         'phone' => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',

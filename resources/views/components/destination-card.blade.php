@@ -2,7 +2,7 @@
 @props(['name', 'text', 'image', 'alt', 'kind', 'interest', 'subtitle' => null, 'button' => null])
 <article {{ $attributes->merge(['class' => 'destination-card']) }}>
     <div class="destination-card-media">
-        <img class="destination-card-img" loading="lazy" alt="{{ $alt }}" src="{{ asset('images/'.$image) }}">
+        <img class="destination-card-img" loading="lazy" alt="{{ $alt }}" src="{{ asset($image) }}">
     </div>
     <div class="destination-card-body">
         <h3 class="destination-card-name">{{ $name }}</h3>
