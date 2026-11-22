@@ -77,6 +77,32 @@ class PageContentTest extends TestCase
             ->assertDontSee('+256 786 306 670');
     }
 
+    public function test_social_media_links_are_shown_in_the_footer_and_on_the_contact_page(): void
+    {
+        $instagram = 'href="https://www.instagram.com/aventra_international_agency/"';
+
+        $this->get(route('about'))->assertOk()->assertSee($instagram, false)->assertDontSee('Follow us');
+
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('Follow us')
+            ->assertSee('aria-label="Aventra on Pinterest"', false)
+            ->assertSee('href="https://pin.it/3NnGcPATh"', false);
+
+        $this->assertSame(2, substr_count($this->get(route('contact'))->getContent(), $instagram));
+    }
+
+    public function test_social_media_icon_with_an_empty_link_is_hidden(): void
+    {
+        Page::factory()->slug(Page::SITE)->create(['content' => ['socials' => ['snapchat' => '', 'x' => 'https://x.com/aventra_new']]]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('Aventra on Snapchat')
+            ->assertSee('href="https://x.com/aventra_new"', false)
+            ->assertSee('Aventra on Instagram');
+    }
+
     public function test_page_uses_its_saved_search_engine_title_or_the_standard_one(): void
     {
         $this->get(route('home'))->assertSee('<title>'.e((new HomePage)->metaTitle()).'</title>', false);

@@ -1,4 +1,4 @@
-import { suggest } from './places';
+import { standardise, suggest } from './places';
 
 const ICONS = {
     menu: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>',
@@ -467,7 +467,15 @@ function setupPlaceField(input) {
         // Trip form shows the featured packages straight away
         if (input.dataset.places === 'trips' && !input.value) update();
     });
-    input.addEventListener('blur', close);
+    input.addEventListener('blur', () => {
+        close();
+        // A short form left in the box ("ug", "ebbs", "kla") becomes the full name, so enquiries read the same
+        const standard = standardise(input.dataset.places, input.value);
+        if (standard && standard !== input.value) {
+            input.value = standard;
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    });
     input.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();

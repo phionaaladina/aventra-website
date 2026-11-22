@@ -70,8 +70,9 @@
     </div>
 
     <div class="footer-bottom">
-        <div class="wrap footer-bottom-inner flex flex-col sm:flex-row items-center justify-between gap-3 py-6 text-[0.875rem]">
-            <p>&copy; {{ date('Y') }} {{ $brand['copyright'] }}. All rights reserved.</p>
+        <div class="wrap footer-bottom-inner flex flex-col lg:flex-row items-center justify-between gap-4 py-6 text-[0.875rem]">
+            <p class="text-center lg:text-left">&copy; {{ date('Y') }} {{ $brand['copyright'] }}. All rights reserved.</p>
+            @include('partials.socials', ['class' => 'footer-socials justify-center'])
             <a class="footer-top-link" href="#top">
                 Back to top
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>

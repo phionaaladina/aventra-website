@@ -32,6 +32,10 @@
                 </a>
                 @endif
             </address>
+            @if (\App\Cms\Socials::linked($site->section('socials')))
+                <p class="field-label mt-8 mb-3">Follow us</p>
+                @include('partials.socials', ['class' => 'contact-socials'])
+            @endif
             <a class="btn mt-8 bg-teal hover:bg-[#127a82] leading-[normal] text-white font-bold text-[1rem]" href="https://wa.me/{{ $contact['whatsapp'] }}" target="_blank" rel="noopener noreferrer">{{ $section['whatsapp_button'] }}</a>
         </div>
 

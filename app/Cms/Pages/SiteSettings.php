@@ -4,7 +4,9 @@ namespace App\Cms\Pages;
 
 use App\Cms\Fields;
 use App\Cms\PageBlueprint;
+use App\Cms\Socials;
 use Filament\Schemas\Components\Fieldset;
+use Filament\Support\Icons\Heroicon;
 
 /**
  * Details used on every page: contact information, logo, footer and the sections shared by several pages.
@@ -23,7 +25,7 @@ class SiteSettings extends PageBlueprint
 
     public function summary(): string
     {
-        return 'Phone, email, address, WhatsApp, logo, footer, airline logos, animals and enquiry pop-ups.';
+        return 'Phone, email, address, WhatsApp, social media, logo, footer, airline logos, animals and enquiry pop-ups.';
     }
 
     public function routeName(): ?string
@@ -62,6 +64,13 @@ class SiteSettings extends PageBlueprint
                 Fields::text('website_label', 'Website (as shown)'),
                 Fields::text('website_url', 'Website link')->url(),
             ]),
+            $this->section('socials', 'Social media', 'The social media icons in the footer and on the Contact page. Paste the full link to each profile; leave a box empty to hide that icon.', collect(Socials::NETWORKS)
+                ->map(fn (array $network, string $key) => Fields::text($key, $network['label'])
+                    ->url()
+                    ->placeholder('https://…')
+                    ->prefixIcon(Heroicon::OutlinedLink))
+                ->values()
+                ->all()),
             $this->section('brand', 'Logo and footer', 'The logo at the top of every page and the footer at the bottom.', [
                 Fields::image('logo', 'Logo', 'A PNG with a transparent background looks best.', required: true),
                 Fields::alt('logo_alt', 'Logo description'),
@@ -123,6 +132,15 @@ class SiteSettings extends PageBlueprint
                 'address_full' => "Amponye Complex, Ntinda\nFirst Floor, Room 228\nKampala, Uganda",
                 'website_label' => 'www.aventraug.com',
                 'website_url' => 'https://www.aventraug.com',
+            ],
+            'socials' => [
+                'instagram' => 'https://www.instagram.com/aventra_international_agency/',
+                'facebook' => 'https://www.facebook.com/share/1cHGZAq6JR/',
+                'tiktok' => 'https://www.tiktok.com/@aventra.international.ug',
+                'x' => 'https://x.com/aventra_intl_ug',
+                'linkedin' => 'https://www.linkedin.com/company/aventra-international-agency-ltd/',
+                'snapchat' => 'https://snapchat.com/t/JTfun4uX',
+                'pinterest' => 'https://pin.it/3NnGcPATh',
             ],
             'brand' => [
                 'logo' => 'images/logo-header-transparent.png',
