@@ -5,6 +5,14 @@
     @else
         <img class="home-hero-video object-cover" loading="eager" alt="" src="{{ asset($hero['poster']) }}">
     @endif
+    {{-- Headlines with their own video: each clip fades in over the main video while its headline shows (app.js) --}}
+    @foreach ($page->items('hero', 'slides') as $slide)
+        @if (filled($slide['video'] ?? null))
+            <video class="home-hero-video home-hero-slide-video" muted loop playsinline preload="auto" poster="{{ asset($hero['poster']) }}" aria-hidden="true" data-slide-video="{{ $loop->index }}" @if (filled($slide['video_position'] ?? null)) style="object-position: {{ $slide['video_position'] }}" @endif>
+                <source src="{{ asset($slide['video']) }}" type="video/mp4">
+            </video>
+        @endif
+    @endforeach
     <div class="wrap home-hero-content">
         {{-- White text on a dark gradient over the video; app.js rotates the slides on its own and the arrows step through them --}}
         <div class="hero-box rise" data-hero-slider>
@@ -26,14 +34,13 @@
                     </div>
                 @endforeach
             </div>
-            <div class="hero-arrows">
-                <button type="button" class="hero-arrow" data-hero-prev aria-label="Previous slide">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
-                <button type="button" class="hero-arrow" data-hero-next aria-label="Next slide">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-            </div>
         </div>
     </div>
+    {{-- Back / forward arrows at the far left and right edges, halfway down the banner --}}
+    <button type="button" class="hero-arrow hero-arrow-prev" data-hero-prev aria-label="Previous slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="hero-arrow hero-arrow-next" data-hero-next aria-label="Next slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
 </section>

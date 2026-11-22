@@ -50,6 +50,11 @@ class HomePage extends PageBlueprint
                     Fields::text('accent', 'Gold words at the end', 'Shown in gold straight after the headline.'),
                     Fields::text('button', 'Button text', required: true),
                     Fields::link('link'),
+                    Fields::video('video', 'This headline’s own video (optional)')
+                        ->helperText('Plays while this headline is showing. Leave empty to use its part of the background video. A wide (landscape) MP4 works best, short and without sound.')
+                        ->columnSpanFull(),
+                    Fields::focus('video_position', 'Video focus point')
+                        ->helperText('If the important part of this headline’s video is cut off, choose where it is.'),
                 ])->minItems(1),
                 Fields::text('secondary_button', 'Second button text', 'The see-through button next to the main one; it goes to the Contact page.', required: true),
             ]),
@@ -138,8 +143,8 @@ class HomePage extends PageBlueprint
                 'slides' => [
                     ['title' => 'Connecting flights, destinations and', 'accent' => 'experiences', 'button' => 'Explore Travel Services', 'link' => 'services'],
                     ['title' => 'Unforgettable wildlife', 'accent' => 'safaris', 'button' => 'Explore Safaris', 'link' => 'safaris'],
-                    ['title' => 'Holiday packages to', 'accent' => 'iconic places', 'button' => 'Explore Tour Packages', 'link' => 'tours'],
-                    ['title' => 'Study abroad and', 'accent' => 'internships', 'button' => 'Explore Study Abroad', 'link' => 'study-abroad'],
+                    ['title' => 'Holiday packages to', 'accent' => 'iconic places', 'button' => 'Explore Tour Packages', 'link' => 'tours', 'video' => 'videos/tour.mp4'],
+                    ['title' => 'Study abroad and', 'accent' => 'internships', 'button' => 'Explore Study Abroad', 'link' => 'study-abroad', 'video' => 'videos/study2.mp4', 'video_position' => '50% 62%'],
                 ],
                 'secondary_button' => 'Talk to Us',
             ],

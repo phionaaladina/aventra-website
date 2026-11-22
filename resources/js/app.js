@@ -69,8 +69,10 @@ onProgress();
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Home hero slideshow: the slides change on their own every 3.5 seconds for everyone (reduced-motion visitors get
-// a plain fade, see app.css); the back and forward arrows step through them, and hovering or keyboard focus pauses
+// a plain fade, see app.css). The arrows at the banner's edges step through them and the timer carries on from
+// there. Only keyboard focus on the headline buttons pauses it, so keyboard users can reach a button.
 document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
+    const section = slider.closest('section') ?? slider;
     const slides = [...slider.querySelectorAll('.hero-slide')];
     let current = 0;
 
@@ -91,11 +93,13 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         timer = setInterval(() => show(current + 1), 3500);
     };
 
-    slider.querySelector('[data-hero-prev]')?.addEventListener('click', () => show(current - 1));
-    slider.querySelector('[data-hero-next]')?.addEventListener('click', () => show(current + 1));
-    slider.addEventListener('mouseenter', () => clearInterval(timer));
-    slider.addEventListener('mouseleave', start);
-    slider.addEventListener('focusin', () => clearInterval(timer));
+    const step = (by) => {
+        show(current + by);
+        start();
+    };
+    section.querySelector('[data-hero-prev]')?.addEventListener('click', () => step(-1));
+    section.querySelector('[data-hero-next]')?.addEventListener('click', () => step(1));
+    slider.addEventListener('focusin', (event) => event.target.matches(':focus-visible') && clearInterval(timer));
     slider.addEventListener('focusout', start);
     start();
 });
@@ -141,6 +145,40 @@ document.querySelectorAll('[data-hero-video]').forEach((video) => {
         segmentIndex = event.detail.index;
         jumpToSegment();
     });
+});
+
+// Headlines with their own video ([data-slide-video="slide number"]): while that headline shows, its clip fades in
+// over the main video and plays from the start; the main video pauses underneath. Reduced-motion and data-saver
+// visitors keep the still poster.
+document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
+    const section = slider.closest('section');
+    const clips = [...section.querySelectorAll('[data-slide-video]')];
+    if (!clips.length) {
+        return;
+    }
+    const main = section.querySelector('[data-hero-video]');
+    const canPlay = !(prefersReducedMotion || navigator.connection?.saveData);
+
+    const showClipFor = (index) => {
+        let hasOwnClip = false;
+        clips.forEach((clip) => {
+            const isCurrent = canPlay && Number(clip.dataset.slideVideo) === index;
+            hasOwnClip ||= isCurrent;
+            clip.classList.toggle('is-shown', isCurrent);
+            if (isCurrent) {
+                clip.currentTime = 0;
+                clip.play().catch(() => {});
+            } else {
+                clip.pause();
+            }
+        });
+        if (main && canPlay) {
+            hasOwnClip ? main.pause() : main.play().catch(() => {});
+        }
+    };
+
+    slider.addEventListener('hero:slide', (event) => showClipFor(event.detail.index));
+    showClipFor(0);
 });
 
 // Image swap: [data-img-swap] holds two stacked photos. Hovering switches to the other photo, and while on

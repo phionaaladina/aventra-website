@@ -77,6 +77,17 @@ class PageContentTest extends TestCase
             ->assertDontSee('+256 786 306 670');
     }
 
+    public function test_home_banner_headline_plays_its_own_video_when_it_has_one(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-slide-video="2"', false)
+            ->assertSee(asset('videos/tour.mp4'), false)
+            ->assertSee('data-slide-video="3"', false)
+            ->assertSee(asset('videos/study2.mp4'), false)
+            ->assertDontSee('data-slide-video="0"', false);
+    }
+
     public function test_social_media_links_are_shown_in_the_footer_and_on_the_contact_page(): void
     {
         $instagram = 'href="https://www.instagram.com/aventra_international_agency/"';

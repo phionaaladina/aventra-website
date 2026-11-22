@@ -578,6 +578,9 @@
     .home-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s ease; }
     /* Brief dip to the dark hero background while the video jumps to the next slide's part (see app.js) */
     .home-hero-video.is-switching { opacity: 0; }
+    /* A headline's own video sits over the main one and fades in only while that headline shows */
+    .home-hero-slide-video { opacity: 0; transition: opacity 0.4s ease; }
+    .home-hero-slide-video.is-shown { opacity: 1; }
     /* Dark ink shade on the text side that fades out, so the right of the video stays clear */
     /* Neutral (not green) shade, only behind the text on the left, so the video stays bright */
     .home-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #0000008c 0%, #00000059 38%, #0000 68%); pointer-events: none; }
@@ -598,10 +601,19 @@
     .hero-slide .hero-btn { min-height: 52px; padding: 13px 26px; font-family: Barlow, 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; }
     .hero-btn-primary { background: var(--gold); color: var(--ink); box-shadow: 0 10px 28px #efc33a40; transition: transform 0.2s, box-shadow 0.2s; }
     .hero-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px #efc33a59; }
-    .hero-arrows { display: flex; gap: 10px; margin-top: 40px; }
-    .hero-arrow { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid #ffffff59; border-radius: 999px; background: #ffffff14; color: #fff; backdrop-filter: blur(6px); cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    /* Arrows at the far left and right edges, halfway down the banner; the text is padded clear of them */
+    .hero-arrow { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid #ffffff59; border-radius: 999px; background: #ffffff14; color: #fff; backdrop-filter: blur(6px); cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
     .hero-arrow:hover { border-color: var(--gold); background: var(--gold); color: var(--ink); }
     .hero-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .hero-arrow-prev { left: 20px; }
+    .hero-arrow-next { right: 20px; }
+    .home-hero-content { padding-inline: max(clamp(20px, 4vw, 48px), 84px); }
+    @media (max-width: 767px) {
+        .hero-arrow { width: 38px; height: 38px; }
+        .hero-arrow-prev { left: 8px; }
+        .hero-arrow-next { right: 8px; }
+        .home-hero-content { padding-inline: 54px; }
+    }
     .hero-eyebrow { display: flex; align-items: center; gap: 14px; color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
     .hero-eyebrow::before { content: ''; width: 28px; height: 2px; border-radius: 2px; background: var(--gold); flex-shrink: 0; }
     .hero-btn { gap: 8px; min-height: 46px; padding: 11px 22px; font-size: 0.92rem; font-weight: 600; line-height: normal; }
