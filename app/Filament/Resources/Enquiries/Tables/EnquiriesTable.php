@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Enquiries\Tables;
 
+use App\EnquiryForm;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -45,10 +46,7 @@ class EnquiriesTable
             ->filters([
                 SelectFilter::make('form_type')
                     ->label('Form')
-                    ->options([
-                        'general enquiry' => 'General enquiry',
-                        'destination enquiry' => 'Trip / destination enquiry',
-                    ]),
+                    ->options(EnquiryForm::filterOptions()),
             ])
             ->recordActions([
                 ViewAction::make(),

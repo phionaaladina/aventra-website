@@ -13,7 +13,9 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -34,6 +36,8 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(asset('images/logo-header-transparent.png'))
             ->brandLogoHeight('2.75rem')
             ->favicon(asset('favicon.png'))
+            // Travel photo behind the sign-in card (only affects the sign-in and password reset pages)
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View => view('filament.sign-in-background'))
             ->colors([
                 'primary' => Color::hex('#168f98'),
             ])

@@ -56,7 +56,6 @@ class HomePage extends PageBlueprint
                     Fields::focus('video_position', 'Video focus point')
                         ->helperText('If the important part of this headline’s video is cut off, choose where it is.'),
                 ])->minItems(1),
-                Fields::text('secondary_button', 'Second button text', 'The see-through button next to the main one; it goes to the Contact page.', required: true),
             ]),
             $this->section('services', '2. Our Travel Services', 'The six photo tiles linking to each service.', [
                 ...Fields::heading(intro: true),
@@ -146,7 +145,6 @@ class HomePage extends PageBlueprint
                     ['title' => 'Holiday packages to', 'accent' => 'iconic places', 'button' => 'Explore Tour Packages', 'link' => 'tours', 'video' => 'videos/tour.mp4'],
                     ['title' => 'Study abroad and', 'accent' => 'internships', 'button' => 'Explore Study Abroad', 'link' => 'study-abroad', 'video' => 'videos/study1.mp4'],
                 ],
-                'secondary_button' => 'Talk to Us',
             ],
             'services' => [
                 'eyebrow' => 'Plan with confidence',
