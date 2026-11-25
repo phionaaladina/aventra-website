@@ -743,6 +743,27 @@
     .place-option small { display: block; color: var(--muted); font-size: 0.8rem; }
     .place-option:hover, .place-option[aria-selected='true'] { background: #edf3f0; }
 
+    /* Flight quote bar: open at the top of the home and Services pages, overlapping the bottom of the banner */
+    .flight-quote { position: relative; z-index: 5; margin-top: -40px; }
+    .home-hero:has(+ .flight-quote) .home-hero-content, .page-hero:has(+ .flight-quote) .page-hero-content { padding-bottom: 88px; }
+    .flight-quote-card { padding: 20px; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 22px; background: #fff; box-shadow: 0 24px 56px #08636529; }
+    .flight-quote-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+    .flight-quote-title { display: flex; align-items: center; gap: 10px; color: var(--ink); font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-weight: 700; }
+    .flight-quote-title svg { color: var(--teal); }
+    .flight-quote-head legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .flight-quote-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .flight-quote-submit { gap: 8px; min-height: 50px; white-space: nowrap; }
+    @media (min-width: 640px) {
+        .flight-quote-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .flight-quote-submit { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1024px) {
+        .flight-quote { margin-top: -56px; }
+        .flight-quote-card { padding: 22px 26px 26px; }
+        .flight-quote-fields { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+        .flight-quote-submit { grid-column: auto; }
+    }
+
     @media (max-width: 767px) {
         .form-grid { grid-template-columns: 1fr; }
         .wide { grid-column: auto; }

@@ -127,7 +127,7 @@ class SiteSettings extends PageBlueprint
                 'email' => 'info@aventraug.com',
                 'whatsapp' => '256786306670',
                 'whatsapp_message' => 'Hello Aventra, I would like to make an enquiry.',
-                'address_short' => 'Amponye Complex, Ntinda, Kampala',
+                'address_short' => 'Amponye Complex, Ntinda · First Floor, Room 228',
                 'address_topbar' => 'Amponye Complex, Ntinda · First Floor, Room 228',
                 'address_full' => "Amponye Complex, Ntinda\nFirst Floor, Room 228\nKampala, Uganda",
                 'website_label' => 'www.aventraug.com',

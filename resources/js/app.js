@@ -618,8 +618,35 @@ document.querySelectorAll('.enquiry-modal').forEach((dialog) => {
     dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
 });
 
+// Flight quote bar ([data-flight-quote]): "Get a quote" copies the route and dates into the flight pop-up and opens it,
+// where the visitor adds passengers, class and contact details. Without the pop-up it goes to the contact page.
+document.querySelectorAll('[data-flight-quote]').forEach((bar) => {
+    const dialog = document.getElementById('enquiry-flight');
+    bar.querySelectorAll('input[type="date"]').forEach((input) => (input.min = today));
+    bar.addEventListener('change', (event) => {
+        syncConditionalFields(bar);
+        if (event.target.name === 'departure') bar.elements.return_date.min = event.target.value || today;
+    });
+    syncConditionalFields(bar);
+
+    bar.addEventListener('submit', (event) => {
+        if (!dialog?.showModal) return;
+        event.preventDefault();
+        if (!bar.reportValidity()) return;
+
+        const form = dialog.querySelector('form');
+        ['trip_type', 'origin', 'destination', 'departure', 'return_date'].forEach((name) => {
+            if (!bar.elements[name].disabled) form.elements[name].value = bar.elements[name].value;
+        });
+        syncConditionalFields(form);
+        form.elements.return_date.min = form.elements.departure.value || today;
+
+        openEnquiry(dialog, { interest: bar.elements.interest.value });
+    });
+});
+
 // Enquiry forms
-const ERROR = 'Your enquiry could not be sent. Please try again or contact Aventra by email or WhatsApp.';
+const ERROR ='Your enquiry could not be sent. Please try again or contact Aventra by email or WhatsApp.';
 
 function status(form, message, error = false) {
     const el = form.querySelector('.form-status');

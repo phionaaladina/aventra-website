@@ -141,10 +141,10 @@ class HomePage extends PageBlueprint
                 'video' => 'videos/hero.mp4',
                 'poster' => 'images/african-elephant-on-the-grasslands-of-the-masai-ma.jpg',
                 'slides' => [
-                    ['title' => 'Connecting flights, destinations and', 'accent' => 'experiences', 'button' => 'Explore Travel Services', 'link' => 'services'],
-                    ['title' => 'Unforgettable wildlife', 'accent' => 'safaris', 'button' => 'Explore Safaris', 'link' => 'safaris'],
+                    ['title' => 'Connecting flights, destinations and', 'accent' => 'experiences', 'button' => 'Explore Travel Services', 'link' => 'services', 'video' => 'videos/plane.mp4'],
+                    ['title' => 'Unforgettable wildlife', 'accent' => 'safaris', 'button' => 'Explore Safaris', 'link' => 'safaris', 'video' => 'videos/wild.mp4'],
                     ['title' => 'Holiday packages to', 'accent' => 'iconic places', 'button' => 'Explore Tour Packages', 'link' => 'tours', 'video' => 'videos/tour.mp4'],
-                    ['title' => 'Study abroad and', 'accent' => 'internships', 'button' => 'Explore Study Abroad', 'link' => 'study-abroad', 'video' => 'videos/study2.mp4', 'video_position' => '50% 62%'],
+                    ['title' => 'Study abroad and', 'accent' => 'internships', 'button' => 'Explore Study Abroad', 'link' => 'study-abroad', 'video' => 'videos/study1.mp4'],
                 ],
                 'secondary_button' => 'Talk to Us',
             ],

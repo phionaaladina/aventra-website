@@ -77,15 +77,39 @@ class PageContentTest extends TestCase
             ->assertDontSee('+256 786 306 670');
     }
 
+    public function test_footer_shows_the_office_address_with_floor_and_room_number(): void
+    {
+        $page = $this->get(route('home'))->assertOk()->getContent();
+        $footer = substr($page, strpos($page, '<footer'));
+
+        $this->assertStringContainsString('Amponye Complex, Ntinda · First Floor, Room 228', $footer);
+    }
+
+    public function test_flight_quote_form_is_open_at_the_top_of_the_home_and_services_pages(): void
+    {
+        foreach (['home' => 'home-flight', 'services' => 'services-flight'] as $route => $prefix) {
+            $page = $this->get(route($route))->assertOk()->getContent();
+            $main = substr($page, strpos($page, '<main'));
+
+            $this->assertStringContainsString('data-flight-quote', $page);
+            $this->assertStringContainsString("id=\"{$prefix}-origin\"", $page);
+            $this->assertStringContainsString("id=\"{$prefix}-destination\"", $page);
+            $this->assertSame(1, substr_count(substr($main, 0, strpos($main, 'data-flight-quote')), '</section>'), "The flight form should come straight after the {$route} banner.");
+        }
+    }
+
     public function test_home_banner_headline_plays_its_own_video_when_it_has_one(): void
     {
         $this->get(route('home'))
             ->assertOk()
+            ->assertSee('data-slide-video="0"', false)
+            ->assertSee(asset('videos/plane.mp4'), false)
             ->assertSee('data-slide-video="2"', false)
             ->assertSee(asset('videos/tour.mp4'), false)
             ->assertSee('data-slide-video="3"', false)
-            ->assertSee(asset('videos/study2.mp4'), false)
-            ->assertDontSee('data-slide-video="0"', false);
+            ->assertSee(asset('videos/study1.mp4'), false)
+            ->assertSee('data-slide-video="1"', false)
+            ->assertSee(asset('videos/wild.mp4'), false);
     }
 
     public function test_social_media_links_are_shown_in_the_footer_and_on_the_contact_page(): void

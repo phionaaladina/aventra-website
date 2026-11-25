@@ -2,6 +2,7 @@
 
 @section('content')
     @include('sections.home')
+    @include('sections.flight-quote', ['prefix' => 'home-flight'])
     @include('sections.home-services')
     @include('sections.home-safari-spotlight')
     @include('sections.home-trips')
