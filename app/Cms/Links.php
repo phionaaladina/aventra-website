@@ -31,7 +31,6 @@ class Links
             'study-abroad#ielts' => 'Study Abroad → IELTS',
             'study-abroad#work-programmes' => 'Study Abroad → Internships Abroad',
             'study-abroad#hospitality' => 'Study Abroad → Hospitality Internships',
-            'study-abroad#agriculture' => 'Study Abroad → Agriculture Internships',
             'study-abroad#careers' => 'Study Abroad → Careers Abroad',
             'about' => 'About Us page',
             'faqs' => 'FAQs page',

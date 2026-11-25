@@ -35,7 +35,7 @@ class StudyAbroadPage extends PageBlueprint
 
     public function metaDescription(): string
     {
-        return 'Study abroad guidance, China scholarships, IELTS preparation, hospitality and agriculture internships and careers abroad with Aventra International Agency in Kampala.';
+        return 'Study abroad guidance, China scholarships, IELTS preparation, hospitality internships and careers abroad with Aventra International Agency in Kampala.';
     }
 
     public function sections(): array
@@ -75,7 +75,7 @@ class StudyAbroadPage extends PageBlueprint
                     ])
                     ->columnSpanFull(),
             ]),
-            $this->section('internships', '4. Internships Abroad', 'The hospitality and agriculture internships.', [
+            $this->section('internships', '4. Internships Abroad', 'The hospitality internships.', [
                 ...Fields::heading(intro: true),
                 Fieldset::make('Hospitality internships')
                     ->schema([
@@ -85,16 +85,6 @@ class StudyAbroadPage extends PageBlueprint
                         Fields::text('hospitality_button', 'Button text', 'Opens the general enquiry form.', required: true),
                         Fields::photo('hospitality_image', 'hospitality_alt', 'Photo'),
                         Fields::photo('hospitality_swap', 'hospitality_swap_alt', 'Second photo (optional, fades in and out)', required: false),
-                    ])
-                    ->columnSpanFull(),
-                Fieldset::make('Agriculture internships')
-                    ->schema([
-                        Fields::text('agriculture_title', 'Heading', required: true),
-                        Fields::text('agriculture_badge', 'Label on the photo'),
-                        Fields::paragraph('agriculture_text', 'Text', rows: 2),
-                        Fields::lines('agriculture_facts', 'Key facts', 'Fact'),
-                        Fields::text('agriculture_button', 'Button text', 'Opens the general enquiry form.', required: true),
-                        Fields::photo('agriculture_image', 'agriculture_alt', 'Photo'),
                     ])
                     ->columnSpanFull(),
                 Fields::paragraph('note', 'Small print under the internships', rows: 2),
@@ -170,13 +160,6 @@ class StudyAbroadPage extends PageBlueprint
                 'hospitality_alt' => 'Two chefs in white uniforms working together in a professional kitchen',
                 'hospitality_swap' => 'images/warden-web.jpg',
                 'hospitality_swap_alt' => 'Two wildlife wardens in uniform reading trail guides on a forest path',
-                'agriculture_title' => 'Agriculture Internships In Europe',
-                'agriculture_badge' => 'Paid · Europe',
-                'agriculture_text' => 'Paid farm work in dairy, poultry, greenhouses and crops, with visa and travel support.',
-                'agriculture_facts' => ['Denmark, Sweden, Germany & more', '12 months – 3 years', 'Ages 18 – 35'],
-                'agriculture_button' => 'Enquire About Agriculture',
-                'agriculture_image' => 'images/farm-web.jpg',
-                'agriculture_alt' => 'Farm workers in overalls tending rows of lettuce inside a large greenhouse',
                 'note' => 'Destinations, contract terms and requirements are confirmed for each actual opening. Placement and visa outcomes are not guaranteed.',
             ],
             'careers' => [

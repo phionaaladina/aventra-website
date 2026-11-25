@@ -423,8 +423,6 @@ export const FEATURED_TRIPS = [
     'Mauritius',
     'Georgia',
     'Namugongo Martyrs Shrine',
-    'Mecca and Medina',
-    'Jerusalem and Bethlehem',
     'Murchison Falls National Park',
     'Queen Elizabeth National Park',
     'Bwindi Impenetrable National Park',

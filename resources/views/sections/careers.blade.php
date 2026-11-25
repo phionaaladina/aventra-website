@@ -12,7 +12,7 @@
             @endif
         </div>
 
-        {{-- Each internship is a wide photo with a white panel overlapping its edge; the second row is mirrored --}}
+        {{-- Each internship is a wide photo with a white panel overlapping its edge; rows alternate sides --}}
         <div class="intern-rows">
             @php($hasSwap = filled($internships['hospitality_swap']))
             <article id="hospitality" class="intern-row">
@@ -30,26 +30,6 @@
                     <h3 class="display mb-2 text-ink font-heading font-semibold text-[1.35rem]">{{ $internships['hospitality_title'] }}</h3>
                     <p class="body-copy mb-5 text-[0.95rem]">{{ $internships['hospitality_text'] }}</p>
                     <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[0.95rem]" data-enquiry="general" data-interest="Hospitality Internships" href="{{ route('contact') }}">{{ $internships['hospitality_button'] }}</a>
-                </div>
-            </article>
-
-            <article id="agriculture" class="intern-row is-flipped">
-                <div class="intern-media">
-                    <img loading="lazy" alt="{{ $internships['agriculture_alt'] }}" src="{{ asset($internships['agriculture_image']) }}">
-                    @if (filled($internships['agriculture_badge']))
-                        <span class="feature-badge">{{ $internships['agriculture_badge'] }}</span>
-                    @endif
-                </div>
-                <div class="intern-panel">
-                    <span class="intern-number" aria-hidden="true">02</span>
-                    <h3 class="display mb-2 text-ink font-heading font-semibold text-[1.35rem]">{{ $internships['agriculture_title'] }}</h3>
-                    <p class="body-copy mb-3 text-[0.95rem]">{{ $internships['agriculture_text'] }}</p>
-                    <ul class="internship-facts mb-5">
-                        @foreach ($page->items('internships', 'agriculture_facts') as $fact)
-                            <li>{{ $fact }}</li>
-                        @endforeach
-                    </ul>
-                    <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[0.95rem]" data-enquiry="general" data-interest="Agriculture Paid Internships" href="{{ route('contact') }}">{{ $internships['agriculture_button'] }}</a>
                 </div>
             </article>
         </div>

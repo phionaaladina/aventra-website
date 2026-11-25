@@ -1,7 +1,7 @@
 {{-- General enquiry (contact page, IELTS, internships, careers). Expects: $prefix --}}
 @php
     $interests = [
-        'Study Abroad', 'China Scholarships', 'IELTS', 'Hospitality Internships', 'Agriculture Paid Internships', 'International Career Opportunities',
+        'Study Abroad', 'China Scholarships', 'IELTS', 'Hospitality Internships', 'International Career Opportunities',
         'Air Ticketing', 'Visa Application Assistance',
         'Hotel Bookings & Accommodation', 'Tour Packages', 'Safaris', 'Airport Transfers', 'Other enquiry',
     ];

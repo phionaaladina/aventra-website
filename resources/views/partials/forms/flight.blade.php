@@ -1,5 +1,5 @@
-{{-- Air ticketing. Expects: $prefix --}}
-<x-form.enquiry type="flight" :prefix="$prefix" submit="Send Flight Enquiry">
+{{-- Air ticketing pop-up (the open form at the top of the home and Services pages is sections/flight-quote). Expects: $prefix --}}
+<x-form.enquiry type="flight" :prefix="$prefix" submit="Send Flight Enquiry" interest="Air Ticketing">
     <x-form.chips class="wide" name="trip_type" label="Trip type" :options="['Return', 'One way', 'Multi-city']" checked="Return" />
     <x-form.place :id="$prefix.'-origin'" name="origin" label="Flying from" source="airports" placeholder="City or airport, e.g. Entebbe" value="Entebbe (EBB), Uganda" required />
     <x-form.place :id="$prefix.'-destination'" name="destination" label="Flying to" source="airports" placeholder="City or airport, e.g. London" required />

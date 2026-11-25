@@ -2,12 +2,12 @@
     Shared enquiry form shell: hidden type, programme-specific fields (slot), contact details and submit.
     type: flight | visa | study | trip | hotel | transfer | general (see EnquiryController)
 --}}
-@props(['type', 'prefix', 'submit' => 'Send Enquiry', 'messageLabel' => 'Questions or special requests', 'messageRequired' => false])
+@props(['type', 'prefix', 'submit' => 'Send Enquiry', 'messageLabel' => 'Questions or special requests', 'messageRequired' => false, 'interest' => ''])
 <form id="{{ $prefix }}-form" class="enquiry-form form-grid" novalidate method="post" action="{{ route('enquiries.store') }}">
     @csrf
     <input type="hidden" name="form_type" value="{{ $type }}">
     @if ($type !== 'general')
-        <input type="hidden" name="interest" value="">
+        <input type="hidden" name="interest" value="{{ $interest }}">
     @endif
 
     {{ $slot }}

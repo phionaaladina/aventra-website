@@ -107,8 +107,6 @@ class ToursPage extends PageBlueprint
                 'title' => 'Cultural, Historical and Sightseeing Experiences',
                 'items' => [
                     ['name' => 'Namugongo Martyrs Shrine', 'location' => 'Kampala, Uganda', 'image' => 'images/uganda-martyrs-basilica-namugongo.jpg', 'alt' => 'The Basilica of the Uganda Martyrs at Namugongo', 'text' => 'Pilgrimages and Ugandan heritage sightseeing.', 'button' => 'Enquire About Namugongo'],
-                    ['name' => 'Mecca and Medina', 'location' => 'Saudi Arabia', 'image' => 'images/kaaba-surrounded-by-pilgrims-in-mecca.jpg', 'alt' => 'The Grand Mosque and clock tower in Mecca', 'text' => 'Ask about Hajj and Umrah arrangements.', 'button' => 'Enquire About Pilgrimages'],
-                    ['name' => 'Jerusalem and Bethlehem', 'location' => 'The Holy Land', 'image' => 'images/dome-of-the-rock-in-jerusalem.jpg', 'alt' => 'The Dome of the Rock above the Old City of Jerusalem', 'text' => 'Enquire about Holy Land visits.', 'button' => 'Enquire About Holy Land Tours'],
                 ],
             ],
             'cta' => [

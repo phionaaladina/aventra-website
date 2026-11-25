@@ -85,16 +85,20 @@ class PageContentTest extends TestCase
         $this->assertStringContainsString('Amponye Complex, Ntinda · First Floor, Room 228', $footer);
     }
 
-    public function test_flight_quote_form_is_open_at_the_top_of_the_home_and_services_pages(): void
+    public function test_full_flight_enquiry_form_is_open_at_the_top_of_the_home_and_services_pages(): void
     {
         foreach (['home' => 'home-flight', 'services' => 'services-flight'] as $route => $prefix) {
             $page = $this->get(route($route))->assertOk()->getContent();
             $main = substr($page, strpos($page, '<main'));
+            $form = substr($main, strpos($main, "id=\"{$prefix}-form\""));
+            $form = substr($form, 0, strpos($form, '</form>'));
 
-            $this->assertStringContainsString('data-flight-quote', $page);
-            $this->assertStringContainsString("id=\"{$prefix}-origin\"", $page);
-            $this->assertStringContainsString("id=\"{$prefix}-destination\"", $page);
-            $this->assertSame(1, substr_count(substr($main, 0, strpos($main, 'data-flight-quote')), '</section>'), "The flight form should come straight after the {$route} banner.");
+            $this->assertSame(1, substr_count(substr($main, 0, strpos($main, 'class="flight-quote"')), '</section>'), "The flight form should come straight after the {$route} banner.");
+            $this->assertStringContainsString('name="form_type" value="flight"', $form);
+            $this->assertStringContainsString('name="interest" value="Air Ticketing"', $form);
+            foreach (['origin', 'destination', 'departure', 'return_date', 'adults', 'children', 'infants', 'travel_class', 'full_name', 'phone', 'email'] as $field) {
+                $this->assertStringContainsString("name=\"{$field}\"", $form, "The {$route} flight form is missing {$field}.");
+            }
         }
     }
 

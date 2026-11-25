@@ -741,27 +741,63 @@
     .place-option small { display: block; color: var(--muted); font-size: 0.8rem; }
     .place-option:hover, .place-option[aria-selected='true'] { background: #edf3f0; }
 
-    /* Flight quote bar: open at the top of the home and Services pages, overlapping the bottom of the banner */
+    /* Flight enquiry form: open at the top of the home and Services pages, overlapping the bottom of the banner.
+       Laid out like an airline search box: trip row, contact row, optional note. */
     .flight-quote { position: relative; z-index: 5; margin-top: -40px; }
     .home-hero:has(+ .flight-quote) .home-hero-content, .page-hero:has(+ .flight-quote) .page-hero-content { padding-bottom: 88px; }
-    .flight-quote-card { padding: 20px; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 22px; background: #fff; box-shadow: 0 24px 56px #08636529; }
-    .flight-quote-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
-    .flight-quote-title { display: flex; align-items: center; gap: 10px; color: var(--ink); font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-weight: 700; }
+    .flight-quote-card { display: block; padding: 20px; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 22px; background: #fff; box-shadow: 0 24px 56px #08636529; }
+    .flight-quote-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #e3eae5; }
+    .flight-quote-title { display: flex; align-items: center; gap: 10px; color: var(--ink); font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.2rem; font-weight: 700; }
     .flight-quote-title svg { color: var(--teal); }
-    .flight-quote-head legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .flight-quote-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .flight-quote-intro { margin-top: 4px; color: var(--muted); font-size: 0.9rem; }
+    .flight-quote-trip legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .flight-quote-trip .chip span { padding: 7px 14px; font-size: 0.88rem; }
+
+    .flight-quote-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+    .flight-quote-row .field { min-height: 50px; }
     .flight-quote-submit { gap: 8px; min-height: 50px; white-space: nowrap; }
+    /* One-way: the return date stays in place, greyed out, so the row doesn't jump */
+    .flight-quote [data-hide-when][hidden] { display: block; opacity: 0.4; pointer-events: none; }
+
+    /* Travellers & class: one box that opens a small panel */
+    .pax { position: relative; }
+    .pax-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; user-select: none; }
+    .pax-summary::-webkit-details-marker { display: none; }
+    .pax-summary span[data-pax-summary] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pax-chevron { flex-shrink: 0; color: var(--teal); transition: transform 0.2s; }
+    .pax[open] .pax-chevron { transform: rotate(180deg); }
+    .pax[open] .pax-summary { border-color: var(--teal); box-shadow: 0 0 0 3px #168f9826; }
+    .pax-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; display: grid; gap: 18px; width: min(360px, calc(100vw - 72px)); padding: 18px; border: 1px solid #dce7e2; border-radius: 16px; background: #fff; box-shadow: 0 24px 56px #08636533; }
+    .pax-steppers { display: grid; gap: 12px; }
+    .pax-steppers > div { display: grid; grid-template-columns: minmax(0, 1fr) 140px; grid-template-areas: 'label stepper' 'hint stepper'; align-items: center; column-gap: 12px; }
+    .pax-steppers .field-label { grid-area: label; margin-bottom: 0; }
+    .pax-steppers .field-hint { grid-area: hint; margin-top: 0; }
+    .pax-steppers .stepper { grid-area: stepper; }
+    .pax-steppers .stepper-btn { width: 40px; height: 40px; }
+    .pax-done { justify-self: end; min-height: 40px; padding: 8px 22px; }
+
+    .flight-quote-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; }
+    .flight-quote-note { flex: 1 1 320px; }
+    .flight-quote-note summary { display: inline-flex; align-items: center; gap: 6px; color: var(--teal); font-size: 0.92rem; font-weight: 700; cursor: pointer; list-style: none; }
+    .flight-quote-note summary::-webkit-details-marker { display: none; }
+    .flight-quote-note[open] summary { margin-bottom: 8px; }
+    .flight-quote-note[open] summary svg { transform: rotate(45deg); }
+    .flight-quote-small { color: var(--muted); font-size: 0.8rem; }
+    .flight-quote .form-status:not(:empty) { margin-top: 12px; }
+
     @media (min-width: 640px) {
-        .flight-quote-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .flight-quote-submit { grid-column: 1 / -1; }
+        .flight-quote-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pax-field, .flight-quote-email, .flight-quote-submit { grid-column: 1 / -1; }
     }
     @media (min-width: 1024px) {
         .flight-quote { margin-top: -56px; }
-        .flight-quote-card { padding: 22px 26px 26px; }
-        .flight-quote-fields { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
-        .flight-quote-submit { grid-column: auto; }
+        .flight-quote-card { padding: 24px 28px 22px; }
+        /* Five matching columns: from · to · departure · return · travellers, then name · phone · email (×2) · send */
+        .flight-quote-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); align-items: end; }
+        .pax-field, .flight-quote-submit { grid-column: auto; }
+        .flight-quote-email { grid-column: span 2; }
+        .pax-panel { left: auto; right: 0; }
     }
-
     @media (max-width: 767px) {
         .form-grid { grid-template-columns: 1fr; }
         .wide { grid-column: auto; }
