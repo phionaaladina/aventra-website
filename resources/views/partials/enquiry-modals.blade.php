@@ -21,3 +21,15 @@
         </div>
     </dialog>
 @endforeach
+
+{{-- Thank-you pop-up: after any enquiry form sends, its pop-up closes and this one opens in its place (app.js) --}}
+<dialog id="enquiry-thanks" class="enquiry-modal enquiry-thanks" aria-labelledby="enquiry-thanks-title" aria-describedby="enquiry-thanks-text">
+    <div class="enquiry-thanks-body">
+        <span class="enquiry-thanks-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <h2 id="enquiry-thanks-title" class="display text-ink font-heading font-semibold text-[1.5rem]">Thank you<span data-thanks-name></span>!</h2>
+        <p id="enquiry-thanks-text" class="body-copy text-[1rem]">Your enquiry has been received. Aventra can follow up with details; this does not confirm availability or a booking.</p>
+        <button type="button" class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" data-close>Done</button>
+    </div>
+</dialog>

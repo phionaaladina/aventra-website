@@ -2,9 +2,11 @@
 
 namespace App\Cms\Pages;
 
+use App\Cms\EnquiryEmails;
 use App\Cms\Fields;
 use App\Cms\PageBlueprint;
 use App\Cms\Socials;
+use Closure;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Support\Icons\Heroicon;
 
@@ -115,6 +117,17 @@ class SiteSettings extends PageBlueprint
                     Fields::paragraph("{$type}_intro", 'Explanation', rows: 2),
                 ])
                 ->columns(1))->values()->all()),
+            $this->section('enquiry_emails', 'Enquiry emails', 'Who is emailed about each new enquiry, and how replies sent from the admin are signed.', [
+                Fields::text('notify_emails', 'Email new enquiries to', 'One or more addresses, separated by commas. Each new enquiry from the website is emailed here straight away.', required: true)
+                    ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
+                        foreach (EnquiryEmails::split((string) $value) as $address) {
+                            if (! filter_var($address, FILTER_VALIDATE_EMAIL)) {
+                                $fail("\"{$address}\" is not a valid email address.");
+                            }
+                        }
+                    }),
+                Fields::paragraph('reply_signature', 'Signature on replies', 'Added to the end of every reply you send to a client from the admin. Put each line on its own line.', rows: 4),
+            ]),
         ];
     }
 
@@ -206,6 +219,10 @@ class SiteSettings extends PageBlueprint
                 'transfer_intro' => 'Arrange airport pick-ups, drop-offs and airport-to-hotel transport. Vehicles and prices are confirmed on enquiry.',
                 'general_title' => 'Send an Enquiry',
                 'general_intro' => 'Tell us what you would like to explore and Aventra will help you understand the next practical step.',
+            ],
+            'enquiry_emails' => [
+                'notify_emails' => 'info@aventraug.com',
+                'reply_signature' => "Kind regards,\nAventra International Agency\n+256 786 306 670 · info@aventraug.com\nwww.aventraug.com",
             ],
         ];
     }

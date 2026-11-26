@@ -2,11 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Cms\EnquiryEmails;
 use App\EnquiryForm;
+use App\Filament\Resources\Enquiries\EnquiryResource;
 use App\Models\Enquiry;
+use App\Models\User;
+use App\Notifications\NewEnquiryReceived;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification as FilamentNotification;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
+use Throwable;
 
 class EnquiryController extends Controller
 {
@@ -22,7 +31,7 @@ class EnquiryController extends Controller
 
         $interest = $data['interest'] ?? $data['programme_interest'] ?? null;
 
-        Enquiry::create([
+        $enquiry = Enquiry::create([
             'form_type' => $form->storedName(),
             'full_name' => $data['full_name'],
             'email' => $data['email'] ?? null,
@@ -31,7 +40,39 @@ class EnquiryController extends Controller
             'message' => $this->summary($form, $data),
         ]);
 
+        $this->tellTheTeam($enquiry);
+
         return response()->json(['ok' => true], 201);
+    }
+
+    /**
+     * Email the office (Site-wide settings → Enquiry emails) and add it to the admin's notification bell.
+     * A mail problem is logged but never stops the visitor's enquiry from being saved.
+     */
+    private function tellTheTeam(Enquiry $enquiry): void
+    {
+        try {
+            $recipients = EnquiryEmails::recipients();
+            if ($recipients !== []) {
+                Notification::route('mail', $recipients)->notify(new NewEnquiryReceived($enquiry));
+            }
+        } catch (Throwable $exception) {
+            report($exception);
+        }
+
+        FilamentNotification::make()
+            ->title("New enquiry from {$enquiry->full_name}")
+            ->body($enquiry->programme_interest)
+            ->icon(Heroicon::OutlinedInboxArrowDown)
+            ->iconColor('primary')
+            ->actions([
+                Action::make('open')
+                    ->label('Open')
+                    ->button()
+                    ->url(EnquiryResource::getUrl('view', ['record' => $enquiry], panel: 'admin'))
+                    ->markAsRead(),
+            ])
+            ->sendToDatabase(User::all());
     }
 
     /**

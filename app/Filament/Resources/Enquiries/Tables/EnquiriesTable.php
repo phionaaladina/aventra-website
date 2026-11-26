@@ -3,10 +3,13 @@
 namespace App\Filament\Resources\Enquiries\Tables;
 
 use App\EnquiryForm;
+use App\Filament\Resources\Enquiries\Actions\EnquiryActions;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -34,6 +37,13 @@ class EnquiriesTable
                 TextColumn::make('form_type')
                     ->label('Form')
                     ->badge(),
+                TextColumn::make('replies_count')
+                    ->label('Replied')
+                    ->counts('replies')
+                    ->badge()
+                    ->formatStateUsing(fn (int $state): string => $state > 0 ? 'Replied' : 'Not yet')
+                    ->color(fn (int $state): string => $state > 0 ? 'success' : 'gray')
+                    ->sortable(),
                 TextColumn::make('email')
                     ->searchable()
                     ->copyable()
@@ -49,8 +59,11 @@ class EnquiriesTable
                     ->options(EnquiryForm::filterOptions()),
             ])
             ->recordActions([
-                ViewAction::make(),
-                DeleteAction::make(),
+                EnquiryActions::replyByEmail()->iconButton()->tooltip('Reply by email'),
+                EnquiryActions::whatsapp()->iconButton()->tooltip('WhatsApp'),
+                ViewAction::make()->iconButton()->icon(Heroicon::OutlinedEye)->tooltip('View'),
+                EditAction::make()->iconButton()->icon(Heroicon::OutlinedPencilSquare)->tooltip('Edit'),
+                DeleteAction::make()->iconButton()->icon(Heroicon::OutlinedTrash)->tooltip('Delete'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

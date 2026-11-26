@@ -10,6 +10,8 @@
         <input type="hidden" name="interest" value="{{ $interest }}">
     @endif
 
+    <p class="wide form-required-note">Fields marked <span aria-hidden="true">*</span> are required. For phone and email, one of the two is enough.</p>
+
     {{ $slot }}
 
     <div>
@@ -17,11 +19,11 @@
         <input id="{{ $prefix }}-name" name="full_name" autocomplete="name" class="field" required>
     </div>
     <div>
-        <label class="field-label" for="{{ $prefix }}-phone">Phone / WhatsApp number</label>
+        <label class="field-label is-either" for="{{ $prefix }}-phone">Phone / WhatsApp number</label>
         <input id="{{ $prefix }}-phone" name="phone" type="tel" autocomplete="tel" class="field">
     </div>
     <div class="wide">
-        <label class="field-label" for="{{ $prefix }}-email">Email address</label>
+        <label class="field-label is-either" for="{{ $prefix }}-email">Email address</label>
         <input id="{{ $prefix }}-email" name="email" type="email" autocomplete="email" class="field">
     </div>
     <div class="wide">
@@ -30,7 +32,7 @@
     </div>
     <div class="wide">
         <button class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" type="submit">{{ $submit }}</button>
-        <p class="body-copy mt-3 text-[0.9rem]">Please include a phone number or email address so Aventra can reply. Do not send sensitive identity documents in this form.</p>
+        <p class="body-copy mt-3 text-[0.9rem]">Give a phone number or an email address (at least one) so Aventra can reply. Do not send sensitive identity documents in this form.</p>
         <p class="form-status mt-3 text-sm" role="status" aria-live="polite"></p>
     </div>
 </form>

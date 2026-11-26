@@ -99,9 +99,20 @@ class PageContentTest extends TestCase
         $this->assertStringContainsString('id="enquiry-flight"', $page, 'The flight pop-up should be on the page.');
     }
 
-    public function test_flight_call_to_action_opens_the_flight_pop_up_at_the_top_of_the_services_page(): void
+    public function test_airport_transfers_row_plays_the_airport_video(): void
     {
-        foreach (['services' => 'services-flight'] as $route => $prefix) {
+        $page = $this->get(route('services'))->assertOk()->getContent();
+        $row = substr($page, strpos($page, 'id="airport-transfers"'));
+        $row = substr($row, 0, strpos($row, '</article>'));
+
+        $this->assertStringContainsString(asset('videos/airport.mp4'), $row);
+        $this->assertStringContainsString('data-bg-video', $row);
+        $this->assertStringContainsString(asset('images/airport.jpg'), $row, 'The car photo should stay as the small round photo.');
+    }
+
+    public function test_flight_bar_opens_the_flight_pop_up_under_the_home_and_services_banners(): void
+    {
+        foreach (['home' => 'home-flight', 'services' => 'services-flight'] as $route => $prefix) {
             $page = $this->get(route($route))->assertOk()->getContent();
             $main = substr($page, strpos($page, '<main'));
             $bar = substr($main, strpos($main, 'class="flight-quote"'));
@@ -110,6 +121,7 @@ class PageContentTest extends TestCase
             $this->assertSame(1, substr_count(substr($main, 0, strpos($main, 'class="flight-quote"')), '</section>'), "The flight bar should come straight after the {$route} banner.");
             $this->assertStringNotContainsString('<form', $bar, "The {$route} flight bar should not show the form open.");
             $this->assertStringContainsString('data-enquiry="flight"', $bar);
+            $this->assertStringNotContainsString('wa.me', $bar, "The {$route} flight bar should only offer the flight form.");
             $this->assertStringContainsString('id="enquiry-flight"', $page, 'The flight pop-up should be on the page.');
         }
     }
@@ -118,14 +130,27 @@ class PageContentTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('data-slide-video="0"', false)
-            ->assertSee(asset('videos/plane.mp4'), false)
-            ->assertSee('data-slide-video="2"', false)
-            ->assertSee(asset('videos/tour.mp4'), false)
-            ->assertSee('data-slide-video="3"', false)
-            ->assertSee(asset('videos/study1.mp4'), false)
-            ->assertSee('data-slide-video="1"', false)
-            ->assertSee(asset('videos/wild.mp4'), false);
+            ->assertSeeInOrder([
+                'data-slide-video="0"', asset('videos/wild.mp4'),
+                'data-slide-video="1"', asset('videos/plane.mp4'),
+                'data-slide-video="2"', asset('videos/tour.mp4'),
+                'data-slide-video="3"', asset('videos/gorillavideo.mp4'),
+                'data-slide-video="4"', asset('videos/study2.mp4'),
+            ], false);
+    }
+
+    public function test_home_page_features_gorilla_trekking_with_the_video_and_mother_and_baby_photo(): void
+    {
+        $page = $this->get(route('home'))->assertOk()->getContent();
+        $feature = substr($page, strpos($page, 'id="gorilla-trekking"'));
+        $feature = substr($feature, 0, strpos($feature, '</section>'));
+
+        $this->assertStringContainsString('Come face to face with mountain gorillas', $feature);
+        $this->assertStringContainsString(asset('videos/gorillavideo.mp4'), $feature);
+        $this->assertStringContainsString(asset('images/gorilla.jpeg'), $feature);
+        $this->assertStringContainsString('data-kind="Gorilla trekking"', $feature);
+        $this->assertStringContainsString('data-slide-photo="3"', $page, 'The gorilla headline in the banner should show the mother and baby photo card.');
+        $this->assertStringNotContainsString('hero-eyebrow', $feature);
     }
 
     public function test_social_media_links_are_shown_in_the_footer_and_on_the_contact_page(): void

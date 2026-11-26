@@ -26,7 +26,7 @@ class SectionEditorTest extends TestCase
     {
         $response = $this->get(EditSection::getUrl(['page' => 'home', 'section' => 'hero']))->assertOk();
 
-        $response->assertSeeInOrder(['Home', '1. Top video banner', '2. Our Travel Services', '7. Closing banner', 'Google search settings']);
+        $response->assertSeeInOrder(['Home', '1. Top video banner', '2. Our Travel Services', '5. Gorilla trekking feature', '8. Closing banner', 'Google search settings']);
         $response->assertSeeInOrder(['About Us', '1. Top banner', '6. Closing box']);
         $response->assertSee(['Site-wide settings', 'Contact details', 'Airline logos']);
     }

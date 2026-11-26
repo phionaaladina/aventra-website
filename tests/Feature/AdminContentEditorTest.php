@@ -92,7 +92,7 @@ class AdminContentEditorTest extends TestCase
 
         $home = Page::query()->where('slug', 'home')->first();
         $this->assertSame('images/lion2.webp', $home->content['safari']['image']);
-        $this->assertCount(4, $home->items('hero', 'slides'));
+        $this->assertCount(5, $home->items('hero', 'slides'));
         $this->assertSame('Gorilla trekking in Bwindi, subject to permits', $home->items('safari', 'highlights')[0]);
 
         $services = Page::query()->where('slug', 'services')->first();

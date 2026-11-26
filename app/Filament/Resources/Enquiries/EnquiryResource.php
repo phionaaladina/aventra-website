@@ -2,8 +2,11 @@
 
 namespace App\Filament\Resources\Enquiries;
 
+use App\Filament\Resources\Enquiries\Pages\CreateEnquiry;
+use App\Filament\Resources\Enquiries\Pages\EditEnquiry;
 use App\Filament\Resources\Enquiries\Pages\ListEnquiries;
 use App\Filament\Resources\Enquiries\Pages\ViewEnquiry;
+use App\Filament\Resources\Enquiries\Schemas\EnquiryDetailsForm;
 use App\Filament\Resources\Enquiries\Schemas\EnquiryInfolist;
 use App\Filament\Resources\Enquiries\Tables\EnquiriesTable;
 use App\Models\Enquiry;
@@ -14,7 +17,8 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 /**
- * Messages sent through the website's contact and enquiry forms. Read-only: they can be viewed and deleted.
+ * Enquiries from the website forms, plus any the team adds by hand (phone calls, WhatsApp, walk-ins).
+ * They can be added, viewed, edited, replied to and deleted.
  */
 class EnquiryResource extends Resource
 {
@@ -28,6 +32,11 @@ class EnquiryResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'full_name';
 
+    public static function form(Schema $schema): Schema
+    {
+        return EnquiryDetailsForm::configure($schema);
+    }
+
     public static function infolist(Schema $schema): Schema
     {
         return EnquiryInfolist::configure($schema);
@@ -36,11 +45,6 @@ class EnquiryResource extends Resource
     public static function table(Table $table): Table
     {
         return EnquiriesTable::configure($table);
-    }
-
-    public static function canCreate(): bool
-    {
-        return false;
     }
 
     public static function getNavigationBadge(): ?string
@@ -59,7 +63,9 @@ class EnquiryResource extends Resource
     {
         return [
             'index' => ListEnquiries::route('/'),
+            'create' => CreateEnquiry::route('/create'),
             'view' => ViewEnquiry::route('/{record}'),
+            'edit' => EditEnquiry::route('/{record}/edit'),
         ];
     }
 }

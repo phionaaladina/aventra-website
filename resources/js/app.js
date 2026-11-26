@@ -152,12 +152,16 @@ document.querySelectorAll('[data-hero-video]').forEach((video) => {
 // visitors keep the still poster.
 document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     const section = slider.closest('section');
+    const canPlay = !(prefersReducedMotion || navigator.connection?.saveData);
+    // Visitors who see no video get the still fallback photo instead
+    if (!canPlay) {
+        section.querySelector('[data-hero-still]')?.classList.add('is-shown');
+    }
     const clips = [...section.querySelectorAll('[data-slide-video]')];
     if (!clips.length) {
         return;
     }
     const main = section.querySelector('[data-hero-video]');
-    const canPlay = !(prefersReducedMotion || navigator.connection?.saveData);
 
     const showClipFor = (index) => {
         let hasOwnClip = false;
@@ -179,6 +183,30 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
 
     slider.addEventListener('hero:slide', (event) => showClipFor(event.detail.index));
     showClipFor(0);
+});
+
+// Headlines with a photo card ([data-slide-photo="slide number"]): while that headline shows, the card fades in
+// where the flight card sits on wide screens, and the flight card steps aside until the next headline
+document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
+    const section = slider.closest('section');
+    const photos = [...section.querySelectorAll('[data-slide-photo]')];
+    const side = section.querySelector('[data-hero-side]');
+    if (!photos.length || !side) {
+        return;
+    }
+    const showPhotoFor = (index) => {
+        let hasPhoto = false;
+        photos.forEach((photo) => {
+            const isCurrent = Number(photo.dataset.slidePhoto) === index;
+            hasPhoto ||= isCurrent;
+            photo.classList.toggle('is-shown', isCurrent);
+            photo.setAttribute('aria-hidden', String(!isCurrent));
+        });
+        side.classList.toggle('has-photo', hasPhoto);
+    };
+
+    slider.addEventListener('hero:slide', (event) => showPhotoFor(event.detail.index));
+    showPhotoFor(0);
 });
 
 // Image swap: [data-img-swap] holds two stacked photos. Hovering switches to the other photo, and while on
@@ -244,7 +272,7 @@ const REVEAL_EFFECTS = [
     ['.value-pill, .animal-item', 'reveal-pop'],
     ['.image-frame', 'reveal-side'],
     ['.spotlight-collage', 'reveal-collage'],
-    ['.offer-list li, .spotlight-list li, .contact-details > *', 'reveal-slide'],
+    ['.offer-list li, .spotlight-list li, .gorilla-list li, .contact-details > *', 'reveal-slide'],
     ['main .btn, main .view-all-link', 'reveal-pop'],
     ['.faq details', 'reveal-rise'],
     ['.photo-banner-content > *', 'reveal-rise'],
@@ -618,6 +646,50 @@ document.querySelectorAll('.enquiry-modal').forEach((dialog) => {
     dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
 });
 
+// Flight card in the home banner: it pops in a moment after the page opens, then fades away by itself after a
+// few seconds (the timer pauses while the visitor points at it or tabs into it). The × closes it straight away.
+// Once gone, it stays away for the rest of the visit (this browser tab).
+const heroFlight = document.querySelector('[data-hero-flight]');
+if (heroFlight) {
+    const storageKey = 'aventra-hero-flight-closed';
+    const popInDelay = 1000;
+    const showFor = 9000;
+    const showAgainFor = 4000;
+    const readClosed = () => {
+        try {
+            return sessionStorage.getItem(storageKey) === '1';
+        } catch {
+            return false;
+        }
+    };
+    let timer = null;
+    const closeCard = () => {
+        clearTimeout(timer);
+        heroFlight.classList.add('is-leaving');
+        window.setTimeout(() => (heroFlight.hidden = true), 400);
+        try {
+            sessionStorage.setItem(storageKey, '1');
+        } catch {
+            // Private browsing may block storage; the card is still hidden on this page
+        }
+    };
+    const startTimer = (delay) => {
+        clearTimeout(timer);
+        timer = window.setTimeout(closeCard, delay);
+    };
+
+    if (readClosed()) {
+        heroFlight.hidden = true;
+    } else {
+        startTimer(popInDelay + showFor);
+        heroFlight.querySelector('[data-hero-flight-close]').addEventListener('click', closeCard);
+        heroFlight.addEventListener('mouseenter', () => clearTimeout(timer));
+        heroFlight.addEventListener('mouseleave', () => startTimer(showAgainFor));
+        heroFlight.addEventListener('focusin', () => clearTimeout(timer));
+        heroFlight.addEventListener('focusout', () => startTimer(showAgainFor));
+    }
+}
+
 // Enquiry forms
 const ERROR = 'Your enquiry could not be sent. Please try again or contact Aventra by email or WhatsApp.';
 
@@ -625,6 +697,22 @@ function status(form, message, error = false) {
     const el = form.querySelector('.form-status');
     el.textContent = message;
     el.style.color = error ? '#a02826' : '#146b55';
+}
+
+// After an enquiry sends: the form's pop-up closes and the thank-you pop-up opens (greeting them by first name).
+// The form is cleared for next time. Without the thank-you pop-up, the message shows under the form instead.
+function showThanks(form) {
+    const thanks = document.getElementById('enquiry-thanks');
+    const firstName = form.elements.full_name?.value.trim().split(/\s+/)[0] ?? '';
+    form.reset();
+    status(form, '');
+    if (!thanks?.showModal) {
+        status(form, thanks?.querySelector('#enquiry-thanks-text')?.textContent ?? 'Your enquiry has been received. Aventra can follow up with details; this does not confirm availability or a booking.');
+        return;
+    }
+    thanks.querySelector('[data-thanks-name]').textContent = firstName ? `, ${firstName}` : '';
+    form.closest('dialog')?.close();
+    thanks.showModal();
 }
 
 function validate(form) {
@@ -669,8 +757,7 @@ document.querySelectorAll('.enquiry-form').forEach((form) =>
                 body: new FormData(form),
             });
             if (!response.ok) throw new Error(response.statusText);
-            form.reset();
-            status(form, 'Your enquiry has been received. Aventra can follow up with details; this does not confirm availability or a booking.');
+            showThanks(form);
         } catch {
             status(form, ERROR, true);
         } finally {

@@ -52,6 +52,9 @@ class ServicesPage extends PageBlueprint
                     Fields::paragraph('text', 'Description'),
                     Fields::paragraph('note', 'Notice (optional)', 'A small notice with an "i" icon under the description.', rows: 2),
                     Fields::photo('image', 'alt', 'Main photo'),
+                    Fields::video('video', 'Main video (optional)')
+                        ->helperText('Plays in place of the main photo while this row is on screen; the main photo shows while it loads. A wide (landscape) MP4 works best, short and without sound.')
+                        ->columnSpanFull(),
                     Fields::photo('inset', 'inset_alt', 'Small round photo (optional)', required: false),
                     Fields::photo('swap', 'swap_alt', 'Second main photo (optional, fades in and out)', required: false),
                     Fields::text('button', 'Button text', required: true),
@@ -111,7 +114,9 @@ class ServicesPage extends PageBlueprint
                     ],
                     [
                         'anchor' => 'airport-transfers', 'title' => 'Airport Transfers', 'label' => 'Pick-ups and drop-offs',
-                        'image' => 'images/airport.jpg', 'alt' => 'Businessman working on a laptop in the back seat of a private car',
+                        'image' => 'images/taxis-lined-up-at-an-airport-transport-hub.jpg', 'alt' => 'Taxis lined up outside an airport terminal',
+                        'video' => 'videos/airport.mp4',
+                        'inset' => 'images/airport.jpg', 'inset_alt' => 'Businessman working on a laptop in the back seat of a private car',
                         'text' => 'Airport pick-ups, drop-offs and airport-to-hotel transport for individuals, families and groups. Vehicles, timings and prices are confirmed on enquiry.',
                         'button' => 'Enquire About Transfers', 'action' => 'enquiry', 'enquiry' => 'transfer', 'interest' => 'Airport Transfers',
                     ],

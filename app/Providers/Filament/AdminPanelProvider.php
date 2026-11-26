@@ -9,12 +9,10 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -36,6 +34,9 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(asset('images/logo-header-transparent.png'))
             ->brandLogoHeight('2.75rem')
             ->favicon(asset('favicon.png'))
+            // Bell icon at the top: a notice for each new website enquiry (sent by EnquiryController), checked every 30 seconds
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('30s')
             // Travel photo behind the sign-in card (only affects the sign-in and password reset pages)
             ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View => view('filament.sign-in-background'))
             ->colors([
@@ -48,13 +49,7 @@ class AdminPanelProvider extends PanelProvider
                 ->all())
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-            ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

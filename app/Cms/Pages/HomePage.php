@@ -21,7 +21,7 @@ class HomePage extends PageBlueprint
 
     public function summary(): string
     {
-        return 'Video banner, travel services, safari spotlight, popular trips, study abroad and closing banner.';
+        return 'Video banner, travel services, safari spotlight, popular trips, gorilla trekking, study abroad and closing banner.';
     }
 
     public function routeName(): ?string
@@ -55,6 +55,8 @@ class HomePage extends PageBlueprint
                         ->columnSpanFull(),
                     Fields::focus('video_position', 'Video focus point')
                         ->helperText('If the important part of this headline’s video is cut off, choose where it is.'),
+                    Fields::photo('image', 'alt', 'Photo card (optional)', required: false)
+                        ->columnSpanFull(),
                 ])->minItems(1),
             ]),
             $this->section('services', '2. Our Travel Services', 'The six photo tiles linking to each service.', [
@@ -94,7 +96,19 @@ class HomePage extends PageBlueprint
                 Fields::text('tours_button', 'Tour packages button text', required: true),
                 Fields::text('safaris_button', 'Safaris button text', required: true),
             ]),
-            $this->section('programmes', '5. Study Abroad & Internships', 'The study programmes with the student photos.', [
+            $this->section('gorillas', '5. Gorilla trekking feature', 'The teal section with the gorilla video and the mother and baby photo.', [
+                ...Fields::heading(),
+                Fields::paragraph('text', 'Text'),
+                Fields::lines('highlights', 'Tick-list', 'Point'),
+                Fields::paragraph('note', 'Small print', rows: 2),
+                Fields::video('video', 'Video'),
+                Fields::image('poster', 'Photo shown while the video loads', required: true),
+                Fields::text('video_label', 'Label on the video'),
+                Fields::photo('image', 'alt', 'Overlapping photo'),
+                Fields::text('primary_button', 'Main button text', 'Opens the trip quote form.', required: true),
+                Fields::text('secondary_button', 'Second button text', 'Goes to the Safaris page.', required: true),
+            ]),
+            $this->section('programmes', '6. Study Abroad & Internships', 'The study programmes with the student photos.', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::cards('items', 'Programme tiles', 'Programme', [
@@ -109,7 +123,7 @@ class HomePage extends PageBlueprint
                 Fields::text('badge_title', 'Badge heading'),
                 Fields::text('badge_text', 'Badge text'),
             ]),
-            $this->section('offer', '6. What we offer', 'The two panels listing programmes and travel services.', [
+            $this->section('offer', '7. What we offer', 'The two panels listing programmes and travel services.', [
                 ...Fields::heading(),
                 ...collect(['study' => 'Left (dark) panel', 'travel' => 'Right (sand) panel'])->map(fn (string $label, string $panel) => Fieldset::make($label)
                     ->schema([
@@ -123,7 +137,7 @@ class HomePage extends PageBlueprint
                     ])
                     ->columnSpanFull())->values()->all(),
             ]),
-            $this->section('banner', '7. Closing banner', 'The "Ready to plan your next journey?" banner above the footer. (The airline logos above it are edited in Site-wide settings.)', [
+            $this->section('banner', '8. Closing banner', 'The "Ready to plan your next journey?" banner above the footer. (The airline logos above it are edited in Site-wide settings.)', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::text('button', 'Main button text', 'Goes to the Contact page.', required: true),
@@ -140,10 +154,11 @@ class HomePage extends PageBlueprint
                 'video' => 'videos/hero.mp4',
                 'poster' => 'images/african-elephant-on-the-grasslands-of-the-masai-ma.jpg',
                 'slides' => [
-                    ['title' => 'Connecting flights, destinations and', 'accent' => 'experiences', 'button' => 'Explore Travel Services', 'link' => 'services', 'video' => 'videos/plane.mp4'],
                     ['title' => 'Unforgettable wildlife', 'accent' => 'safaris', 'button' => 'Explore Safaris', 'link' => 'safaris', 'video' => 'videos/wild.mp4'],
+                    ['title' => 'Connecting flights, destinations and', 'accent' => 'experiences', 'button' => 'Explore Travel Services', 'link' => 'services', 'video' => 'videos/plane.mp4'],
                     ['title' => 'Holiday packages to', 'accent' => 'iconic places', 'button' => 'Explore Tour Packages', 'link' => 'tours', 'video' => 'videos/tour.mp4'],
-                    ['title' => 'Study abroad and', 'accent' => 'internships', 'button' => 'Explore Study Abroad', 'link' => 'study-abroad', 'video' => 'videos/study1.mp4'],
+                    ['title' => 'Trek with Uganda’s', 'accent' => 'mountain gorillas', 'button' => 'Explore Gorilla Trekking', 'link' => 'safaris', 'video' => 'videos/gorillavideo.mp4', 'image' => 'images/gorilla.jpeg', 'alt' => 'A mother gorilla sitting on a log holding her baby close to her chest'],
+                    ['title' => 'Study abroad and', 'accent' => 'internships', 'button' => 'Explore Study Abroad', 'link' => 'study-abroad', 'video' => 'videos/study2.mp4'],
                 ],
             ],
             'services' => [
@@ -177,6 +192,24 @@ class HomePage extends PageBlueprint
                 'badge_text' => 'Uganda & East Africa',
                 'primary_button' => 'Explore Safaris',
                 'secondary_button' => 'Plan a Safari',
+            ],
+            'gorillas' => [
+                'eyebrow' => '',
+                'title' => 'Come face to face with mountain gorillas',
+                'text' => 'Few moments in travel compare to sitting quietly in the forest while a gorilla family feeds, plays and cares for its young just metres away. We help you plan the trek from permit to lodge.',
+                'highlights' => [
+                    'Treks in Bwindi Impenetrable and Mgahinga national parks',
+                    'Time with a habituated gorilla family, guided by rangers',
+                    'Permits, transport and lodges arranged around your dates',
+                ],
+                'note' => 'Gorilla permits are limited and subject to availability, so we recommend enquiring early.',
+                'video' => 'videos/gorillavideo.mp4',
+                'poster' => 'images/gorilla.jpg',
+                'video_label' => 'Gorilla trekking · Uganda',
+                'image' => 'images/gorilla.jpeg',
+                'alt' => 'A mother gorilla sitting on a log holding her baby close to her chest',
+                'primary_button' => 'Plan a Gorilla Trek',
+                'secondary_button' => 'Explore Safaris',
             ],
             'trips' => [
                 'eyebrow' => 'See more of the world',

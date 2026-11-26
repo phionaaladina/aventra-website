@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Enquiries\Schemas;
 
+use App\Models\Enquiry;
+use App\Models\EnquiryReply;
+use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -35,6 +38,25 @@ class EnquiryInfolist
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
+                Section::make('Replies sent')
+                    ->description('Emails sent to them from the admin, newest first.')
+                    ->visible(fn (Enquiry $record): bool => $record->replies()->exists())
+                    ->schema([
+                        RepeatableEntry::make('replies')
+                            ->hiddenLabel()
+                            ->schema([
+                                TextEntry::make('subject')->label('Subject')->weight('bold'),
+                                TextEntry::make('created_at')
+                                    ->label('Sent')
+                                    ->formatStateUsing(fn (EnquiryReply $record): string => $record->created_at->format('j M Y, H:i').($record->sender ? " by {$record->sender->name}" : '')),
+                                TextEntry::make('body')
+                                    ->label('Message')
+                                    ->formatStateUsing(fn (string $state): string => nl2br(e($state)))
+                                    ->html()
+                                    ->columnSpanFull(),
+                            ])
+                            ->columns(2),
+                    ]),
             ]);
     }
 }

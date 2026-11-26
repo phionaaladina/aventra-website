@@ -19,7 +19,12 @@
             @php($hasSwap = filled($service['swap'] ?? null))
             <article id="{{ $service['anchor'] }}" class="package-row grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
                 <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $loop->even]) @if ($hasSwap) data-img-swap @endif>
-                    <img class="spotlight-main" loading="eager" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}">
+                    {{-- Optional video in place of the main photo; the photo shows while it loads (x-bg-video plays it only on screen) --}}
+                    @if (filled($service['video'] ?? null))
+                        <x-bg-video class="spotlight-main" :src="$service['video']" :poster="$service['image']" />
+                    @else
+                        <img class="spotlight-main" loading="eager" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}">
+                    @endif
                     {{-- Optional second photo, crossfaded in by app.js on hover and every few seconds --}}
                     @if ($hasSwap)
                         <img class="spotlight-main img-swap-alt" loading="eager" alt="{{ $service['swap_alt'] ?? '' }}" src="{{ asset($service['swap']) }}">
