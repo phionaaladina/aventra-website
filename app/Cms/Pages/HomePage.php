@@ -36,7 +36,7 @@ class HomePage extends PageBlueprint
 
     public function metaDescription(): string
     {
-        return 'Aventra International Agency Ltd — education, international careers and travel services in Uganda.';
+        return 'Aventra International Agency Ltd — education, internships and travel services in Uganda.';
     }
 
     public function sections(): array
@@ -218,9 +218,9 @@ class HomePage extends PageBlueprint
                 'study_links' => [
                     ['label' => 'Study Abroad', 'link' => 'study-abroad#study'],
                     ['label' => 'China Scholarship Opportunities', 'link' => 'study-abroad#china-scholarships'],
+                    ['label' => 'UK Partial Scholarships', 'link' => 'study-abroad#uk-scholarships'],
                     ['label' => 'IELTS Preparation', 'link' => 'study-abroad#ielts'],
                     ['label' => 'Hospitality Internships', 'link' => 'study-abroad#hospitality'],
-                    ['label' => 'Careers Abroad', 'link' => 'study-abroad#careers'],
                 ],
                 'travel_title' => 'Travel Services',
                 'travel_button' => 'View All Services',

@@ -45,7 +45,7 @@
             <p class="eyebrow mb-3">{{ $scholarships['eyebrow'] }}</p>
             <h2 class="display text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $scholarships['title'] }}</h2>
         </div>
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <article id="china-scholarships" class="card feature-card flex flex-col">
                 <div class="feature-card-media">
                     <img class="card-img" loading="lazy" alt="{{ $scholarships['china_alt'] }}" src="{{ asset($scholarships['china_image']) }}">
@@ -60,7 +60,21 @@
                 </div>
             </article>
 
-            <article id="ielts" class="card feature-card flex flex-col">
+            <article id="uk-scholarships" class="card feature-card flex flex-col">
+                <div class="feature-card-media">
+                    <img class="card-img" loading="lazy" alt="{{ $scholarships['uk_alt'] }}" src="{{ asset($scholarships['uk_image']) }}">
+                    @if (filled($scholarships['uk_badge']))
+                        <span class="feature-badge">{{ $scholarships['uk_badge'] }}</span>
+                    @endif
+                </div>
+                <div class="p-7 md:p-8 flex flex-col flex-1">
+                    <h3 class="display mb-3 text-ink font-heading font-semibold text-[1.4rem]">{{ $scholarships['uk_title'] }}</h3>
+                    <p class="body-copy mb-6 flex-1 text-[1rem]">{{ $scholarships['uk_text'] }}</p>
+                    <a class="btn enquiry-link self-start bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="study" data-interest="UK Partial Scholarships" data-destination="United Kingdom" href="{{ route('contact') }}">{{ $scholarships['uk_button'] }}</a>
+                </div>
+            </article>
+
+            <article id="ielts"class="card feature-card flex flex-col">
                 <div class="feature-card-media">
                     <img class="card-img" loading="lazy" alt="{{ $scholarships['ielts_alt'] }}" src="{{ asset($scholarships['ielts_image']) }}">
                     @if (filled($scholarships['ielts_badge']))

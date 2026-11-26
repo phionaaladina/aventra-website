@@ -89,7 +89,7 @@ class AboutPage extends PageBlueprint
                 'paragraphs' => [
                     'Aventra International Agency Ltd is a Uganda-based international travel and tourism agency serving individuals, families, groups and organisations.',
                     'Our approach combines personalised guidance, transparency and dependable support across travel, education and career enquiries.',
-                    'From air ticketing, visas, hotels and airport transfers to tour packages, safaris, study abroad and international careers, we support clients from their first consultation through the relevant application, preparation or booking process.',
+                    'From air ticketing, visas, hotels and airport transfers to tour packages, safaris, study abroad and hospitality internships, we support clients from their first consultation through the relevant application, preparation or booking process.',
                 ],
                 'button' => 'Talk to Aventra',
                 'image' => 'images/airticket2-large.jpg',

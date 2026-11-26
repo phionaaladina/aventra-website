@@ -618,34 +618,6 @@ document.querySelectorAll('.enquiry-modal').forEach((dialog) => {
     dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
 });
 
-// Travellers & class box ([data-pax]): shows e.g. "3 travellers · Business" and closes on Done, Escape or a click outside
-document.querySelectorAll('[data-pax]').forEach((pax) => {
-    const form = pax.closest('form');
-    const summary = pax.querySelector('[data-pax-summary]');
-    const update = () => {
-        const total = ['adults', 'children', 'infants'].reduce((sum, name) => sum + Number(form.elements[name]?.value || 0), 0);
-        summary.textContent = `${total} traveller${total === 1 ? '' : 's'} · ${form.elements.travel_class.value}`;
-    };
-    const close = () => {
-        if (pax.open) pax.open = false;
-    };
-
-    form.addEventListener('change', update);
-    form.addEventListener('reset', () => setTimeout(update));
-    pax.querySelector('[data-pax-done]').addEventListener('click', () => {
-        close();
-        pax.querySelector('summary').focus();
-    });
-    document.addEventListener('click', (event) => !pax.contains(event.target) && close());
-    pax.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && pax.open) {
-            close();
-            pax.querySelector('summary').focus();
-        }
-    });
-    update();
-});
-
 // Enquiry forms
 const ERROR = 'Your enquiry could not be sent. Please try again or contact Aventra by email or WhatsApp.';
 

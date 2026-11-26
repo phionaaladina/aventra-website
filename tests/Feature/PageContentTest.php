@@ -24,6 +24,7 @@ class PageContentTest extends TestCase
             'tours' => ['tours', 'Holiday Packages'],
             'safaris' => ['safaris', 'Regional Safaris'],
             'study abroad' => ['study-abroad', 'China Scholarship Opportunities'],
+            'study abroad uk scholarships' => ['study-abroad', 'UK Partial Scholarships'],
             'faqs' => ['faqs', 'Is visa approval guaranteed?'],
             'contact' => ['contact', 'Send a general message'],
         ];
@@ -85,20 +86,31 @@ class PageContentTest extends TestCase
         $this->assertStringContainsString('Amponye Complex, Ntinda · First Floor, Room 228', $footer);
     }
 
-    public function test_full_flight_enquiry_form_is_open_at_the_top_of_the_home_and_services_pages(): void
+    public function test_home_banner_has_a_flight_card_that_opens_the_flight_pop_up(): void
     {
-        foreach (['home' => 'home-flight', 'services' => 'services-flight'] as $route => $prefix) {
+        $page = $this->get(route('home'))->assertOk()->getContent();
+        $hero = substr($page, strpos($page, 'class="home-hero"'));
+        $hero = substr($hero, 0, strpos($hero, '</section>'));
+        $card = substr($hero, strpos($hero, 'class="hero-flight'));
+
+        $this->assertStringContainsString('Air Ticket Enquiry', $card);
+        $this->assertStringContainsString('data-enquiry="flight"', $card);
+        $this->assertStringNotContainsString('<form', $hero, 'The banner should not show the flight form open.');
+        $this->assertStringContainsString('id="enquiry-flight"', $page, 'The flight pop-up should be on the page.');
+    }
+
+    public function test_flight_call_to_action_opens_the_flight_pop_up_at_the_top_of_the_services_page(): void
+    {
+        foreach (['services' => 'services-flight'] as $route => $prefix) {
             $page = $this->get(route($route))->assertOk()->getContent();
             $main = substr($page, strpos($page, '<main'));
-            $form = substr($main, strpos($main, "id=\"{$prefix}-form\""));
-            $form = substr($form, 0, strpos($form, '</form>'));
+            $bar = substr($main, strpos($main, 'class="flight-quote"'));
+            $bar = substr($bar, 0, strpos($bar, '</section>'));
 
-            $this->assertSame(1, substr_count(substr($main, 0, strpos($main, 'class="flight-quote"')), '</section>'), "The flight form should come straight after the {$route} banner.");
-            $this->assertStringContainsString('name="form_type" value="flight"', $form);
-            $this->assertStringContainsString('name="interest" value="Air Ticketing"', $form);
-            foreach (['origin', 'destination', 'departure', 'return_date', 'adults', 'children', 'infants', 'travel_class', 'full_name', 'phone', 'email'] as $field) {
-                $this->assertStringContainsString("name=\"{$field}\"", $form, "The {$route} flight form is missing {$field}.");
-            }
+            $this->assertSame(1, substr_count(substr($main, 0, strpos($main, 'class="flight-quote"')), '</section>'), "The flight bar should come straight after the {$route} banner.");
+            $this->assertStringNotContainsString('<form', $bar, "The {$route} flight bar should not show the form open.");
+            $this->assertStringContainsString('data-enquiry="flight"', $bar);
+            $this->assertStringContainsString('id="enquiry-flight"', $page, 'The flight pop-up should be on the page.');
         }
     }
 

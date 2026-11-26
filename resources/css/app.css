@@ -608,6 +608,32 @@
     .hero-arrow-prev { left: 20px; }
     .hero-arrow-next { right: 20px; }
     .home-hero-content { padding-inline: max(clamp(20px, 4vw, 48px), 84px); }
+
+    /* Flight card floating on the right of the home banner (dark frosted glass); under the headline on smaller screens */
+    .home-hero-content { flex-direction: column; align-items: stretch; justify-content: center; gap: 28px; }
+    .hero-flight { position: relative; display: grid; gap: 14px; width: min(100%, 360px); overflow: hidden; padding: 22px; border: 1px solid #ffffff33; border-top: 4px solid var(--gold); border-radius: 22px; background: linear-gradient(145deg, #1fb5bfeb 0%, #168f98eb 45%, #0a7275f2 100%); color: #fff; box-shadow: 0 24px 60px #0000004d, inset 0 1px 0 #ffffff40; backdrop-filter: blur(14px); animation-delay: 0.2s; }
+    .hero-flight::after { content: ''; position: absolute; top: -36px; right: -36px; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(var(--gold) 2px, transparent 2.5px) 0 0 / 14px 14px; opacity: 0.3; pointer-events: none; }
+    .hero-flight-head { display: flex; align-items: center; gap: 12px; }
+    .hero-flight-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #ffffff40; border-radius: 14px; background: #ffffff1f; color: var(--gold); }
+    .hero-flight-title { color: #fff; font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-weight: 700; }
+    .hero-flight-intro { color: #ffffffeb; font-size: 0.9rem; line-height: 1.55; }
+    .hero-flight-route { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid #ffffff24; border-radius: 14px; background: #ffffff0f; }
+    .hero-flight-route .flight-quote-path { flex: 1; width: auto; }
+    .hero-flight-btn { position: relative; z-index: 1; gap: 8px; width: 100%; box-shadow: 0 10px 28px #efc33a40; transition: transform 0.2s, box-shadow 0.2s; }
+    .hero-flight-btn:hover { transform: translateY(-2px); opacity: 1; box-shadow: 0 14px 32px #efc33a59; }
+    @media (max-width: 1023px) {
+        .home-hero-content { padding-bottom: 40px; }
+        .hero-flight { width: 100%; max-width: 480px; padding: 18px; }
+        .hero-flight-route { display: none; }
+    }
+    @media (max-width: 767px) {
+        .hero-flight-intro { display: none; }
+        .hero-flight-title { font-size: 1.05rem; }
+    }
+    @media (min-width: 1024px) {
+        .home-hero-content { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+        .hero-flight { flex-shrink: 0; }
+    }
     @media (max-width: 767px) {
         .hero-arrow { width: 38px; height: 38px; }
         .hero-arrow-prev { left: 8px; }
@@ -741,62 +767,36 @@
     .place-option small { display: block; color: var(--muted); font-size: 0.8rem; }
     .place-option:hover, .place-option[aria-selected='true'] { background: #edf3f0; }
 
-    /* Flight enquiry form: open at the top of the home and Services pages, overlapping the bottom of the banner.
-       Laid out like an airline search box: trip row, contact row, optional note. */
+    /* Flight call to action: a slim bar at the top of the home and Services pages, overlapping the bottom of the banner.
+       Icon · heading and intro · EBB → worldwide route with a moving plane (desktop) · buttons. The button opens the flight pop-up. */
     .flight-quote { position: relative; z-index: 5; margin-top: -40px; }
-    .home-hero:has(+ .flight-quote) .home-hero-content, .page-hero:has(+ .flight-quote) .page-hero-content { padding-bottom: 88px; }
-    .flight-quote-card { display: block; padding: 20px; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 22px; background: #fff; box-shadow: 0 24px 56px #08636529; }
-    .flight-quote-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #e3eae5; }
-    .flight-quote-title { display: flex; align-items: center; gap: 10px; color: var(--ink); font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.2rem; font-weight: 700; }
-    .flight-quote-title svg { color: var(--teal); }
-    .flight-quote-intro { margin-top: 4px; color: var(--muted); font-size: 0.9rem; }
-    .flight-quote-trip legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .flight-quote-trip .chip span { padding: 7px 14px; font-size: 0.88rem; }
+    .home-hero:has(+ .flight-quote) .home-hero-content, .page-hero:has(+ .flight-quote) .page-hero-content { padding-bottom: 72px; }
+    .flight-quote-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; overflow: hidden; padding: 18px 20px; border-radius: 22px; background: linear-gradient(115deg, #064b4d 0%, var(--ink) 55%, var(--teal) 100%); box-shadow: 0 24px 56px #0863654d; color: #fff; }
+    .flight-quote-card::after { content: ''; position: absolute; top: -40px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(var(--gold) 2px, transparent 2.5px) 0 0 / 16px 16px; opacity: 0.35; pointer-events: none; }
+    .flight-quote-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 1px solid #ffffff40; border-radius: 16px; background: #ffffff1f; color: var(--gold); }
+    .flight-quote-title { color: #fff; font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-weight: 700; }
+    .flight-quote-intro { margin-top: 2px; color: #cfe1de; font-size: 0.9rem; line-height: 1.5; }
+    .flight-quote-route { display: none; align-items: center; gap: 12px; }
+    .flight-quote-stop { display: grid; color: #cfe1de; font-size: 0.72rem; line-height: 1.2; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
+    .flight-quote-stop strong { color: #fff; font-size: 1.05rem; letter-spacing: 0.08em; }
+    .flight-quote-path { position: relative; width: 110px; height: 2px; border-top: 2px dashed #ffffff59; }
+    .flight-quote-path svg { position: absolute; top: -10px; left: calc(50% - 9px); color: var(--gold); transform: rotate(45deg); animation: flight-quote-fly 4.5s ease-in-out infinite; }
+    .flight-quote-actions { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+    .flight-quote-actions .btn { gap: 8px; white-space: nowrap; }
+    .flight-quote-ghost { background: #ffffff1a; backdrop-filter: blur(6px); }
+    .flight-quote-ghost:hover { background: #ffffff33; }
 
-    .flight-quote-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
-    .flight-quote-row .field { min-height: 50px; }
-    .flight-quote-submit { gap: 8px; min-height: 50px; white-space: nowrap; }
-    /* One-way: the return date stays in place, greyed out, so the row doesn't jump */
-    .flight-quote [data-hide-when][hidden] { display: block; opacity: 0.4; pointer-events: none; }
-
-    /* Travellers & class: one box that opens a small panel */
-    .pax { position: relative; }
-    .pax-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; user-select: none; }
-    .pax-summary::-webkit-details-marker { display: none; }
-    .pax-summary span[data-pax-summary] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .pax-chevron { flex-shrink: 0; color: var(--teal); transition: transform 0.2s; }
-    .pax[open] .pax-chevron { transform: rotate(180deg); }
-    .pax[open] .pax-summary { border-color: var(--teal); box-shadow: 0 0 0 3px #168f9826; }
-    .pax-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; display: grid; gap: 18px; width: min(360px, calc(100vw - 72px)); padding: 18px; border: 1px solid #dce7e2; border-radius: 16px; background: #fff; box-shadow: 0 24px 56px #08636533; }
-    .pax-steppers { display: grid; gap: 12px; }
-    .pax-steppers > div { display: grid; grid-template-columns: minmax(0, 1fr) 140px; grid-template-areas: 'label stepper' 'hint stepper'; align-items: center; column-gap: 12px; }
-    .pax-steppers .field-label { grid-area: label; margin-bottom: 0; }
-    .pax-steppers .field-hint { grid-area: hint; margin-top: 0; }
-    .pax-steppers .stepper { grid-area: stepper; }
-    .pax-steppers .stepper-btn { width: 40px; height: 40px; }
-    .pax-done { justify-self: end; min-height: 40px; padding: 8px 22px; }
-
-    .flight-quote-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; }
-    .flight-quote-note { flex: 1 1 320px; }
-    .flight-quote-note summary { display: inline-flex; align-items: center; gap: 6px; color: var(--teal); font-size: 0.92rem; font-weight: 700; cursor: pointer; list-style: none; }
-    .flight-quote-note summary::-webkit-details-marker { display: none; }
-    .flight-quote-note[open] summary { margin-bottom: 8px; }
-    .flight-quote-note[open] summary svg { transform: rotate(45deg); }
-    .flight-quote-small { color: var(--muted); font-size: 0.8rem; }
-    .flight-quote .form-status:not(:empty) { margin-top: 12px; }
-
-    @media (min-width: 640px) {
-        .flight-quote-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .pax-field, .flight-quote-email, .flight-quote-submit { grid-column: 1 / -1; }
+    @keyframes flight-quote-fly {
+        0% { left: -4px; opacity: 0; }
+        15%, 85% { opacity: 1; }
+        100% { left: calc(100% - 14px); opacity: 0; }
     }
+
     @media (min-width: 1024px) {
-        .flight-quote { margin-top: -56px; }
-        .flight-quote-card { padding: 24px 28px 22px; }
-        /* Five matching columns: from · to · departure · return · travellers, then name · phone · email (×2) · send */
-        .flight-quote-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); align-items: end; }
-        .pax-field, .flight-quote-submit { grid-column: auto; }
-        .flight-quote-email { grid-column: span 2; }
-        .pax-panel { left: auto; right: 0; }
+        .flight-quote { margin-top: -48px; }
+        .flight-quote-card { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 24px; padding: 20px 28px; }
+        .flight-quote-route { display: flex; }
+        .flight-quote-actions { grid-column: auto; flex-wrap: nowrap; }
     }
     @media (max-width: 767px) {
         .form-grid { grid-template-columns: 1fr; }

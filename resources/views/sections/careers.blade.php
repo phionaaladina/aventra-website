@@ -1,6 +1,5 @@
 @php
     $internships = $page->section('internships');
-    $careers = $page->section('careers');
 @endphp
 <section id="work-programmes" class="section-pad">
     <div class="wrap">
@@ -36,22 +35,5 @@
         @if (filled($internships['note']))
             <p class="body-copy mt-8 text-[0.88rem]">{{ $internships['note'] }}</p>
         @endif
-    </div>
-</section>
-
-<section id="careers" class="section-pad bg-mist" aria-labelledby="career-heading">
-    <div class="wrap grid lg:grid-cols-[1fr_.8fr] gap-10 lg:gap-14 items-center">
-        <div>
-            <p class="eyebrow mb-3">{{ $careers['eyebrow'] }}</p>
-            <h2 id="career-heading" class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $careers['title'] }}</h2>
-            <p class="body-copy mb-4 text-[1.0625rem]">{{ $careers['text'] }}</p>
-            @if (filled($careers['note']))
-                <p class="body-copy mb-7 text-[1rem]">{{ $careers['note'] }}</p>
-            @endif
-            <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="general" data-interest="International Career Opportunities" href="{{ route('contact') }}">{{ $careers['button'] }}</a>
-        </div>
-        <div class="image-frame h-72 lg:h-[380px]">
-            <img loading="lazy" alt="{{ $careers['alt'] }}" src="{{ asset($careers['image']) }}">
-        </div>
     </div>
 </section>

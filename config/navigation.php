@@ -27,9 +27,9 @@ return [
         ['route' => 'study-abroad', 'label' => 'Study Abroad', 'children' => [
             ['route' => 'study-abroad', 'anchor' => 'study', 'title' => 'Study Abroad'],
             ['route' => 'study-abroad', 'anchor' => 'china-scholarships', 'title' => 'China Scholarships'],
+            ['route' => 'study-abroad', 'anchor' => 'uk-scholarships', 'title' => 'UK Partial Scholarships'],
             ['route' => 'study-abroad', 'anchor' => 'ielts', 'title' => 'IELTS'],
-            ['route' => 'study-abroad', 'anchor' => 'work-programmes', 'title' => 'Paid Internships'],
-            ['route' => 'study-abroad', 'anchor' => 'careers', 'title' => 'Careers Abroad'],
+            ['route' => 'study-abroad', 'anchor' => 'hospitality', 'title' => 'Hospitality Internships'],
         ]],
         ['route' => 'about', 'label' => 'About Us'],
         ['route' => 'contact', 'label' => 'Contact'],

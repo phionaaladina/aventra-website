@@ -20,7 +20,7 @@ class StudyAbroadPage extends PageBlueprint
 
     public function summary(): string
     {
-        return 'Banner, study abroad, China scholarships & IELTS, internships, careers abroad and closing box.';
+        return 'Banner, study abroad, China & UK scholarships, IELTS, hospitality internships and closing box.';
     }
 
     public function routeName(): ?string
@@ -35,7 +35,7 @@ class StudyAbroadPage extends PageBlueprint
 
     public function metaDescription(): string
     {
-        return 'Study abroad guidance, China scholarships, IELTS preparation, hospitality internships and careers abroad with Aventra International Agency in Kampala.';
+        return 'Study abroad guidance, China scholarships, UK partial scholarships, IELTS preparation and hospitality internships with Aventra International Agency in Kampala.';
     }
 
     public function sections(): array
@@ -53,7 +53,7 @@ class StudyAbroadPage extends PageBlueprint
                 Fields::text('badge_title', 'Badge heading'),
                 Fields::text('badge_text', 'Badge text'),
             ]),
-            $this->section('scholarships', '3. China Scholarships & IELTS', 'The two cards side by side.', [
+            $this->section('scholarships', '3. Scholarships & IELTS', 'The China scholarships, UK partial scholarships and IELTS cards side by side.', [
                 ...Fields::heading(),
                 Fieldset::make('China scholarships card')
                     ->schema([
@@ -62,6 +62,15 @@ class StudyAbroadPage extends PageBlueprint
                         Fields::paragraph('china_text', 'Text'),
                         Fields::text('china_button', 'Button text', 'Opens the study abroad form.', required: true),
                         Fields::photo('china_image', 'china_alt', 'Photo'),
+                    ])
+                    ->columnSpanFull(),
+                Fieldset::make('UK partial scholarships card')
+                    ->schema([
+                        Fields::text('uk_title', 'Card heading', required: true),
+                        Fields::text('uk_badge', 'Label on the photo'),
+                        Fields::paragraph('uk_text', 'Text'),
+                        Fields::text('uk_button', 'Button text', 'Opens the study abroad form.', required: true),
+                        Fields::photo('uk_image', 'uk_alt', 'Photo'),
                     ])
                     ->columnSpanFull(),
                 Fieldset::make('IELTS card')
@@ -89,14 +98,7 @@ class StudyAbroadPage extends PageBlueprint
                     ->columnSpanFull(),
                 Fields::paragraph('note', 'Small print under the internships', rows: 2),
             ]),
-            $this->section('careers', '5. Careers Abroad', 'The careers text with the photo beside it.', [
-                ...Fields::heading(),
-                Fields::paragraph('text', 'Text'),
-                Fields::paragraph('note', 'Second paragraph (small print)'),
-                Fields::text('button', 'Button text', 'Opens the general enquiry form.', required: true),
-                Fields::photo('image', 'alt', 'Photo'),
-            ]),
-            $this->section('cta', '6. Closing box', 'The call to action near the bottom of the page.', Fields::cta()),
+            $this->section('cta', '5. Closing box', 'The call to action near the bottom of the page.', Fields::cta()),
         ];
     }
 
@@ -133,13 +135,19 @@ class StudyAbroadPage extends PageBlueprint
             ],
             'scholarships' => [
                 'eyebrow' => 'Scholarships and language preparation',
-                'title' => 'China Scholarships & IELTS',
+                'title' => 'Scholarships & IELTS',
                 'china_title' => 'China Scholarship Opportunities',
                 'china_badge' => 'Ongoing · No fixed deadline',
                 'china_text' => 'Aventra currently has ongoing China scholarship opportunities. According to the information provided by Aventra, these do not have a fixed deadline. Enquire about available options, eligibility, requirements and application procedures. Awards and admission are not guaranteed.',
                 'china_button' => 'Enquire About China Scholarships',
                 'china_image' => 'images/students-walking-together-on-a-university-campus.jpg',
                 'china_alt' => 'Students walking together on a university campus',
+                'uk_title' => 'UK Partial Scholarships',
+                'uk_badge' => 'Ongoing · Many options',
+                'uk_text' => 'Aventra has plenty of ongoing partial scholarship opportunities at universities in the United Kingdom. Partial scholarships cover part of the tuition fees. Enquire about available universities, courses, eligibility, requirements and application procedures. Awards and admission are not guaranteed.',
+                'uk_button' => 'Enquire About UK Scholarships',
+                'uk_image' => 'images/students.jpg',
+                'uk_alt' => 'Three students reading books and notes together outside a university building',
                 'ielts_title' => 'IELTS',
                 'ielts_badge' => 'Flexible online classes',
                 'ielts_skills' => ['Listening', 'Reading', 'Writing', 'Speaking'],
@@ -151,7 +159,7 @@ class StudyAbroadPage extends PageBlueprint
             'internships' => [
                 'eyebrow' => 'Work and gain experience',
                 'title' => 'Internships Abroad',
-                'intro' => 'Explore paid internships and international career pathways. Every opportunity, its requirements and terms are confirmed individually before you apply.',
+                'intro' => 'Explore paid hospitality internships abroad. Every opportunity, its requirements and terms are confirmed individually before you apply.',
                 'hospitality_title' => 'Hospitality Internships',
                 'hospitality_badge' => 'Hotels, restaurants & tourism',
                 'hospitality_text' => 'Hotels, restaurants, tourism and wildlife workplaces abroad. Share your age and experience and we will review options with you.',
@@ -161,15 +169,6 @@ class StudyAbroadPage extends PageBlueprint
                 'hospitality_swap' => 'images/warden-web.jpg',
                 'hospitality_swap_alt' => 'Two wildlife wardens in uniform reading trail guides on a forest path',
                 'note' => 'Destinations, contract terms and requirements are confirmed for each actual opening. Placement and visa outcomes are not guaranteed.',
-            ],
-            'careers' => [
-                'eyebrow' => 'International employment',
-                'title' => 'Careers Abroad',
-                'text' => 'Explore international employment pathways. Ask Aventra about requirements and application steps for opportunities that may become available.',
-                'note' => 'These are areas of interest, not advertised vacancies. Employers, salaries, eligibility and permits depend on a specific confirmed opportunity. Employment and placement are not guaranteed.',
-                'button' => 'Enquire About Career Opportunities',
-                'image' => 'images/careers-web.jpg',
-                'alt' => 'Two smiling young professionals reviewing work on a tablet outside an office',
             ],
             'cta' => [
                 'style' => 'cover',

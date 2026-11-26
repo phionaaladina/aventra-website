@@ -40,7 +40,7 @@ class SiteSettings extends PageBlueprint
 
     public function metaDescription(): string
     {
-        return 'Aventra International Agency Ltd — education, international careers and travel services in Uganda.';
+        return 'Aventra International Agency Ltd — education, internships and travel services in Uganda.';
     }
 
     public function hasSeo(): bool
