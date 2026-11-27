@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -11,6 +12,8 @@ Route::view('/safaris', 'safaris')->name('safaris');
 Route::view('/study-abroad', 'study-abroad')->name('study-abroad');
 Route::view('/faqs', 'faqs')->name('faqs');
 Route::view('/contact', 'contact')->name('contact');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 // The old Programs page was split between Study Abroad and Our Services
 Route::permanentRedirect('/programs', '/study-abroad')->name('programs');

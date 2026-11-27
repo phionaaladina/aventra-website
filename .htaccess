@@ -1,0 +1,21 @@
+# Only needed when the whole project sits inside the web folder (e.g. cPanel's public_html) and the
+# domain cannot point straight at the "public" folder. It sends every request into public/, so the
+# app's own files (.env, storage, vendor...) can never be downloaded. Harmless otherwise.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Let the host's free SSL certificate checks through (AutoSSL / Let's Encrypt use /.well-known/)
+    RewriteRule ^\.well-known/ - [L]
+
+    # Block hidden files (.env, .git...) outright
+    RewriteRule (^|/)\. - [F,L]
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Older servers without mod_rewrite: refuse everything rather than expose the project files
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
