@@ -11,8 +11,8 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Collection;
 
 /**
- * Dashboard summary of website enquiries: today, the last 7 days (with a daily trend), those still awaiting an email reply,
- * and what people asked about most in the last 30 days. Each figure links to the enquiries list.
+ * Dashboard figures for enquiries: today, the last 7 days (with a daily trend), those still awaiting an email reply,
+ * and the all-time total. Each figure links to the enquiries list.
  */
 class EnquiryStats extends StatsOverviewWidget
 {
@@ -30,7 +30,8 @@ class EnquiryStats extends StatsOverviewWidget
         $lastSevenDays = $this->countBetween(today()->subDays(6), now());
         $previousSevenDays = $this->countBetween(today()->subDays(13), today()->subDays(6));
         $thisMonth = $this->countBetween(now()->startOfMonth(), now());
-        $topSubject = $this->mostAskedAbout();
+        $allTime = Enquiry::query()->count();
+        $firstReceived = Enquiry::query()->oldest()->value('created_at');
         $awaitingReply = Enquiry::query()
             ->where('created_at', '>=', now()->subDays(30))
             ->whereNotNull('email')
@@ -55,9 +56,9 @@ class EnquiryStats extends StatsOverviewWidget
                 ->descriptionIcon(Heroicon::OutlinedEnvelope)
                 ->color($awaitingReply > 0 ? 'warning' : 'success')
                 ->url($enquiriesUrl),
-            Stat::make('Most asked about', $topSubject['label'] ?? 'No enquiries yet')
-                ->description($topSubject ? "{$topSubject['count']} in the last 30 days" : 'Last 30 days')
-                ->descriptionIcon(Heroicon::OutlinedSparkles)
+            Stat::make('All enquiries', $allTime)
+                ->description($firstReceived ? 'Since '.$firstReceived->format('j M Y') : 'None yet')
+                ->descriptionIcon(Heroicon::OutlinedInboxStack)
                 ->url($enquiriesUrl),
         ];
     }
@@ -92,22 +93,5 @@ class EnquiryStats extends StatsOverviewWidget
             $difference < 0 => abs($difference).' fewer than the week before',
             default => 'Same as the week before',
         };
-    }
-
-    /**
-     * @return array{label: string, count: int}|null
-     */
-    private function mostAskedAbout(): ?array
-    {
-        $top = Enquiry::query()
-            ->where('created_at', '>=', now()->subDays(30))
-            ->whereNotNull('programme_interest')
-            ->where('programme_interest', '!=', '')
-            ->selectRaw('programme_interest, count(*) as total')
-            ->groupBy('programme_interest')
-            ->orderByDesc('total')
-            ->first();
-
-        return $top ? ['label' => $top->programme_interest, 'count' => (int) $top->total] : null;
     }
 }

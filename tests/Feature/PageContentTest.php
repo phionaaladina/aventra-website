@@ -97,6 +97,24 @@ class PageContentTest extends TestCase
         $this->assertStringContainsString('data-enquiry="flight"', $card);
         $this->assertStringNotContainsString('<form', $hero, 'The banner should not show the flight form open.');
         $this->assertStringContainsString('id="enquiry-flight"', $page, 'The flight pop-up should be on the page.');
+        $this->assertStringContainsString('data-hero-flight-close', $card, 'The card should have a close button.');
+        $this->assertStringNotContainsString('EBB', $card, 'Flights are not only from Entebbe, so the card should not say so.');
+        $this->assertDoesNotMatchRegularExpression('/name="origin"[^>]*value="[^"]+"/s', $page, 'The flight form should not pre-fill a departure airport.');
+        $this->assertStringNotContainsString('hero-flight-intro', $card, 'The card should not repeat the long explanation.');
+        $this->assertStringNotContainsString('class="flight-quote"', $page, 'The home page should use the card, not the full-width bar.');
+    }
+
+    public function test_home_page_has_a_boarding_pass_flight_section_after_the_services(): void
+    {
+        $page = $this->get(route('home'))->assertOk()->getContent();
+        $section = substr($page, strpos($page, 'id="flights"'));
+        $section = substr($section, 0, strpos($section, '</section>'));
+
+        $this->assertStringContainsString('Flights from anywhere, to anywhere', $section);
+        $this->assertStringContainsString('data-flight-pass', $section);
+        $this->assertStringContainsString('name="origin"', $section);
+        $this->assertStringContainsString('Get My Flight Quote', $section);
+        $this->assertTrue(strpos($page, 'id="flights"') > strpos($page, 'Our Travel Services'), 'The flight section should come after Our Travel Services.');
     }
 
     public function test_airport_transfers_row_plays_the_airport_video(): void
@@ -110,9 +128,9 @@ class PageContentTest extends TestCase
         $this->assertStringContainsString(asset('images/airport.jpg'), $row, 'The car photo should stay as the small round photo.');
     }
 
-    public function test_flight_bar_opens_the_flight_pop_up_under_the_home_and_services_banners(): void
+    public function test_flight_bar_opens_the_flight_pop_up_under_the_services_banner(): void
     {
-        foreach (['home' => 'home-flight', 'services' => 'services-flight'] as $route => $prefix) {
+        foreach (['services' => 'services-flight'] as $route => $prefix) {
             $page = $this->get(route($route))->assertOk()->getContent();
             $main = substr($page, strpos($page, '<main'));
             $bar = substr($main, strpos($main, 'class="flight-quote"'));

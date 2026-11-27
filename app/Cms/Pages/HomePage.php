@@ -71,7 +71,13 @@ class HomePage extends PageBlueprint
                 ]),
                 Fields::text('view_all', '"View all" button text', required: true),
             ]),
-            $this->section('safari', '3. Safari spotlight', 'The lion photos with "Meet Uganda’s wildlife up close". The round animal photos under it are edited in Site-wide settings.', [
+            $this->section('flights', '3. Flight enquiry', 'The boarding-pass style flight search. Visitors fill in where and when, and the button opens the flight form with those details filled in.', [
+                ...Fields::heading(intro: true),
+                Fields::lines('points', 'Tick-list', 'Point'),
+                Fields::text('button', 'Button on the boarding pass', required: true),
+                Fields::paragraph('note', 'Small print', rows: 2),
+            ]),
+            $this->section('safari', '4. Safari spotlight', 'The lion photos with "Meet Uganda’s wildlife up close". The round animal photos under it are edited in Site-wide settings.', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::lines('highlights', 'Tick-list', 'Point'),
@@ -82,7 +88,7 @@ class HomePage extends PageBlueprint
                 Fields::text('primary_button', 'Main button text', 'Goes to the Safaris page.', required: true),
                 Fields::text('secondary_button', 'Second button text', 'Opens the trip quote form.', required: true),
             ]),
-            $this->section('trips', '4. Popular Trips', 'The photo mosaic of favourite holidays and safaris. The first trip gets the large tile.', [
+            $this->section('trips', '5. Popular Trips', 'The photo mosaic of favourite holidays and safaris. The first trip gets the large tile.', [
                 ...Fields::heading(intro: true),
                 Fields::cards('items', 'Trips', 'Trip', [
                     Fields::text('name', 'Destination', required: true),
@@ -96,7 +102,7 @@ class HomePage extends PageBlueprint
                 Fields::text('tours_button', 'Tour packages button text', required: true),
                 Fields::text('safaris_button', 'Safaris button text', required: true),
             ]),
-            $this->section('gorillas', '5. Gorilla trekking feature', 'The teal section with the gorilla video and the mother and baby photo.', [
+            $this->section('gorillas', '6. Gorilla trekking feature', 'The teal section with the gorilla video and the mother and baby photo.', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::lines('highlights', 'Tick-list', 'Point'),
@@ -108,7 +114,7 @@ class HomePage extends PageBlueprint
                 Fields::text('primary_button', 'Main button text', 'Opens the trip quote form.', required: true),
                 Fields::text('secondary_button', 'Second button text', 'Goes to the Safaris page.', required: true),
             ]),
-            $this->section('programmes', '6. Study Abroad & Internships', 'The study programmes with the student photos.', [
+            $this->section('programmes', '7. Study Abroad & Internships', 'The study programmes with the student photos.', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::cards('items', 'Programme tiles', 'Programme', [
@@ -123,7 +129,7 @@ class HomePage extends PageBlueprint
                 Fields::text('badge_title', 'Badge heading'),
                 Fields::text('badge_text', 'Badge text'),
             ]),
-            $this->section('offer', '7. What we offer', 'The two panels listing programmes and travel services.', [
+            $this->section('offer', '8. What we offer', 'The two panels listing programmes and travel services.', [
                 ...Fields::heading(),
                 ...collect(['study' => 'Left (dark) panel', 'travel' => 'Right (sand) panel'])->map(fn (string $label, string $panel) => Fieldset::make($label)
                     ->schema([
@@ -137,7 +143,7 @@ class HomePage extends PageBlueprint
                     ])
                     ->columnSpanFull())->values()->all(),
             ]),
-            $this->section('banner', '8. Closing banner', 'The "Ready to plan your next journey?" banner above the footer. (The airline logos above it are edited in Site-wide settings.)', [
+            $this->section('banner', '9. Closing banner', 'The "Ready to plan your next journey?" banner above the footer. (The airline logos above it are edited in Site-wide settings.)', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::text('button', 'Main button text', 'Goes to the Contact page.', required: true),
@@ -174,6 +180,18 @@ class HomePage extends PageBlueprint
                     ['title' => 'Airport Transfers', 'image' => 'images/airport.jpg', 'alt' => 'Businessman working on a laptop in the back seat of a private car', 'text' => 'Arrange airport pick-ups, drop-offs and group transfers.', 'button' => 'Explore Airport Transfers', 'link' => 'services#airport-transfers'],
                 ],
                 'view_all' => 'View all services',
+            ],
+            'flights' => [
+                'eyebrow' => 'Air ticketing',
+                'title' => 'Flights from anywhere, to anywhere',
+                'intro' => 'Tell us where you are flying from and to. We compare routes and fares across airlines and send you the best options.',
+                'points' => [
+                    'One-way, return and multi-city trips',
+                    'Group bookings and corporate travel',
+                    'Date changes, re-issues and cancellations',
+                ],
+                'button' => 'Get My Flight Quote',
+                'note' => 'Fares change quickly and are confirmed only when you book.',
             ],
             'safari' => [
                 'eyebrow' => 'Into the wild',

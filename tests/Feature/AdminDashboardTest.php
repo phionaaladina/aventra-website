@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\EnquiriesByForm;
+use App\Filament\Widgets\EnquiriesOverTime;
+use App\Filament\Widgets\EnquiryReplyStatus;
 use App\Filament\Widgets\EnquiryStats;
-use App\Filament\Widgets\LatestEnquiries;
 use App\Filament\Widgets\QuickLinks;
+use App\Filament\Widgets\TopEnquirySubjects;
 use App\Models\Enquiry;
+use App\Models\EnquiryReply;
 use App\Models\User;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -18,60 +21,81 @@ class AdminDashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_dashboard_greets_the_admin_and_shows_the_summary_widgets_without_the_sign_out_card(): void
+    protected function setUp(): void
     {
-        $this->actingAs(User::factory()->create(['name' => 'Aventra Admin']));
+        parent::setUp();
 
+        $this->actingAs(User::factory()->create(['name' => 'Aventra Admin']));
+    }
+
+    public function test_dashboard_greets_the_admin_and_shows_summaries_only(): void
+    {
         $this->get(Dashboard::getUrl())
             ->assertOk()
             ->assertSee('Aventra.')
             ->assertSee('Here is what is happening on the website.')
-            ->assertSeeLivewire(QuickLinks::class)
             ->assertSeeLivewire(EnquiryStats::class)
-            ->assertSeeLivewire(LatestEnquiries::class)
+            ->assertSeeLivewire(EnquiriesOverTime::class)
             ->assertSeeLivewire(EnquiriesByForm::class)
+            ->assertSeeLivewire(TopEnquirySubjects::class)
+            ->assertSeeLivewire(EnquiryReplyStatus::class)
+            ->assertSeeLivewire(QuickLinks::class)
             ->assertDontSeeLivewire(AccountWidget::class);
     }
 
-    public function test_enquiry_stats_count_recent_enquiries_and_name_the_most_asked_about_subject(): void
+    public function test_enquiry_stats_count_today_and_all_time(): void
     {
-        $this->actingAs(User::factory()->create());
-        $this->createEnquiry('Safaris');
-        $this->createEnquiry('Safaris');
-        $this->createEnquiry('Air Ticketing');
-        $this->createEnquiry('Study Abroad', receivedAt: now()->subDays(40));
+        Enquiry::factory()->count(2)->create();
+        Enquiry::factory()->create(['created_at' => now()->subDays(40)]);
 
         Livewire::test(EnquiryStats::class)
             ->assertSee('New today')
-            ->assertSee('Most asked about')
-            ->assertSee('Safaris')
-            ->assertSee('2 in the last 30 days');
+            ->assertSee('All enquiries')
+            ->assertSee('Awaiting an email reply');
     }
 
-    public function test_latest_enquiries_lists_the_newest_enquiries_first(): void
+    public function test_top_subjects_chart_ranks_the_last_30_days_by_count(): void
     {
-        $this->actingAs(User::factory()->create());
-        $this->createEnquiry('Study Abroad', name: 'Older Enquirer', receivedAt: now()->subDays(3));
-        $this->createEnquiry('Safaris', name: 'Newest Enquirer');
+        Enquiry::factory()->count(2)->create(['programme_interest' => 'Safaris']);
+        Enquiry::factory()->create(['programme_interest' => 'Air Ticketing']);
+        Enquiry::factory()->create(['programme_interest' => 'Study Abroad', 'created_at' => now()->subDays(40)]);
 
-        Livewire::test(LatestEnquiries::class)
-            ->assertSeeInOrder(['Newest Enquirer', 'Older Enquirer']);
+        $data = $this->chartData(TopEnquirySubjects::class);
+
+        $this->assertSame(['Safaris', 'Air Ticketing'], $data['labels']);
+        $this->assertSame([2, 1], array_map('intval', $data['datasets'][0]['data']));
     }
 
-    private function createEnquiry(string $interest, string $name = 'Jane Traveller', ?\DateTimeInterface $receivedAt = null): Enquiry
+    public function test_reply_chart_separates_replied_awaiting_and_phone_only_enquiries(): void
     {
-        $enquiry = Enquiry::query()->create([
-            'form_type' => 'general enquiry',
-            'full_name' => $name,
-            'email' => 'jane@example.com',
-            'programme_interest' => $interest,
-            'message' => 'Please send me details.',
-        ]);
+        EnquiryReply::factory()->create();
+        Enquiry::factory()->count(2)->create();
+        Enquiry::factory()->withoutEmail()->create();
 
-        if ($receivedAt) {
-            $enquiry->forceFill(['created_at' => $receivedAt])->save();
+        $this->assertSame([1, 2, 1], $this->chartData(EnquiryReplyStatus::class)['datasets'][0]['data']);
+    }
+
+    public function test_enquiries_over_time_has_one_point_per_day_for_the_chosen_period(): void
+    {
+        Enquiry::factory()->create();
+
+        $data = $this->chartData(EnquiriesOverTime::class, filter: '7');
+
+        $this->assertCount(7, $data['labels']);
+        $this->assertSame(1, end($data['datasets'][0]['data']));
+    }
+
+    /**
+     * @param  class-string  $widget
+     * @return array{labels: list<string>, datasets: list<array<string, mixed>>}
+     */
+    private function chartData(string $widget, ?string $filter = null): array
+    {
+        $component = Livewire::test($widget);
+        if ($filter !== null) {
+            $component->set('filter', $filter);
         }
 
-        return $enquiry;
+        return (fn (): array => $this->getData())->call($component->instance());
     }
 }

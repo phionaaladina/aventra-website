@@ -10,7 +10,7 @@ use Filament\Widgets\ChartWidget;
  */
 class EnquiriesByForm extends ChartWidget
 {
-    protected static ?int $sort = 4;
+    protected static ?int $sort = 3;
 
     protected ?string $heading = 'Enquiries by type';
 

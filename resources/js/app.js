@@ -646,49 +646,42 @@ document.querySelectorAll('.enquiry-modal').forEach((dialog) => {
     dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
 });
 
-// Flight card in the home banner: it pops in a moment after the page opens, then fades away by itself after a
-// few seconds (the timer pauses while the visitor points at it or tabs into it). The × closes it straight away.
-// Once gone, it stays away for the rest of the visit (this browser tab).
-const heroFlight = document.querySelector('[data-hero-flight]');
-if (heroFlight) {
-    const storageKey = 'aventra-hero-flight-closed';
-    const popInDelay = 1000;
-    const showFor = 9000;
-    const showAgainFor = 4000;
-    const readClosed = () => {
-        try {
-            return sessionStorage.getItem(storageKey) === '1';
-        } catch {
-            return false;
-        }
-    };
-    let timer = null;
-    const closeCard = () => {
-        clearTimeout(timer);
+// Boarding pass on the home page: its button opens the flight pop-up with the route, dates, trip type and
+// adults copied in, so visitors only add their contact details there
+document.querySelectorAll('[data-flight-pass]').forEach((pass) => {
+    const dialog = document.getElementById('enquiry-flight');
+    pass.querySelectorAll('input[type="date"]').forEach((input) => (input.min = today));
+    pass.addEventListener('change', (event) => {
+        syncConditionalFields(pass);
+        if (event.target.name === 'departure') pass.elements.return_date.min = event.target.value || today;
+    });
+    syncConditionalFields(pass);
+
+    pass.addEventListener('submit', (event) => {
+        if (!dialog?.showModal) return; // very old browsers go to the contact page
+        event.preventDefault();
+        const form = dialog.querySelector('form');
+        const tripType = pass.elements.trip_type.value;
+        form.querySelector(`input[name="trip_type"][value="${tripType}"]`)?.click();
+        ['origin', 'destination', 'departure', 'return_date', 'adults'].forEach((name) => {
+            const value = pass.elements[name]?.value;
+            if (value && form.elements[name]) {
+                form.elements[name].value = value;
+                form.elements[name].dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+        openEnquiry(dialog, { interest: 'Air Ticketing' });
+    });
+});
+
+// Flight card in the home banner: it shows as soon as the page opens, on every visit and every reload.
+// The × hides it until the next page load.
+document.querySelectorAll('[data-hero-flight]').forEach((heroFlight) => {
+    heroFlight.querySelector('[data-hero-flight-close]').addEventListener('click', () => {
         heroFlight.classList.add('is-leaving');
         window.setTimeout(() => (heroFlight.hidden = true), 400);
-        try {
-            sessionStorage.setItem(storageKey, '1');
-        } catch {
-            // Private browsing may block storage; the card is still hidden on this page
-        }
-    };
-    const startTimer = (delay) => {
-        clearTimeout(timer);
-        timer = window.setTimeout(closeCard, delay);
-    };
-
-    if (readClosed()) {
-        heroFlight.hidden = true;
-    } else {
-        startTimer(popInDelay + showFor);
-        heroFlight.querySelector('[data-hero-flight-close]').addEventListener('click', closeCard);
-        heroFlight.addEventListener('mouseenter', () => clearTimeout(timer));
-        heroFlight.addEventListener('mouseleave', () => startTimer(showAgainFor));
-        heroFlight.addEventListener('focusin', () => clearTimeout(timer));
-        heroFlight.addEventListener('focusout', () => startTimer(showAgainFor));
-    }
-}
+    });
+});
 
 // Enquiry forms
 const ERROR = 'Your enquiry could not be sent. Please try again or contact Aventra by email or WhatsApp.';

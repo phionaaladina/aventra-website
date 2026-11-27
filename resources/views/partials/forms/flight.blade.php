@@ -1,8 +1,8 @@
 {{-- Air ticketing pop-up (opened by the flight bar at the top of the home and Services pages, sections/flight-quote). Expects: $prefix --}}
 <x-form.enquiry type="flight" :prefix="$prefix" submit="Send Flight Enquiry" interest="Air Ticketing">
     <x-form.chips class="wide" name="trip_type" label="Trip type" :options="['Return', 'One way', 'Multi-city']" checked="Return" />
-    <x-form.place :id="$prefix.'-origin'" name="origin" label="Flying from" source="airports" placeholder="City or airport, e.g. Entebbe" value="Entebbe (EBB), Uganda" required />
-    <x-form.place :id="$prefix.'-destination'" name="destination" label="Flying to" source="airports" placeholder="City or airport, e.g. London" required />
+    <x-form.place :id="$prefix.'-origin'" name="origin" label="Flying from" source="airports" placeholder="City or airport" required />
+    <x-form.place :id="$prefix.'-destination'" name="destination" label="Flying to" source="airports" placeholder="City or airport" required />
     <div>
         <label class="field-label" for="{{ $prefix }}-departure">Departure date</label>
         <input id="{{ $prefix }}-departure" name="departure" type="date" class="field" required>

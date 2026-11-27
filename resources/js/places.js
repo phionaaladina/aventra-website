@@ -522,7 +522,7 @@ function inPlace(items, parsed, toOption) {
 }
 
 const airportOption = (a) => ({
-    value: `${a.city} (${a.iata}), ${a.country}`,
+    value: `${a.city} (${a.iata})`,
     label: `${a.city} (${a.iata})`,
     detail: `${a.airport}, ${a.country}`,
     icon: 'plane',

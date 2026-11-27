@@ -5,7 +5,7 @@ namespace App\Filament\Pages;
 use Filament\Pages\Dashboard as BaseDashboard;
 
 /**
- * The admin home: a greeting, enquiry figures, shortcuts, the latest enquiries and a breakdown by type
+ * The admin home: a greeting, enquiry figures, charts (over time, by type, top subjects, replies) and shortcuts
  * (App\Filament\Widgets). Signing out is in the account menu at the top right.
  */
 class Dashboard extends BaseDashboard
