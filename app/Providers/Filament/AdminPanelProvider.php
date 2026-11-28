@@ -39,6 +39,9 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotificationsPolling('30s')
             // Travel photo behind the sign-in card (only affects the sign-in and password reset pages)
             ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View => view('filament.sign-in-background'))
+            // Gold "TEST SITE" strip on test copies (APP_ENV=staging), so the test admin is never mistaken for the live one
+            ->renderHook(PanelsRenderHook::BODY_START, fn (): View => view('partials.test-site-banner'))
+            ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn (): View => view('filament.sidebar-sign-out'))
             ->colors([
                 'primary' => Color::hex('#168f98'),
             ])

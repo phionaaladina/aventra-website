@@ -3,8 +3,8 @@
     <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {{-- Photo collage: large photo, round inset and a floating badge --}}
         <div class="spotlight-collage">
-            <img class="spotlight-main" loading="eager" alt="{{ $safari['alt'] }}" src="{{ asset($safari['image']) }}" width="1280" height="853">
-            <img class="spotlight-inset" loading="eager" alt="{{ $safari['inset_alt'] }}" src="{{ asset($safari['inset']) }}" width="678" height="452">
+            <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $safari['alt'] }}" src="{{ asset($safari['image']) }}" width="1280" height="853">
+            <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $safari['inset_alt'] }}" src="{{ asset($safari['inset']) }}" width="678" height="452">
             @if (filled($safari['badge_title']))
                 <p class="spotlight-badge">
                     <span class="spotlight-badge-icon">

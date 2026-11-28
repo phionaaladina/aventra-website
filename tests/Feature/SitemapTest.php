@@ -29,11 +29,32 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString('Sitemap: https://aventraug.com/sitemap.xml', $robots);
     }
 
-    public function test_production_links_use_https(): void
+    public function test_links_use_https_when_the_site_address_is_https(): void
     {
-        $this->app['env'] = 'production';
+        config(['app.url' => 'https://aventraug.com']);
         $this->app->getProvider(AppServiceProvider::class)->boot();
 
         $this->assertStringStartsWith('https://', route('home'));
+    }
+
+    public function test_test_copies_are_kept_out_of_google_but_the_live_site_is_not(): void
+    {
+        $this->get(route('home'))->assertSee('<meta name="robots" content="noindex, nofollow">', escape: false);
+
+        $this->app['env'] = 'production';
+        $this->get(route('home'))->assertDontSee('noindex', escape: false);
+    }
+
+    public function test_site_works_from_a_public_sub_folder_like_the_test_copy(): void
+    {
+        $page = $this->withServerVariables([
+            'SCRIPT_NAME' => '/public/index.php',
+            'SCRIPT_FILENAME' => public_path('index.php'),
+            'PHP_SELF' => '/public/index.php',
+        ])->get('/public/about')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('#href="https?://[^/"]+/public/services"#', $page, 'Menu links keep the /public folder.');
+        $this->assertMatchesRegularExpression('#https?://[^/"]+/public/build/assets/#', $page, 'Styles and scripts load from the /public folder.');
+        $this->assertMatchesRegularExpression('#action="https?://[^/"]+/public/enquiries"#', $page, 'Enquiry forms send to the /public folder.');
     }
 }

@@ -101,6 +101,7 @@ class Fields
             ->helperText('If the important part of the photo is cut off, choose where it is.')
             ->options([
                 'center' => 'Middle',
+                'center 18%' => 'Near the top',
                 'center 25%' => 'Upper middle',
                 'center 30%' => 'Slightly above middle',
                 'center 75%' => 'Lower middle',

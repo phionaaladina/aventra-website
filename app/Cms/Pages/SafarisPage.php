@@ -50,6 +50,7 @@ class SafarisPage extends PageBlueprint
                     Fields::paragraph('text', 'Short description', rows: 2),
                     Fields::photo('image', 'alt', 'Main photo'),
                     Fields::photo('inset', 'inset_alt', 'Small round photo (optional)', required: false),
+                    Fields::focus(),
                 ], 'name'),
             ]),
             $this->section('regional', '3. Regional safaris', 'The dark cards for safaris outside Uganda, and the availability notes.', [
@@ -85,7 +86,7 @@ class SafarisPage extends PageBlueprint
                 'items' => [
                     ['name' => 'Murchison Falls National Park', 'location' => 'Northwestern Uganda', 'image' => 'images/murchison-falls-cascading-through-a-green-landscap.jpg', 'alt' => 'Murchison Falls cascading through a green landscape in Uganda', 'text' => 'River landscapes, wildlife and game drives.', 'inset' => 'images/girafee.jpg', 'inset_alt' => 'Rothschild’s giraffes standing together in green bush'],
                     ['name' => 'Queen Elizabeth National Park', 'location' => 'Western Uganda', 'image' => 'images/lioness-resting-on-a-tree-branch-in-western-uganda.jpg', 'alt' => 'Lioness resting on a tree branch in western Uganda', 'text' => 'Savannah wildlife and memorable landscapes.', 'inset' => 'images/hippo.jpg', 'inset_alt' => 'Hippo walking beside its calf at the water’s edge'],
-                    ['name' => 'Bwindi Impenetrable National Park', 'location' => 'Southwestern Uganda', 'image' => 'images/gorilla.jpg', 'alt' => 'Silverback mountain gorilla standing among green forest ferns in Uganda', 'text' => 'Forest scenery and gorilla trekking, subject to permits.', 'inset' => null, 'inset_alt' => null],
+                    ['name' => 'Bwindi Impenetrable National Park', 'location' => 'Southwestern Uganda', 'image' => 'images/gorilla.jpeg', 'position' => 'center 18%', 'alt' => 'A mother gorilla sitting on a log holding her baby close to her chest', 'text' => 'Forest scenery and gorilla trekking, subject to permits.', 'inset' => null, 'inset_alt' => null],
                     ['name' => 'Pian Upe Wildlife Reserve', 'location' => 'Northeastern Uganda', 'image' => 'images/antelopes-in-dry-grasslands.jpg', 'alt' => 'Antelopes grazing in open dry grasslands', 'text' => 'Open landscapes and wildlife in northeastern Uganda.', 'inset' => null, 'inset_alt' => null],
                 ],
             ],

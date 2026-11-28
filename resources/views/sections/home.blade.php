@@ -7,10 +7,11 @@
     @if (filled($hero['video']) && ! $everySlideHasVideo)
         <x-bg-video class="home-hero-video" :src="$hero['video']" eager data-hero-video />
     @endif
-    {{-- Headlines with their own video: each clip fades in over the main video while its headline shows (app.js) --}}
+    {{-- Headlines with their own video: each clip fades in over the main video while its headline shows (app.js).
+         Only the first clip downloads straight away; app.js fetches each next one while the current one plays --}}
     @foreach ($page->items('hero', 'slides') as $slide)
         @if (filled($slide['video'] ?? null))
-            <video class="home-hero-video home-hero-slide-video" muted loop playsinline preload="auto" aria-hidden="true" data-slide-video="{{ $loop->index }}" @if (filled($slide['video_position'] ?? null)) style="object-position: {{ $slide['video_position'] }}" @endif>
+            <video class="home-hero-video home-hero-slide-video" muted loop playsinline preload="{{ $loop->first ? 'auto' : 'none' }}" aria-hidden="true" data-slide-video="{{ $loop->index }}" @if (filled($slide['video_position'] ?? null)) style="object-position: {{ $slide['video_position'] }}" @endif>
                 <source src="{{ asset($slide['video']) }}" type="video/mp4">
             </video>
         @endif

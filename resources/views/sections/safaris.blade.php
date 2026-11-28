@@ -16,7 +16,7 @@
             <x-package-row
                 :number="str_pad($loop->iteration, 2, '0', STR_PAD_LEFT)"
                 :title="$safari['name']" :text="$safari['text'] ?? ''" :location="$safari['location'] ?? ''"
-                :image="$safari['image']" :alt="$safari['alt'] ?? ''" :inset="filled($safari['inset'] ?? null) ? $safari['inset'] : null" :inset-alt="$safari['inset_alt'] ?? ''"
+                :image="$safari['image']" :position="$safari['position'] ?? null" :alt="$safari['alt'] ?? ''" :inset="filled($safari['inset'] ?? null) ? $safari['inset'] : null" :inset-alt="$safari['inset_alt'] ?? ''"
                 kind="Wildlife safari" interest="Safaris" :button="$local['button']"
                 :flip="$loop->even" />
         @endforeach

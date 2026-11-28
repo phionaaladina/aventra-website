@@ -113,7 +113,7 @@ class ToursPage extends PageBlueprint
                 'style' => 'cover',
                 'image' => 'images/maldives-aerial.jpg',
                 'position' => '50% 62%',
-                'credit' => 'Photo: Matheenfaiz, CC BY-SA 4.0',
+                'credit' => '',
                 'title' => 'Ready for your next holiday?',
                 'text' => 'Share your dream destination, travel dates and group size, and we will send you a tailored holiday quotation.',
                 'button' => 'Plan My Holiday',

@@ -43,6 +43,15 @@ class AdminDashboardTest extends TestCase
             ->assertDontSeeLivewire(AccountWidget::class);
     }
 
+    public function test_left_menu_has_a_sign_out_button(): void
+    {
+        $this->get(Dashboard::getUrl())
+            ->assertOk()
+            ->assertSee('Signed in as Aventra Admin')
+            ->assertSee(filament()->getLogoutUrl(), escape: false)
+            ->assertSee('Sign out');
+    }
+
     public function test_enquiry_stats_count_today_and_all_time(): void
     {
         Enquiry::factory()->count(2)->create();

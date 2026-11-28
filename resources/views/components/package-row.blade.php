@@ -1,13 +1,13 @@
 {{--
     Wide trip row (tours and safaris pages): photo collage on one side, numbered details on the other.
-    $flip puts the photo on the right; $inset adds a round second photo; the button opens the trip enquiry pop-up.
+    $flip puts the photo on the right; $inset adds a round second photo; $position is the photo's focus point (CSS object-position); the button opens the trip enquiry pop-up.
 --}}
-@props(['number', 'title', 'text', 'location', 'image', 'alt', 'inset' => null, 'insetAlt' => '', 'kind', 'interest', 'button' => 'Enquire About This Trip', 'flip' => false])
+@props(['number', 'title', 'text', 'location', 'image', 'position' => null, 'alt', 'inset' => null, 'insetAlt' => '', 'kind', 'interest', 'button' => 'Enquire About This Trip', 'flip' => false])
 <article {{ $attributes->merge(['class' => 'package-row grid md:grid-cols-2 gap-10 lg:gap-16 items-center']) }}>
     <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $flip])>
-        <img class="spotlight-main" loading="eager" alt="{{ $alt }}" src="{{ asset($image) }}">
+        <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $alt }}" src="{{ asset($image) }}" @if (filled($position)) style="object-position: {{ $position }}" @endif>
         @if ($inset)
-            <img class="spotlight-inset" loading="eager" alt="{{ $insetAlt }}" src="{{ asset($inset) }}">
+            <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $insetAlt }}" src="{{ asset($inset) }}">
         @endif
     </div>
     <div @class(['package-text', 'md:order-1' => $flip])>

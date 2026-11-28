@@ -868,24 +868,28 @@
 
     /* Flight call to action: a slim bar at the top of the home and Services pages, overlapping the bottom of the banner.
        Icon · heading and intro · EBB → worldwide route with a moving plane (desktop) · buttons. The button opens the flight pop-up. */
-    /* Home page flight section: text on the left, a boarding-pass style mini search on the right (sections/home-flights) */
+    /* Home page flight section: text on the left, a closed boarding-pass card with a photo on the right (sections/home-flights) */
     .flight-feature { position: relative; overflow: hidden; background: linear-gradient(180deg, #f3f8f7 0%, #fff 100%); }
     .flight-feature::before { content: ''; position: absolute; top: 40px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(#168f9833 2px, transparent 2.5px) 0 0 / 18px 18px; pointer-events: none; }
     .flight-feature-grid { position: relative; display: grid; gap: 44px; align-items: center; }
     .flight-feature-points { display: grid; gap: 14px; }
     .flight-feature-points li { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 500; }
     .flight-feature-tick { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: #168f981f; color: var(--teal); }
-    .flight-pass { position: relative; border: 1px solid #dfe9e6; border-radius: 26px; background: #fff; box-shadow: 0 30px 70px #0863651f; }
-    .flight-pass-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-radius: 25px 25px 0 0; background: linear-gradient(115deg, #064b4d 0%, var(--ink) 55%, var(--teal) 100%); color: #fff; }
+    .flight-pass { position: relative; max-width: 560px; justify-self: center; width: 100%; border: 1px solid #dfe9e6; border-radius: 26px; background: #fff; box-shadow: 0 30px 70px #0863651f; }
+    .flight-pass-photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 25px 25px 0 0; }
+    .flight-pass-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .flight-pass:hover .flight-pass-photo img { transform: scale(1.04); }
+    .flight-pass-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #064b4dd9 0%, #0863654d 45%, transparent 75%); }
+    .flight-pass-head { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; color: #fff; }
     .flight-pass-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
     .flight-pass-brand svg { color: var(--gold); transform: rotate(45deg); }
     .flight-pass-tag { padding: 4px 12px; border: 1px solid #efc33a99; border-radius: 999px; color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-    .flight-pass-body { display: grid; gap: 20px; padding: 22px 24px 24px; }
-    .flight-pass-trip .chip-list { gap: 8px; }
-    .flight-pass-route { display: grid; gap: 10px; }
-    .flight-pass-plane { display: none; }
-    .flight-pass-details { display: grid; gap: 14px; }
-    .flight-pass-details [hidden] { display: none; }
+    .flight-pass-route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 22px 28px; }
+    .flight-pass-route strong { display: block; color: var(--ink); font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+    .flight-pass-label { display: block; margin-bottom: 2px; color: var(--muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .flight-pass-line { position: relative; display: flex; align-items: center; justify-content: center; height: 40px; color: var(--teal); }
+    .flight-pass-line::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 2px dashed #b9d3ce; }
+    .flight-pass-line svg { position: relative; box-sizing: content-box; padding: 8px; border-radius: 999px; background: #e8f4f2; transform: rotate(45deg); }
     .flight-pass-stub { position: relative; display: grid; gap: 10px; justify-items: center; padding: 22px 24px 24px; border-top: 2px dashed #d5e3df; text-align: center; }
     .flight-pass-stub::before, .flight-pass-stub::after { content: ''; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: #f7fbfa; box-shadow: inset 0 0 0 1px #dfe9e6; }
     .flight-pass-stub::before { left: -13px; clip-path: inset(0 0 0 50%); }
@@ -894,14 +898,10 @@
     .flight-pass-btn:hover { transform: translateY(-2px); opacity: 1; box-shadow: 0 16px 34px #efc33a59; }
     .flight-pass-note { color: var(--muted); font-size: 0.82rem; }
     @media (min-width: 640px) {
-        .flight-pass-route { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; }
-        .flight-pass-plane { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 999px; background: #168f981a; color: var(--teal); }
-        .flight-pass-plane svg { transform: rotate(45deg); }
-        .flight-pass-details { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
         .flight-pass-btn { width: auto; padding-inline: 34px; }
     }
     @media (min-width: 1024px) {
-        .flight-feature-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 64px; }
+        .flight-feature-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
     }
 
     .flight-quote { position: relative; z-index: 5; margin-top: -40px; }

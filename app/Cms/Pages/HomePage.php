@@ -71,9 +71,10 @@ class HomePage extends PageBlueprint
                 ]),
                 Fields::text('view_all', '"View all" button text', required: true),
             ]),
-            $this->section('flights', '3. Flight enquiry', 'The boarding-pass style flight search. Visitors fill in where and when, and the button opens the flight form with those details filled in.', [
+            $this->section('flights', '3. Flight enquiry', 'The boarding-pass style flight card. Its button opens the flight enquiry form.', [
                 ...Fields::heading(intro: true),
                 Fields::lines('points', 'Tick-list', 'Point'),
+                Fields::photo('image', 'alt', 'Photo on the boarding pass'),
                 Fields::text('button', 'Button on the boarding pass', required: true),
                 Fields::paragraph('note', 'Small print', rows: 2),
             ]),
@@ -190,6 +191,8 @@ class HomePage extends PageBlueprint
                     'Group bookings and corporate travel',
                     'Date changes, re-issues and cancellations',
                 ],
+                'image' => 'images/commercial-airliner-approaching-an-airport.jpg',
+                'alt' => 'A passenger plane coming in to land at an airport',
                 'button' => 'Get My Flight Quote',
                 'note' => 'Fares change quickly and are confirmed only when you book.',
             ],

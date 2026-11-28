@@ -162,23 +162,53 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         return;
     }
     const main = section.querySelector('[data-hero-video]');
+    const slideCount = slider.querySelectorAll('.hero-slide').length;
+    const clipFor = (index) => clips.find((clip) => Number(clip.dataset.slideVideo) === index);
+    let currentIndex = 0;
+
+    // Clips start with preload="none" (except the first), so they don't all download at once and stall each other
+    const fetchClip = (clip) => {
+        if (clip && clip.preload !== 'auto') {
+            clip.preload = 'auto';
+            clip.load();
+        }
+    };
 
     const showClipFor = (index) => {
-        let hasOwnClip = false;
-        clips.forEach((clip) => {
-            const isCurrent = canPlay && Number(clip.dataset.slideVideo) === index;
-            hasOwnClip ||= isCurrent;
-            clip.classList.toggle('is-shown', isCurrent);
-            if (isCurrent) {
-                clip.currentTime = 0;
-                clip.play().catch(() => {});
-            } else {
-                clip.pause();
-            }
-        });
-        if (main && canPlay) {
-            hasOwnClip ? main.pause() : main.play().catch(() => {});
+        currentIndex = index;
+        if (!canPlay) {
+            return;
         }
+        const clip = clipFor(index);
+        const hideOthers = () =>
+            clips.forEach((other) => {
+                if (other !== clip) {
+                    other.classList.remove('is-shown');
+                    other.pause();
+                }
+            });
+
+        if (!clip) {
+            hideOthers();
+            main?.play().catch(() => {});
+            return;
+        }
+
+        fetchClip(clip);
+        clip.currentTime = 0;
+        // The previous picture stays until this clip is really playing, so the banner never shows a frozen frame
+        clip.play()
+            .then(() => {
+                if (currentIndex !== index) {
+                    return;
+                }
+                clip.classList.add('is-shown');
+                hideOthers();
+                main?.pause();
+                // With this clip playing, fetch the next headline's clip in the background
+                fetchClip(clipFor((index + 1) % slideCount));
+            })
+            .catch(() => {});
     };
 
     slider.addEventListener('hero:slide', (event) => showClipFor(event.detail.index));
@@ -644,34 +674,6 @@ document.querySelectorAll('.enquiry-modal').forEach((dialog) => {
     dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
     // Clicking the dimmed backdrop closes the pop-up
     dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
-});
-
-// Boarding pass on the home page: its button opens the flight pop-up with the route, dates, trip type and
-// adults copied in, so visitors only add their contact details there
-document.querySelectorAll('[data-flight-pass]').forEach((pass) => {
-    const dialog = document.getElementById('enquiry-flight');
-    pass.querySelectorAll('input[type="date"]').forEach((input) => (input.min = today));
-    pass.addEventListener('change', (event) => {
-        syncConditionalFields(pass);
-        if (event.target.name === 'departure') pass.elements.return_date.min = event.target.value || today;
-    });
-    syncConditionalFields(pass);
-
-    pass.addEventListener('submit', (event) => {
-        if (!dialog?.showModal) return; // very old browsers go to the contact page
-        event.preventDefault();
-        const form = dialog.querySelector('form');
-        const tripType = pass.elements.trip_type.value;
-        form.querySelector(`input[name="trip_type"][value="${tripType}"]`)?.click();
-        ['origin', 'destination', 'departure', 'return_date', 'adults'].forEach((name) => {
-            const value = pass.elements[name]?.value;
-            if (value && form.elements[name]) {
-                form.elements[name].value = value;
-                form.elements[name].dispatchEvent(new Event('change', { bubbles: true }));
-            }
-        });
-        openEnquiry(dialog, { interest: 'Air Ticketing' });
-    });
 });
 
 // Flight card in the home banner: it shows as soon as the page opens, on every visit and every reload.

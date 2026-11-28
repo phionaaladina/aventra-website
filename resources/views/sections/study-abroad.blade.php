@@ -24,8 +24,8 @@
             </div>
 
             <div class="spotlight-collage is-mirrored order-1 lg:order-2">
-                <img class="spotlight-main" loading="eager" alt="{{ $study['alt'] }}" src="{{ asset($study['image']) }}">
-                <img class="spotlight-inset" loading="eager" alt="{{ $study['inset_alt'] }}" src="{{ asset($study['inset']) }}">
+                <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $study['alt'] }}" src="{{ asset($study['image']) }}">
+                <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $study['inset_alt'] }}" src="{{ asset($study['inset']) }}">
                 @if (filled($study['badge_title']))
                     <p class="spotlight-badge">
                         <span class="spotlight-badge-icon">

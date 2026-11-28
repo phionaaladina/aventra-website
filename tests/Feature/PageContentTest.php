@@ -104,17 +104,40 @@ class PageContentTest extends TestCase
         $this->assertStringNotContainsString('class="flight-quote"', $page, 'The home page should use the card, not the full-width bar.');
     }
 
-    public function test_home_page_has_a_boarding_pass_flight_section_after_the_services(): void
+    public function test_home_page_has_a_closed_boarding_pass_flight_card_after_the_services(): void
     {
         $page = $this->get(route('home'))->assertOk()->getContent();
         $section = substr($page, strpos($page, 'id="flights"'));
         $section = substr($section, 0, strpos($section, '</section>'));
 
         $this->assertStringContainsString('Flights from anywhere, to anywhere', $section);
-        $this->assertStringContainsString('data-flight-pass', $section);
-        $this->assertStringContainsString('name="origin"', $section);
+        $this->assertStringContainsString('data-enquiry="flight"', $section);
+        $this->assertStringNotContainsString('name="origin"', $section, 'The section should be a closed card, not an open form.');
         $this->assertStringContainsString('Get My Flight Quote', $section);
         $this->assertTrue(strpos($page, 'id="flights"') > strpos($page, 'Our Travel Services'), 'The flight section should come after Our Travel Services.');
+    }
+
+    public function test_only_the_first_home_banner_clip_downloads_straight_away(): void
+    {
+        $page = $this->get(route('home'))->assertOk()->getContent();
+
+        preg_match_all('/<video[^>]*data-slide-video="(\d+)"[^>]*>/', $page, $clips, PREG_SET_ORDER);
+
+        $this->assertNotEmpty($clips);
+        foreach ($clips as [$tag, $index]) {
+            $this->assertStringContainsString($index === '0' ? 'preload="auto"' : 'preload="none"', $tag);
+        }
+    }
+
+    public function test_bwindi_safari_shows_the_mother_gorilla_with_her_baby(): void
+    {
+        $page = $this->get(route('safaris'))->assertOk()->getContent();
+        $card = substr($page, strpos($page, 'Bwindi Impenetrable National Park'));
+        $card = substr($card, 0, strpos($card, 'Enquire About This Safari'));
+        $before = substr($page, 0, strpos($page, 'Bwindi Impenetrable National Park'));
+
+        $this->assertStringContainsString('images/gorilla.jpeg', substr($before, -1500).$card);
+        $this->assertStringContainsString('object-position: center 18%', substr($before, -1500), 'The tall photo should be cropped from near the top so the mother’s head shows.');
     }
 
     public function test_airport_transfers_row_plays_the_airport_video(): void

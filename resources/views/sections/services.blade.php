@@ -23,14 +23,14 @@
                     @if (filled($service['video'] ?? null))
                         <x-bg-video class="spotlight-main" :src="$service['video']" :poster="$service['image']" />
                     @else
-                        <img class="spotlight-main" loading="eager" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}">
+                        <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}">
                     @endif
                     {{-- Optional second photo, crossfaded in by app.js on hover and every few seconds --}}
                     @if ($hasSwap)
-                        <img class="spotlight-main img-swap-alt" loading="eager" alt="{{ $service['swap_alt'] ?? '' }}" src="{{ asset($service['swap']) }}">
+                        <img class="spotlight-main img-swap-alt" loading="lazy" decoding="async" alt="{{ $service['swap_alt'] ?? '' }}" src="{{ asset($service['swap']) }}">
                     @endif
                     @if (filled($service['inset'] ?? null))
-                        <img class="spotlight-inset" loading="eager" alt="{{ $service['inset_alt'] ?? '' }}" src="{{ asset($service['inset']) }}">
+                        <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $service['inset_alt'] ?? '' }}" src="{{ asset($service['inset']) }}">
                     @endif
                 </div>
                 <div @class(['package-text', 'md:order-1' => $loop->even])>
