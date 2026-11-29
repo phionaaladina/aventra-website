@@ -19,7 +19,7 @@
 
 @layer base {
     :root {
-        --ink: #086365;
+        --ink: #168f98;
         --teal: #168f98;
         --gold: #efc33a;
         --cream: #f8f7f2;
@@ -75,7 +75,7 @@
     .btn:hover { transform: translateY(-2px); opacity: 0.88; }
     .btn:disabled { opacity: 0.55; cursor: wait; }
 
-    .card { background: #fff; border: 1px solid #dce7e2; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 36px #08636509; }
+    .card { background: #fff; border: 1px solid #dce7e2; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 36px #168f9809; }
     .card-img { width: 100%; height: 210px; object-fit: cover; }
     .soft-panel { background: #edf3f0; border-radius: 22px; }
     .image-frame { border-radius: 26px; overflow: hidden; }
@@ -96,7 +96,7 @@
     .site-header { position: fixed; inset: 0 0 auto; height: var(--header-h); background: #fff; border-bottom: 1px solid #e3eae5; transition: box-shadow 0.25s, background-color 0.25s, border-color 0.25s; }
     .site-header .header-bar { height: calc(var(--header-h) - var(--topbar-h)); }
     /* Top contact strip: contact details glide from left to right in a seamless loop, pausing on hover */
-    .topbar { height: var(--topbar-h); overflow: hidden; background: var(--ink); color: #cfe8e6; font-size: 0.85rem; font-weight: 600; }
+    .topbar { height: var(--topbar-h); overflow: hidden; background: var(--teal); color: #cfe8e6; font-size: 0.85rem; font-weight: 600; }
     .topbar-track { display: flex; width: max-content; height: 100%; animation: topbar-scroll 60s linear infinite; }
     .topbar:hover .topbar-track { animation-play-state: paused; }
     .topbar-group { display: flex; align-items: center; flex-shrink: 0; }
@@ -108,7 +108,7 @@
     @keyframes topbar-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
     @media (prefers-reduced-motion: reduce) { .topbar-track { animation: none; } }
     .header-logo { display: block; height: 68px; width: auto; }
-    .site-header.is-scrolled { background: #ffffffeb; backdrop-filter: blur(10px); box-shadow: 0 6px 24px #08636514; }
+    .site-header.is-scrolled { background: #ffffffeb; backdrop-filter: blur(10px); box-shadow: 0 6px 24px #168f9814; }
 
 
 
@@ -184,8 +184,8 @@
     .offer-list a:hover { color: var(--teal); padding-left: 6px; }
 
     /* Footer: dark brand ink with a gold top line; logo and tagline on the left, approved contacts on the right */
-    .site-footer { background: var(--ink); border-top: 4px solid var(--gold); color: #d6eaea; }
-    .site-footer .body-copy { color: #d6eaea; }
+    .site-footer { background: var(--teal); border-top: 4px solid var(--gold); color: #fff; }
+    .site-footer .body-copy { color: #fff; }
     /* Transparent logo shown in white so it reads on the teal footer */
     .footer-logo { display: block; height: 96px; width: auto; filter: brightness(0) invert(1); }
     .site-footer { position: relative; overflow: hidden; }
@@ -223,10 +223,10 @@
     .contact-details { display: grid; gap: 14px; }
     .contact-row { display: flex; align-items: center; gap: 14px; color: var(--ink); font-size: 1.02rem; line-height: 1.45; text-decoration: none; }
     .contact-row small { display: block; color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .contact-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px #0863651f; color: var(--teal); transition: background-color 0.2s, color 0.2s; }
+    .contact-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px #168f981f; color: var(--teal); transition: background-color 0.2s, color 0.2s; }
     a.contact-row:hover .contact-icon { background: var(--teal); color: #fff; }
     a.contact-row:hover { color: var(--teal); }
-    .contact-form-card { box-shadow: 0 30px 70px #08636529; }
+    .contact-form-card { box-shadow: 0 30px 70px #168f9829; }
     .footer-contacts { display: grid; gap: 18px; font-size: 1rem; }
     .footer-contact-row { display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
     .footer-contact-row svg { flex-shrink: 0; margin-top: 2px; color: var(--gold); }
@@ -243,9 +243,9 @@
     /* Home safari spotlight: large photo, overlapping round inset, floating badge and a dotted gold accent */
     .spotlight-collage { position: relative; padding: 0 0 56px; }
     .spotlight-collage::before { content: ''; position: absolute; top: -28px; right: 4%; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(var(--gold) 2px, transparent 2.5px) 0 0 / 16px 16px; opacity: 0.55; }
-    .spotlight-main { position: relative; display: block; width: 86%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 60px #08636526; }
-    .spotlight-inset { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 1; object-fit: cover; object-position: 30% center; border: 8px solid var(--cream); border-radius: 50%; box-shadow: 0 18px 44px #08636530; }
-    .spotlight-badge { position: absolute; left: -12px; bottom: 96px; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 18px; background: #fff; box-shadow: 0 16px 40px #08636524; color: var(--muted); font-size: 0.85rem; line-height: 1.35; animation: gentle-float 4s ease-in-out infinite; }
+    .spotlight-main { position: relative; display: block; width: 86%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 60px #168f9826; }
+    .spotlight-inset { position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 1; object-fit: cover; object-position: 30% center; border: 8px solid var(--cream); border-radius: 50%; box-shadow: 0 18px 44px #168f9830; }
+    .spotlight-badge { position: absolute; left: -12px; bottom: 96px; display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 18px; background: #fff; box-shadow: 0 16px 40px #168f9824; color: var(--muted); font-size: 0.85rem; line-height: 1.35; animation: gentle-float 4s ease-in-out infinite; }
     .spotlight-badge strong { color: var(--ink); font-size: 0.95rem; }
     .spotlight-badge-icon { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; background: var(--sand); color: var(--umber); }
     .spotlight-list { display: grid; gap: 12px; }
@@ -257,11 +257,11 @@
 
     /* Gorilla trekking feature on the home page (sections/home-gorillas): dark forest-green section,
        the video in a wide rounded frame and the mother and baby photo overlapping its bottom-right corner */
-    .gorilla-feature { position: relative; background: radial-gradient(circle at 15% 20%, #ffffff1f 0%, transparent 45%), radial-gradient(circle at 90% 90%, #efc33a26 0%, transparent 40%), linear-gradient(160deg, var(--teal) 0%, var(--ink) 100%); color: #fff; }
+    .gorilla-feature { position: relative; background: radial-gradient(circle at 15% 20%, #ffffff1f 0%, transparent 45%), radial-gradient(circle at 90% 90%, #efc33a26 0%, transparent 40%), var(--teal); color: #fff; }
     .gorilla-feature::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--gold); }
     .gorilla-media { position: relative; padding: 0 0 64px; }
     .gorilla-media::before { content: ''; position: absolute; top: -26px; left: -18px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(var(--gold) 2px, transparent 2.5px) 0 0 / 16px 16px; opacity: 0.4; }
-    .gorilla-video { position: relative; width: 88%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #ffffff26; border-radius: 28px; background: var(--ink); box-shadow: 0 30px 70px #00000066; }
+    .gorilla-video { position: relative; width: 88%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #ffffff26; border-radius: 28px; background: var(--teal); box-shadow: 0 30px 70px #00000066; }
     .gorilla-video-el { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .gorilla-video-label { position: absolute; left: 18px; top: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #0000004d; color: #fff; font-size: 0.82rem; font-weight: 700; backdrop-filter: blur(8px); }
     .gorilla-video-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 #efc33a99; animation: gorilla-pulse 2s ease-out infinite; }
@@ -281,10 +281,10 @@
     }
 
     /* "Who you might meet": round animal photos with a white ring that tilt playfully on hover */
-    .animal-strip { position: relative; padding: clamp(22px, 3vw, 32px); border: 1px solid #e3eae5; border-radius: 28px; background: #fff; box-shadow: 0 18px 44px #0863650d; }
+    .animal-strip { position: relative; padding: clamp(22px, 3vw, 32px); border: 1px solid #e3eae5; border-radius: 28px; background: #fff; box-shadow: 0 18px 44px #168f980d; }
     .animal-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
     .animal-item { display: flex; align-items: center; gap: 16px; }
-    .animal-photo { flex-shrink: 0; width: 118px; height: 118px; object-fit: cover; border: 5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px #d8ece9, 0 10px 22px #08636522; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .animal-photo { flex-shrink: 0; width: 118px; height: 118px; object-fit: cover; border: 5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px #d8ece9, 0 10px 22px #168f9822; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
     .animal-item:nth-child(odd):hover .animal-photo { transform: rotate(-8deg) scale(1.08); }
     .animal-item:nth-child(even):hover .animal-photo { transform: rotate(8deg) scale(1.08); }
     .animal-name { display: block; color: var(--ink); font-size: 0.98rem; line-height: 1.3; }
@@ -299,12 +299,12 @@
     .package-row .spotlight-collage { padding-bottom: 40px; }
     .package-row .spotlight-main { width: 92%; }
     .package-row .spotlight-inset { width: 38%; }
-    .package-number { display: block; margin-bottom: 6px; font-family: Montserrat, sans-serif; font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--teal); opacity: 0.45; }
+    .package-number { display: block; margin-bottom: 10px; font-family: Montserrat, sans-serif; font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1; color: var(--teal); opacity: 0.3; }
     .package-location { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; color: var(--teal); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 
     /* Dark destination cards with a large gold name */
-    .destination-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 18px 40px #0863651f; transition: transform 0.3s, box-shadow 0.3s; }
-    .destination-card:hover { transform: translateY(-6px); box-shadow: 0 28px 56px #08636533; }
+    .destination-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 18px 40px #168f981f; transition: transform 0.3s, box-shadow 0.3s; }
+    .destination-card:hover { transform: translateY(-6px); box-shadow: 0 28px 56px #168f9833; }
     .destination-card-media { position: relative; overflow: hidden; }
     .destination-card-media::after { content: ''; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(180deg, #fff0, #ffffffb8 55%, #fff); pointer-events: none; }
     .destination-card-img { display: block; width: 100%; height: 250px; object-fit: cover; object-position: center 30%; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -315,7 +315,7 @@
     .destination-card-text { flex: 1; margin-bottom: 20px; color: var(--muted); line-height: 1.65; }
     .destination-card-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 11px 20px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
     .destination-card-link svg { transition: transform 0.2s; }
-    .destination-card-link:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .destination-card-link:hover { border-color: var(--teal); background: var(--teal); color: #fff; }
     .destination-card-link:hover svg { transform: translateX(4px); }
 
     /* Scroll-linked zoom (scale and corner radius are set by app.js as the section scrolls in and out) */
@@ -327,8 +327,8 @@
     .package-row:nth-child(odd) .spotlight-inset { animation-delay: -2.5s; }
     .spotlight-collage::before { animation: slow-spin 40s linear infinite; }
     .package-location svg { animation: pin-bounce 2.4s ease-in-out infinite; }
-    .package-row:hover .package-number { opacity: 0.9; -webkit-text-stroke-color: var(--gold); }
-    .package-number { transition: opacity 0.4s, -webkit-text-stroke-color 0.4s; }
+    .package-row:hover .package-number { opacity: 0.9; color: var(--gold); }
+    .package-number { transition: opacity 0.4s, color 0.4s; }
     .package-row .spotlight-main { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
     .package-row:hover .spotlight-main { transform: scale(1.02) rotate(-0.6deg); }
     /* Light sweeps across a destination photo on hover */
@@ -340,15 +340,15 @@
     /* Study Abroad page: feature cards with a badge on the photo and IELTS skill chips */
     .feature-card-media { position: relative; overflow: hidden; }
     .feature-card .card-img { height: 260px; }
-    .feature-badge { position: absolute; left: 18px; bottom: 18px; padding: 8px 16px; border-radius: 999px; background: var(--gold); box-shadow: 0 10px 24px #08636533; color: var(--ink); font-size: 0.82rem; font-weight: 700; animation: gentle-float 4s ease-in-out infinite; }
+    .feature-badge { position: absolute; left: 18px; bottom: 18px; padding: 8px 16px; border-radius: 999px; background: var(--gold); box-shadow: 0 10px 24px #168f9833; color: var(--ink); font-size: 0.82rem; font-weight: 700; animation: gentle-float 4s ease-in-out infinite; }
 
     /* Scholarship cards (Study Abroad page): photo with the country name over a dark fade, a pulsing "Open now" tag, fact tags and short text */
-    .scholar-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dce7e2; border-radius: 24px; background: #fff; box-shadow: 0 18px 44px #0863651a; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .scholar-card:hover { transform: translateY(-4px); box-shadow: 0 26px 56px #08636529; }
+    .scholar-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dce7e2; border-radius: 24px; background: #fff; box-shadow: 0 18px 44px #168f981a; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .scholar-card:hover { transform: translateY(-4px); box-shadow: 0 26px 56px #168f9829; }
     .scholar-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
     .scholar-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
     .scholar-card:hover .scholar-media img { transform: scale(1.05); }
-    .scholar-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #062b29d9 0%, #062b2959 40%, #0000 70%); pointer-events: none; }
+    .scholar-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #000000d9 0%, #00000059 40%, #0000 70%); pointer-events: none; }
     .scholar-country { position: absolute; left: 24px; bottom: 18px; z-index: 1; display: grid; color: #fff; font-family: Merriweather, Georgia, serif; font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.1; text-shadow: 0 2px 12px #0008; }
     .scholar-country span { margin-bottom: 4px; color: var(--gold); font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
     .scholar-badge { position: absolute; top: 16px; right: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #ffffffeb; color: var(--ink); font-size: 0.8rem; font-weight: 700; box-shadow: 0 8px 20px #0000002e; }
@@ -363,7 +363,7 @@
     .scholar-facts svg { color: var(--teal); }
 
     /* IELTS panel: photo on the left, skill tiles and a two-column tick-list on the right */
-    .ielts-panel { display: grid; overflow: hidden; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 24px; background: #fff; box-shadow: 0 18px 44px #0863651a; }
+    .ielts-panel { display: grid; overflow: hidden; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 24px; background: #fff; box-shadow: 0 18px 44px #168f981a; }
     .ielts-media { position: relative; min-height: 260px; }
     .ielts-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
     .ielts-body { padding: 28px; }
@@ -386,11 +386,11 @@
     /* Internships: a wide photo with a white panel overlapping its edge; .is-flipped mirrors the row */
     .intern-rows { display: grid; gap: 48px; }
     .intern-row { position: relative; display: grid; }
-    .intern-media { position: relative; overflow: hidden; border-radius: 22px; aspect-ratio: 16 / 10; box-shadow: 0 18px 44px #0863651a; }
+    .intern-media { position: relative; overflow: hidden; border-radius: 22px; aspect-ratio: 16 / 10; box-shadow: 0 18px 44px #168f981a; }
     .intern-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .intern-row:hover .intern-media img { transform: scale(1.04); }
     .intern-media .feature-badge { z-index: 1; }
-    .intern-panel { position: relative; z-index: 2; margin: -56px 16px 0; padding: 24px; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 20px; background: #fff; box-shadow: 0 24px 56px #08636524; }
+    .intern-panel { position: relative; z-index: 2; margin: -56px 16px 0; padding: 24px; border: 1px solid #dce7e2; border-top: 4px solid var(--gold); border-radius: 20px; background: #fff; box-shadow: 0 24px 56px #168f9824; }
     .intern-number { display: block; margin-bottom: 6px; color: var(--teal); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; }
     @media (min-width: 900px) {
         .intern-row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
@@ -428,10 +428,10 @@
 
     /* Home Popular Trips: photo mosaic with text over a dark fade, a type tag, and an enquiry pill that appears on hover */
     .trip-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 250px; gap: 18px; }
-    .trip-tile { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; border-radius: 24px; color: var(--ink); text-decoration: none; box-shadow: 0 18px 40px #0863651f; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s; }
+    .trip-tile { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; border-radius: 24px; color: var(--ink); text-decoration: none; box-shadow: 0 18px 40px #168f981f; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s; }
     .trip-tile.is-feature { grid-column: span 2; grid-row: span 2; }
     .trip-tile.is-wide { grid-column: span 2; }
-    .trip-tile:hover { transform: translateY(-6px); box-shadow: 0 28px 56px #08636533; }
+    .trip-tile:hover { transform: translateY(-6px); box-shadow: 0 28px 56px #168f9833; }
     .trip-tile-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .trip-tile:hover .trip-tile-img { transform: scale(1.08); }
     /* The photo fades into white at the bottom, where the dark text sits */
@@ -455,7 +455,7 @@
 
     /* Home "What we offer": a dark teal panel beside a warm sand panel, with clickable rows */
     .offer-panel { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 3.5vw, 40px); border-radius: 28px; }
-    .offer-panel-dark { background: linear-gradient(145deg, var(--ink) 0%, #0b7f81 100%); color: #fff; box-shadow: 0 24px 56px #08636533; }
+    .offer-panel-dark { background: var(--teal); color: #fff; box-shadow: 0 24px 56px #168f9833; }
     .offer-panel-sand { background: linear-gradient(145deg, #fff7dc 0%, #fdecb3 100%); color: var(--ink); }
     .offer-panel-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
     .offer-panel-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; }
@@ -476,7 +476,7 @@
 
     /* Home study abroad tiles: small clickable cards with a tinted icon */
     .programme-tile { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border: 1px solid #dce7e2; border-radius: 18px; background: #fff; color: inherit; text-decoration: none; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
-    .programme-tile:hover { transform: translateY(-3px); border-color: #b9d3cf; box-shadow: 0 14px 30px #08636514; }
+    .programme-tile:hover { transform: translateY(-3px); border-color: #b9d3cf; box-shadow: 0 14px 30px #168f9814; }
     .programme-tile-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: #d8ece9; color: var(--teal); transition: background-color 0.25s, color 0.25s; }
     .programme-tile:hover .programme-tile-icon { background: var(--teal); color: #fff; }
     .programme-tile-title { display: block; margin-bottom: 2px; color: var(--ink); font-size: 0.98rem; }
@@ -499,9 +499,9 @@
 
 
     /* Inner-page hero: fixed height (not vh) image banner with an ink overlay */
-    .page-hero { position: relative; display: flex; align-items: center; min-height: 340px; overflow: hidden; background: var(--ink); }
+    .page-hero { position: relative; display: flex; align-items: center; min-height: 340px; overflow: hidden; background: var(--teal); }
     .page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .page-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #086365eb 0%, #086365c2 45%, #08636566 100%); }
+    .page-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #168f98eb 0%, #168f98c2 45%, #168f9866 100%); }
     .page-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
     .page-hero-content { position: relative; z-index: 2; padding-block: 48px; }
     .page-hero-content h1 { line-height: 1.12; }
@@ -543,10 +543,10 @@
     .reveal-collage::before { opacity: 0; scale: 0.4; transition: opacity 0.5s ease, scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transition-delay: 0.1s; }
     .reveal-collage.is-visible::before { opacity: 0.55; scale: none; }
 
-    /* Image swap: a second photo stacked on the first, crossfaded in on hover and every few seconds (app.js).
+    /* Image swap: one or more photos stacked on the first, crossfaded in turn on hover and every few seconds (app.js).
        Kept after the tile, spotlight and reveal rules so this transition list wins. */
     [data-img-swap] .img-swap-alt { opacity: 0; transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
-    [data-img-swap].is-swapped .img-swap-alt { opacity: 1; }
+    [data-img-swap] .img-swap-alt.is-shown { opacity: 1; }
     .spotlight-collage .spotlight-main.img-swap-alt { position: absolute; top: 0; left: 0; }
     .spotlight-collage.is-mirrored .spotlight-main.img-swap-alt { left: auto; right: 0; }
 
@@ -559,7 +559,7 @@
     .reveal.reveal-logos { opacity: 1; filter: none; }
 
     article.card, a.card { transition: transform 0.3s, box-shadow 0.3s; }
-    article.card:hover, a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px #08636518; }
+    article.card:hover, a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px #168f9818; }
     .card-img { transition: transform 0.6s; }
     .card:hover .card-img { transform: scale(1.04); }
 
@@ -574,7 +574,7 @@
     .whatsapp-float-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 10px 26px #0f5f3a40; transition: transform 0.25s, box-shadow 0.25s; }
     .whatsapp-float-icon::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1; animation: whatsapp-pulse 2.4s ease-out infinite; }
     .whatsapp-float:hover .whatsapp-float-icon { transform: scale(1.07); box-shadow: 0 14px 32px #0f5f3a59; }
-    .whatsapp-float-label { padding: 9px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.9rem; font-weight: 700; box-shadow: 0 8px 22px #08636526; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
+    .whatsapp-float-label { padding: 9px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.9rem; font-weight: 700; box-shadow: 0 8px 22px #168f9826; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity 0.25s, transform 0.25s; }
     .whatsapp-float:hover .whatsapp-float-label, .whatsapp-float:focus-visible .whatsapp-float-label { opacity: 1; transform: none; }
 
     /* About page: welcome note and core values */
@@ -607,7 +607,7 @@
         .cta-band-cover .cta-band-text { max-width: 560px; }
     }
     /* CTA band with a photo (About, Tour Packages): a light card so it does not echo the green footer; photo on top on phones, on wider screens it fills the right half and fades into white */
-    .cta-band-photo { position: relative; display: grid; overflow: hidden; border: 1px solid #e2ecee; background: #fff; box-shadow: 0 20px 48px #08636514; }
+    .cta-band-photo { position: relative; display: grid; overflow: hidden; border: 1px solid #e2ecee; background: #fff; box-shadow: 0 20px 48px #168f9814; }
     .cta-band-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: right center; }
     .cta-band-photo .cta-band-text { padding: 28px 28px 0; }
     .cta-band-photo .cta-band-actions { padding: 22px 28px 32px; }
@@ -624,7 +624,7 @@
     .welcome-hero-content { position: relative; z-index: 2; padding-block: 40px 56px; }
     .welcome-points { display: grid; gap: 10px; }
     .welcome-points li { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; }
-    .welcome-point-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; box-shadow: 0 8px 20px #0863651a; color: var(--teal); }
+    .welcome-point-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; box-shadow: 0 8px 20px #168f981a; color: var(--teal); }
     .welcome-signoff { display: inline-block; padding-top: 12px; border-top: 3px solid var(--gold); color: var(--teal); font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-style: italic; font-weight: 600; }
     @media (min-width: 900px) {
         .welcome-hero { display: flex; align-items: center; min-height: 580px; }
@@ -638,7 +638,7 @@
     .value-pill:hover { background: var(--teal); border-color: var(--teal); color: #fff; transform: translateY(-2px); }
 
     /* Home hero: full-width background video with an ink overlay */
-    .home-hero { position: relative; display: flex; flex-direction: column; min-height: clamp(540px, calc(100svh - var(--header-h) - 66px), 720px); overflow: hidden; background: var(--ink); }
+    .home-hero { position: relative; display: flex; flex-direction: column; min-height: clamp(540px, calc(100svh - var(--header-h) - 66px), 720px); overflow: hidden; background: var(--teal); }
     .home-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.25s ease; }
     /* Brief dip to the dark hero background while the video jumps to the next slide's part (see app.js) */
     .home-hero-video.is-switching { opacity: 0; }
@@ -647,11 +647,9 @@
     .home-hero-slide-video.is-shown { opacity: 1; }
     .home-hero-still { display: none; }
     .home-hero-still.is-shown { display: block; }
-    /* Dark ink shade on the text side that fades out, so the right of the video stays clear */
-    /* Neutral (not green) shade, only behind the text on the left, so the video stays bright */
-    /* Dark gradient for readable headlines, with a slight brand-teal tint across the whole banner (the first layer; remove it to undo the tint) */
-    .home-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(#0863653d, #0863653d), linear-gradient(90deg, #0000008c 0%, #00000059 38%, #0000 68%); pointer-events: none; }
-    @media (max-width: 767px) { .home-hero::before { background: linear-gradient(#0863653d, #0863653d), linear-gradient(0deg, #000000a6 0%, #00000066 50%, #0000001a 100%); } }
+    /* Neutral (no colour tint) shade only behind the text on the left, so the videos keep their natural colours */
+    .home-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #0000008c 0%, #00000059 38%, #0000 68%); pointer-events: none; }
+    @media (max-width: 767px) { .home-hero::before { background: linear-gradient(0deg, #000000a6 0%, #00000066 50%, #0000001a 100%); } }
     .home-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
     .home-hero-content { position: relative; z-index: 2; display: flex; flex: 1; align-items: center; justify-content: flex-start; padding-block: 56px; }
 
@@ -662,12 +660,12 @@
     .hero-slide { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.6s; }
     .hero-slide.is-active { opacity: 1; visibility: visible; transform: none; }
     @media (prefers-reduced-motion: reduce) { .hero-slide { transform: none; } }
-    .hero-slide-title { margin-bottom: 28px; max-width: 13em; color: #fff; font-family: Merriweather, Georgia, serif; font-size: clamp(2rem, 3.7vw, 3.15rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; text-shadow: 0 2px 4px #00000080, 0 4px 28px #0009; }
+    .hero-slide-title { margin-bottom: 28px; max-width: 13em; color: #fff; font-family: Montserrat, 'DM Sans', sans-serif; font-size: clamp(2rem, 3.7vw, 3.15rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 4px #00000080, 0 4px 28px #0009; }
     .hero-accent { color: var(--gold); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-slide .hero-btn { min-height: 52px; padding: 13px 26px; font-family: Barlow, 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; }
     .hero-btn-primary { background: var(--teal); color: #fff; box-shadow: 0 10px 28px #168f9859; transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s; }
-    .hero-btn-primary:hover { transform: translateY(-2px); background: #127880; box-shadow: 0 14px 32px #168f9873; opacity: 1; }
+    .hero-btn-primary:hover { transform: translateY(-2px); background: var(--teal); box-shadow: 0 14px 32px #168f9873; opacity: 1; }
     /* Arrows at the far left and right edges, halfway down the banner; the text is padded clear of them */
     .hero-arrow { position: absolute; top: 50%; z-index: 3; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border: 1px solid #ffffff59; border-radius: 999px; background: #ffffff14; color: #fff; backdrop-filter: blur(6px); cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
     .hero-arrow:hover { border-color: var(--gold); background: var(--gold); color: var(--ink); }
@@ -678,7 +676,7 @@
 
     /* Flight card floating on the right of the home banner (brand teal, like the flight bar on Services); under the headline on smaller screens */
     .home-hero-content { flex-direction: column; align-items: stretch; justify-content: center; gap: 28px; }
-    .hero-flight { position: relative; display: grid; gap: 18px; width: min(100%, 340px); overflow: hidden; padding: 26px 24px 24px; border: 1px solid #ffffff26; border-radius: 22px; background: linear-gradient(150deg, #064b4d 0%, var(--ink) 55%, var(--teal) 100%); color: #fff; box-shadow: 0 24px 60px #00000059; }
+    .hero-flight { position: relative; display: grid; gap: 18px; width: min(100%, 340px); overflow: hidden; padding: 26px 24px 24px; border: 1px solid #ffffff26; border-radius: 22px; background: var(--teal); color: #fff; box-shadow: 0 24px 60px #00000059; }
     .hero-flight::after { content: ''; position: absolute; top: -36px; right: -36px; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(var(--gold) 2px, transparent 2.5px) 0 0 / 14px 14px; opacity: 0.35; pointer-events: none; }
     .hero-flight[hidden] { display: none; }
     /* Pops in as soon as the page opens (every load), and fades out when the × is pressed (app.js) */
@@ -736,7 +734,7 @@
     .hero-btn:hover svg { transform: translateX(3px); }
 
     /* Service strip between the home hero and About (sections/home-strip) */
-    .service-strip { background: var(--ink); border-bottom: 1px solid #ffffff14; }
+    .service-strip { background: var(--teal); border-bottom: 1px solid #ffffff14; }
     .service-strip-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .service-strip-list li + li { border-left: 1px solid #ffffff1a; }
     .service-strip-link { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; padding: 22px 10px; color: #fff; font-size: 0.92rem; font-weight: 600; text-align: center; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
@@ -758,7 +756,7 @@
 
     /* Services page cards: equal height, image on top, buttons pinned to the bottom */
     /* Services page: quick-jump pills that stay pinned under the header while scrolling through the service rows */
-    .service-jump { position: sticky; top: calc(var(--header-h) + 12px); z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 0 auto 8px; padding: 8px; border: 1px solid #e3eae5; border-radius: 999px; background: #ffffffd9; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 14px 34px #08636514; }
+    .service-jump { position: sticky; top: calc(var(--header-h) + 12px); z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 0 auto 8px; padding: 8px; border: 1px solid #e3eae5; border-radius: 999px; background: #ffffffd9; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 14px 34px #168f9814; }
     .service-jump a { padding: 9px 16px; border-radius: 999px; color: var(--ink); font-size: 0.88rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
     .service-jump a:hover, .service-jump a:focus-visible { background: var(--teal); color: #fff; }
     #services .package-row { scroll-margin-top: calc(var(--header-h) + 90px); }
@@ -782,7 +780,7 @@
     /* Airline networks: logo grid; tiles pop in one after another when scrolled into view, and lift on hover */
     .airline-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
     .airline-logo { display: flex; align-items: center; justify-content: center; height: 122px; padding: 18px 24px; border: 1px solid #e6ebe8; border-radius: 16px; background: #fff; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
-    .airline-logo:hover { transform: translateY(-4px); border-color: #cfe0da; box-shadow: 0 14px 30px #08636514; }
+    .airline-logo:hover { transform: translateY(-4px); border-color: #cfe0da; box-shadow: 0 14px 30px #168f9814; }
     .airline-logo img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.25s; }
     .airline-logo:hover img { transform: scale(1.06); }
     .airline-grid.reveal:not(.is-visible) .airline-logo { opacity: 0; }
@@ -791,9 +789,9 @@
     @media (max-width: 767px) { .airline-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
 
     /* Home photo banner: full-width picture with an ink overlay and a single call to action */
-    .photo-banner { position: relative; display: flex; align-items: center; min-height: 440px; overflow: hidden; background: var(--ink); }
+    .photo-banner { position: relative; display: flex; align-items: center; min-height: 440px; overflow: hidden; background: var(--teal); }
     .photo-banner-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .photo-banner::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #086365e6 0%, #086365b3 50%, #08636533 100%); }
+    .photo-banner::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #168f98e6 0%, #168f98b3 50%, #168f9833 100%); }
     .photo-banner-content { position: relative; z-index: 2; padding-block: 72px; }
 
     /* Home CTA: light mist text panel beside the photo (cream section above, ink footer below); stacks with the photo on top on small screens */
@@ -801,7 +799,7 @@
     .cta-split-eyebrow { color: var(--teal); }
     .cta-split-eyebrow::before { background: var(--gold); }
     .cta-split-btn-outline { border: 1.5px solid var(--ink); background: transparent; transition: background-color 0.2s, color 0.2s; }
-    .cta-split-btn-outline:hover { background: var(--ink); color: #fff; opacity: 1; }
+    .cta-split-btn-outline:hover { background: var(--teal); color: #fff; opacity: 1; }
     .cta-split-content { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 56px 20px 64px; }
     .cta-split-media { position: relative; order: -1; aspect-ratio: 3 / 2; }
     .cta-split-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
@@ -818,7 +816,7 @@
     html:has(.enquiry-modal[open]) { overflow: hidden; }
     .enquiry-modal { width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px #0a242880; overflow: hidden; }
     .enquiry-modal[open] { display: flex; flex-direction: column; animation: modal-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .enquiry-modal::backdrop { background: #0d2e33b3; backdrop-filter: blur(3px); }
+    .enquiry-modal::backdrop { background: #000000a6; backdrop-filter: blur(3px); }
     .enquiry-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid #e3eae5; background: linear-gradient(180deg, #edf3f0, #fff); }
     .enquiry-modal-close { flex-shrink: 0; display: inline-flex; padding: 8px; border-radius: 999px; color: var(--ink); transition: background-color 0.2s; }
     .enquiry-modal-close:hover { background: #e3eae5; }
@@ -859,7 +857,7 @@
     .place-box { position: relative; }
     .place-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
     .place-input { padding-left: 40px; }
-    .place-list { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 10; max-height: 290px; margin: 0; padding: 6px; overflow-y: auto; list-style: none; background: #fff; border: 1px solid #dce7e2; border-radius: 14px; box-shadow: 0 18px 40px #08636526; }
+    .place-list { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 10; max-height: 290px; margin: 0; padding: 6px; overflow-y: auto; list-style: none; background: #fff; border: 1px solid #dce7e2; border-radius: 14px; box-shadow: 0 18px 40px #168f9826; }
     .place-option { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
     .place-option svg { flex-shrink: 0; color: var(--teal); }
     .place-option strong { display: block; color: var(--ink); font-size: 0.95rem; }
@@ -875,11 +873,11 @@
     .flight-feature-points { display: grid; gap: 14px; }
     .flight-feature-points li { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 500; }
     .flight-feature-tick { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: #168f981f; color: var(--teal); }
-    .flight-pass { position: relative; max-width: 560px; justify-self: center; width: 100%; border: 1px solid #dfe9e6; border-radius: 26px; background: #fff; box-shadow: 0 30px 70px #0863651f; }
+    .flight-pass { position: relative; max-width: 560px; justify-self: center; width: 100%; border: 1px solid #dfe9e6; border-radius: 26px; background: #fff; box-shadow: 0 30px 70px #168f981f; }
     .flight-pass-photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 25px 25px 0 0; }
     .flight-pass-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
     .flight-pass:hover .flight-pass-photo img { transform: scale(1.04); }
-    .flight-pass-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #064b4dd9 0%, #0863654d 45%, transparent 75%); }
+    .flight-pass-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #000000a6 0%, #0000004d 45%, transparent 75%); }
     .flight-pass-head { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; color: #fff; }
     .flight-pass-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
     .flight-pass-brand svg { color: var(--gold); transform: rotate(45deg); }
@@ -906,7 +904,7 @@
 
     .flight-quote { position: relative; z-index: 5; margin-top: -40px; }
     .home-hero:has(+ .flight-quote) .home-hero-content, .page-hero:has(+ .flight-quote) .page-hero-content { padding-bottom: 72px; }
-    .flight-quote-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 16px; overflow: hidden; padding: 18px 20px; border-radius: 22px; background: linear-gradient(115deg, #064b4d 0%, var(--ink) 55%, var(--teal) 100%); box-shadow: 0 24px 56px #0863654d; color: #fff; }
+    .flight-quote-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 16px; overflow: hidden; padding: 18px 20px; border-radius: 22px; background: var(--teal); box-shadow: 0 24px 56px #168f984d; color: #fff; }
     .flight-quote-card::after { content: ''; position: absolute; top: -40px; right: -30px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(var(--gold) 2px, transparent 2.5px) 0 0 / 16px 16px; opacity: 0.35; pointer-events: none; }
     .flight-quote-title { color: #fff; font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-weight: 700; }
     .flight-quote-intro { margin-top: 2px; color: #cfe1de; font-size: 0.9rem; line-height: 1.5; }
@@ -940,14 +938,14 @@
         .whatsapp-float-label { display: none; }
         .site-footer { padding-bottom: 72px; }
         .page-hero { min-height: 260px; }
-        .page-hero::before { background: #086365d1; }
+        .page-hero::before { background: #168f98d1; }
         .steppers { grid-template-columns: 1fr; }
         .enquiry-modal { width: 100%; max-height: 100dvh; margin-bottom: 0; border-radius: 22px 22px 0 0; }
         .enquiry-modal-head, .enquiry-modal-body { padding-inline: 18px; }
         .airline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .airline-logo { height: 88px; padding: 12px 16px; }
         .photo-banner { min-height: 380px; }
-        .photo-banner::before { background: #086365d1; }
+        .photo-banner::before { background: #168f98d1; }
     }
 }
 

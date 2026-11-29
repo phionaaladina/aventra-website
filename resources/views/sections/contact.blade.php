@@ -36,7 +36,7 @@
                 <p class="field-label mt-8 mb-3">Follow us</p>
                 @include('partials.socials', ['class' => 'contact-socials'])
             @endif
-            <a class="btn mt-8 bg-teal hover:bg-[#127a82] leading-[normal] text-white font-bold text-[1rem]" href="https://wa.me/{{ $contact['whatsapp'] }}" target="_blank" rel="noopener noreferrer">{{ $section['whatsapp_button'] }}</a>
+            <a class="btn mt-8 bg-teal leading-[normal] text-white font-bold text-[1rem]" href="https://wa.me/{{ $contact['whatsapp'] }}" target="_blank" rel="noopener noreferrer">{{ $section['whatsapp_button'] }}</a>
         </div>
 
         <div class="card contact-form-card p-6 md:p-9">
@@ -48,19 +48,19 @@
                 <input type="hidden" name="form_type" value="general">
                 <input type="hidden" name="programme_interest" value="{{ request('interest', 'General message') }}">
                 <div>
-                    <label class="field-label" for="contact-name">Full name *</label>
+                    <label class="field-label" for="contact-name">Full name</label>
                     <input id="contact-name" name="full_name" autocomplete="name" class="field" required>
                 </div>
                 <div>
-                    <label class="field-label" for="contact-phone">Phone number *</label>
+                    <label class="field-label" for="contact-phone">Phone number</label>
                     <input id="contact-phone" name="phone" type="tel" autocomplete="tel" class="field" required>
                 </div>
                 <div class="wide">
-                    <label class="field-label" for="contact-email">Email address *</label>
+                    <label class="field-label" for="contact-email">Email address</label>
                     <input id="contact-email" name="email" type="email" autocomplete="email" class="field" required>
                 </div>
                 <div class="wide">
-                    <label class="field-label" for="contact-message">Your message *</label>
+                    <label class="field-label" for="contact-message">Your message</label>
                     <textarea id="contact-message" name="message" rows="5" class="field" required></textarea>
                 </div>
                 <div class="wide">

@@ -239,16 +239,22 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     showPhotoFor(0);
 });
 
-// Image swap: [data-img-swap] holds two stacked photos. Hovering switches to the other photo, and while on
-// screen they also switch every 4.5 seconds (paused during hover). It is only a fade, so it runs for everyone.
+// Image swap: [data-img-swap] holds a photo with one or more photos (.img-swap-alt) stacked on it. Hovering moves
+// to the next photo, and while on screen they also move on every 4.5 seconds (paused during hover), looping back
+// to the first. It is only a fade, so it runs for everyone.
 document.querySelectorAll('[data-img-swap]').forEach((holder) => {
-    const [first, second] = holder.querySelectorAll('img');
+    const alternates = [...holder.querySelectorAll('.img-swap-alt')];
+    const first = holder.querySelector('img:not(.img-swap-alt):not(.spotlight-inset)') ?? holder.querySelector('video');
+    let shownIndex = 0;
     const swap = () => {
-        const isSwapped = holder.classList.toggle('is-swapped');
-        first.toggleAttribute('aria-hidden', isSwapped);
-        second.toggleAttribute('aria-hidden', !isSwapped);
+        shownIndex = (shownIndex + 1) % (alternates.length + 1);
+        alternates.forEach((photo, index) => {
+            photo.classList.toggle('is-shown', index + 1 === shownIndex);
+            photo.toggleAttribute('aria-hidden', index + 1 !== shownIndex);
+        });
+        first?.toggleAttribute('aria-hidden', shownIndex !== 0);
     };
-    second.setAttribute('aria-hidden', 'true');
+    alternates.forEach((photo) => photo.setAttribute('aria-hidden', 'true'));
 
     let timer = null;
     let isOnScreen = false;

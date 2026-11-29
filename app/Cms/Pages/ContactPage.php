@@ -34,7 +34,7 @@ class ContactPage extends PageBlueprint
 
     public function metaDescription(): string
     {
-        return 'Contact Aventra International Agency Ltd at Amponye Complex, Ntinda, Kampala by phone, email, WhatsApp or the online enquiry form.';
+        return 'Contact Aventra International Agency Ltd at Aponye Complex, Ntinda, Kampala by phone, email, WhatsApp or the online enquiry form.';
     }
 
     public function sections(): array

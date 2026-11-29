@@ -16,7 +16,8 @@
         </nav>
 
         @foreach ($services as $service)
-            @php($hasSwap = filled($service['swap'] ?? null))
+            @php($swapPhotos = collect([['image' => $service['swap'] ?? null, 'alt' => $service['swap_alt'] ?? '']])->concat($service['slideshow'] ?? [])->filter(fn (array $photo): bool => filled($photo['image'] ?? null)))
+            @php($hasSwap = $swapPhotos->isNotEmpty())
             <article id="{{ $service['anchor'] }}" class="package-row grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
                 <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $loop->even]) @if ($hasSwap) data-img-swap @endif>
                     {{-- Optional video in place of the main photo; the photo shows while it loads (x-bg-video plays it only on screen) --}}
@@ -25,17 +26,19 @@
                     @else
                         <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}">
                     @endif
-                    {{-- Optional second photo, crossfaded in by app.js on hover and every few seconds --}}
-                    @if ($hasSwap)
-                        <img class="spotlight-main img-swap-alt" loading="lazy" decoding="async" alt="{{ $service['swap_alt'] ?? '' }}" src="{{ asset($service['swap']) }}">
-                    @endif
+                    {{-- Optional extra photos (second photo, then slideshow photos), crossfaded in turn by app.js on hover and every few seconds --}}
+                    @foreach ($swapPhotos as $photo)
+                        <img class="spotlight-main img-swap-alt" loading="lazy" decoding="async" alt="{{ $photo['alt'] ?? '' }}" src="{{ asset($photo['image']) }}">
+                    @endforeach
                     @if (filled($service['inset'] ?? null))
                         <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $service['inset_alt'] ?? '' }}" src="{{ asset($service['inset']) }}">
                     @endif
                 </div>
                 <div @class(['package-text', 'md:order-1' => $loop->even])>
                     <span class="package-number" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                    <p class="package-location">{{ $service['label'] ?? '' }}</p>
+                    @if (filled($service['label'] ?? null))
+                        <p class="package-location">{{ $service['label'] }}</p>
+                    @endif
                     <h2 class="display mb-3 text-ink font-heading font-semibold text-[1.5rem] md:text-[1.85rem]">{{ $service['title'] }}</h2>
                     <p class="body-copy text-[1.0625rem] max-w-lg">{{ $service['text'] ?? '' }}</p>
                     @if (filled($service['note'] ?? null))
