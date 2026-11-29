@@ -3,14 +3,14 @@
     .fi-simple-layout {
         position: relative;
         isolation: isolate;
-        background: #043b3d url('{{ asset('images/maldives-aerial.jpg') }}') center / cover no-repeat;
+        background: #168f98 url('{{ asset('images/maldives-aerial.jpg') }}') center / cover no-repeat;
     }
     .fi-simple-layout::before {
         content: '';
         position: fixed;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(135deg, #043b3dcc 0%, #0863658c 55%, #043b3dbf 100%);
+        background: linear-gradient(135deg, #168f98b3 0%, #168f9880 55%, #168f98b3 100%);
     }
     .fi-simple-main {
         box-shadow: 0 30px 70px #00000059;

@@ -83,7 +83,7 @@ class PageContentTest extends TestCase
         $page = $this->get(route('home'))->assertOk()->getContent();
         $footer = substr($page, strpos($page, '<footer'));
 
-        $this->assertStringContainsString('Amponye Complex, Ntinda · First Floor, Room 228', $footer);
+        $this->assertStringContainsString('Aponye Complex, Ntinda · First Floor, Room 228', $footer);
     }
 
     public function test_home_banner_has_a_flight_card_that_opens_the_flight_pop_up(): void
@@ -138,6 +138,20 @@ class PageContentTest extends TestCase
 
         $this->assertStringContainsString('images/gorilla.jpeg', substr($before, -1500).$card);
         $this->assertStringContainsString('object-position: center 18%', substr($before, -1500), 'The tall photo should be cropped from near the top so the mother’s head shows.');
+    }
+
+    public function test_hotel_row_shows_a_slideshow_of_all_four_hotel_photos(): void
+    {
+        $page = $this->get(route('services'))->assertOk()->getContent();
+        $row = substr($page, strpos($page, 'id="hotels"'));
+        $row = substr($row, 0, strpos($row, '</article>'));
+
+        $this->assertStringContainsString('data-img-swap', $row);
+        $this->assertSame(3, substr_count($row, 'img-swap-alt'));
+
+        foreach (['hosp1.jpeg', 'hosp2.jpeg', 'hosp3.jpeg', 'hosp4-web.jpeg'] as $photo) {
+            $this->assertStringContainsString(asset('images/'.$photo), $row);
+        }
     }
 
     public function test_airport_transfers_row_plays_the_airport_video(): void

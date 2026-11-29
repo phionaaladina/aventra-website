@@ -19,7 +19,7 @@
     <div class="wrap">
         <div @class([
             'cta-band rounded-[26px]',
-            'bg-ink p-8 md:p-12 grid md:grid-cols-[1fr_auto] gap-8 items-center' => $isPlain,
+            'bg-teal p-8 md:p-12 grid md:grid-cols-[1fr_auto] gap-8 items-center' => $isPlain,
             'cta-band-photo' => $isLightCard,
             'cta-band-cover' => $isCover,
         ])>

@@ -17,6 +17,8 @@ return [
             ['route' => 'services', 'anchor' => 'air-ticketing', 'title' => 'Air Ticketing'],
             ['route' => 'services', 'anchor' => 'visas', 'title' => 'Visa Assistance'],
             ['route' => 'services', 'anchor' => 'hotels', 'title' => 'Hotels & Accommodation'],
+            ['route' => 'services', 'anchor' => 'tour-packages', 'title' => 'Tour Packages'],
+            ['route' => 'services', 'anchor' => 'safaris', 'title' => 'Safaris'],
             ['route' => 'services', 'anchor' => 'airport-transfers', 'title' => 'Airport Transfers'],
         ]],
         ['route' => 'tours', 'label' => 'Tour Packages'],
