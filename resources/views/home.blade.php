@@ -2,8 +2,13 @@
 
 @section('content')
     @include('sections.home')
-    @include('sections.start-here')
+    @include('sections.home-services')
+    @include('sections.home-flights')
+    @include('sections.home-safari-spotlight')
+    @include('sections.home-trips')
+    @include('sections.home-gorillas')
+    @include('sections.home-more')
     @include('sections.highlights')
-    @include('sections.how-we-work')
-    @include('sections.cta')
+    @include('sections.airlines')
+    @include('sections.home-banner')
 @endsection

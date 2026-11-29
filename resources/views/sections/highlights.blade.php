@@ -1,41 +1,36 @@
-<section class="section-pad">
+@php($offer = $page->section('offer'))
+<section id="what-we-offer" class="section-pad bg-white">
     <div class="wrap">
-        <div class="grid lg:grid-cols-2 gap-10 items-center mb-16 lg:mb-20">
-            <div class="image-frame h-[300px] lg:h-[420px]">
-                <img loading="lazy" alt="Professionals collaborating in a modern workplace" src="{{ asset('images/professionals-collaborating-in-a-modern-workplace.jpg') }}">
-            </div>
-            <div>
-                <p class="eyebrow mb-3 leading-[normal] text-teal font-normal text-[1rem]">About Aventra</p>
-                <h2 class="display mb-5 leading-[normal] text-ink font-heading font-semibold text-[1.6875rem]">Opportunity begins with good guidance.</h2>
-                <p class="body-copy mb-6 leading-[normal] text-muted font-normal text-[1rem]">We are a Kampala-based education, travel and career consultancy. From your first consultation through applications, bookings and placement, we offer honest, personalised support for students, professionals and travellers.</p>
-                <a class="btn border border-[#a9c4bf] bg-cream leading-[normal] text-ink font-normal text-[1rem]" href="{{ route('about') }}">More About Us →</a>
-            </div>
-        </div>
-
-        <p class="eyebrow mb-3 leading-[normal] text-teal font-normal text-[1rem]">What we offer</p>
-        <h2 class="display mb-9 leading-[normal] text-ink font-heading font-semibold text-[1.6875rem]">Programs and services in one place.</h2>
-        <div class="grid md:grid-cols-2 gap-6">
-            <article class="soft-panel p-7 md:p-9">
-                <h3 class="display mb-5 leading-[normal] text-ink font-heading font-semibold text-[1.375rem]">Our Programs</h3>
-                <ul class="offer-list mb-7">
-                    <li><a href="{{ route('programs') }}#study-abroad">Study Abroad</a></li>
-                    <li><a href="{{ route('programs') }}#china-scholarships">China Scholarship Opportunities</a></li>
-                    <li><a href="{{ route('programs') }}#agriculture">Agriculture Paid Internships in Europe</a></li>
-                    <li><a href="{{ route('programs') }}#ielts">IELTS Preparation</a></li>
-                    <li><a href="{{ route('programs') }}#careers">International Career Opportunities</a></li>
+        <p class="eyebrow mb-3">{{ $offer['eyebrow'] }}</p>
+        <h2 class="display mb-9 text-ink font-heading font-semibold text-[1.75rem]">{{ $offer['title'] }}</h2>
+        <div class="grid lg:grid-cols-2 gap-6">
+            <article class="offer-panel offer-panel-dark">
+                <div class="offer-panel-head">
+                    <span class="offer-panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84l-8.57-3.9a2 2 0 0 0-1.66 0l-8.57 3.9a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                    </span>
+                    <h3 class="display font-heading font-semibold text-[1.375rem]">{{ $offer['study_title'] }}</h3>
+                </div>
+                <ul class="offer-links">
+                    @foreach ($page->items('offer', 'study_links') as $link)
+                        <li><a href="{{ \App\Cms\Links::url($link['link'] ?? null) }}">{{ $link['label'] }}</a></li>
+                    @endforeach
                 </ul>
-                <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('programs') }}">View All Programs</a>
+                <a class="btn bg-gold leading-[normal] text-ink font-normal text-[1rem]" href="{{ \App\Cms\Links::url($offer['study_button_link']) }}">{{ $offer['study_button'] }}</a>
             </article>
-            <article class="soft-panel p-7 md:p-9">
-                <h3 class="display mb-5 leading-[normal] text-ink font-heading font-semibold text-[1.375rem]">Our Services</h3>
-                <ul class="offer-list mb-7">
-                    <li><a href="{{ route('services') }}#air-ticketing">Air Ticketing</a></li>
-                    <li><a href="{{ route('services') }}#visas">Visa Application Assistance</a></li>
-                    <li><a href="{{ route('services') }}#hotels">Hotel Bookings &amp; Accommodation</a></li>
-                    <li><a href="{{ route('services') }}#packages">Safaris &amp; Tour Packages</a></li>
-                    <li><a href="{{ route('services') }}#insurance">Travel Insurance</a></li>
+            <article class="offer-panel offer-panel-sand">
+                <div class="offer-panel-head">
+                    <span class="offer-panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                    </span>
+                    <h3 class="display font-heading font-semibold text-[1.375rem]">{{ $offer['travel_title'] }}</h3>
+                </div>
+                <ul class="offer-links">
+                    @foreach ($page->items('offer', 'travel_links') as $link)
+                        <li><a href="{{ \App\Cms\Links::url($link['link'] ?? null) }}">{{ $link['label'] }}</a></li>
+                    @endforeach
                 </ul>
-                <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('services') }}">View All Services</a>
+                <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ \App\Cms\Links::url($offer['travel_button_link']) }}">{{ $offer['travel_button'] }}</a>
             </article>
         </div>
     </div>

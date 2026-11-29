@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // The site's own public folder: the original photos in public/images and the admin's uploads in public/images/uploads
+        'site' => [
+            'driver' => 'local',
+            'root' => public_path(),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/'),
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

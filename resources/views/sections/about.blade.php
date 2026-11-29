@@ -1,45 +1,55 @@
+@php
+    $about = $page->section('about');
+    $welcome = $page->section('welcome');
+    $values = $page->section('values');
+@endphp
 <section id="about" class="section-pad">
     <div class="wrap">
-        <div class="grid lg:grid-cols-2 gap-10 items-center mb-10">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div class="image-frame h-[340px] lg:h-[510px]">
-                <img loading="eager" alt="Professionals discussing plans in a modern office" src="{{ asset('images/professionals-discussing-plans-in-a-modern-office.jpg') }}">
+                <img class="object-[center_25%]" loading="eager" alt="{{ $about['alt'] }}" src="{{ asset($about['image']) }}">
             </div>
             <div>
-                <p class="eyebrow mb-3 leading-[normal] text-teal font-normal text-[1.5625rem]">About us</p>
-                <h2 class="display mb-5 leading-[normal] text-ink font-heading font-semibold text-[1.6875rem]">Opportunity begins with good guidance.</h2>
-                <p class="body-copy mb-4 leading-[normal] text-muted font-normal text-[1rem]">Aventra International Agency Ltd is an Ugandan based education, travel and career consultancy dedicated to helping people access international opportunities. We provide guidance and support for university admissions, scholarships, international career opportunities, agricultural paid internships, visa application assistance and travel arrangements.</p>
-                <p class="body-copy leading-[normal] text-muted font-normal text-[1rem]">We support clients from their initial consultation through the relevant application, preparation, booking or placement process. We believe that a person’s background should never limit their future. Through personalised guidance, transparency and professional support, we help students, professionals and travellers pursue opportunities beyond borders.</p>
+                <p class="eyebrow mb-3">{{ $about['eyebrow'] }}</p>
+                <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem]">{{ $about['title'] }}</h2>
+                @foreach ($page->items('about', 'paragraphs') as $paragraph)
+                    <p @class(['body-copy text-[1rem]', 'mb-4' => ! $loop->last, 'mb-7' => $loop->last])>{{ $paragraph }}</p>
+                @endforeach
+                <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('contact') }}">{{ $about['button'] }}</a>
             </div>
         </div>
-        <div class="grid md:grid-cols-2 gap-5">
-            <article class="soft-panel p-7 bg-sun">
-                <h3 class="display mb-3 leading-[normal] text-ink font-heading font-semibold text-[1.1875rem]">Our Vision</h3>
-                <p class="body-copy leading-[normal] text-muted font-normal text-[1rem]">To be the world’s most trusted agency empowering individuals to achieve global success through education, travel, and career opportunities. We envision a world without borders, where talent and ambition are supported with the right guidance to study, work, and grow internationally.</p>
-            </article>
-            <article class="soft-panel p-7 bg-sun">
-                <h3 class="display mb-3 leading-[normal] text-ink font-heading font-semibold text-[1.1875rem]">Our Mission</h3>
-                <p class="body-copy leading-[normal] text-muted font-normal text-[1rem]">To provide transparent, reliable, and affordable guidance that connects people worldwide to quality education, secure visas, and international career opportunities. We partner with leading institutions and universities to deliver personalized support. From first consultation to arrival abroad, we are committed to integrity, excellence, and your success.</p>
-            </article>
-        </div>
-        <article class="card welcome-card p-7 md:p-10 mt-5">
-            <h3 class="display mb-4 leading-[normal] text-ink font-heading font-semibold text-[1.1875rem]">A welcome from Aventra</h3>
-            <p class="body-copy mb-3 leading-[normal] text-muted font-normal text-[1rem]">At Aventra International Agency, we exist for one reason and that is to help you achieve your dreams beyond borders.</p>
-            <p class="body-copy mb-3 leading-[normal] text-muted font-normal text-[1rem]">We understand how overwhelming it can be to study, work, or travel abroad. That is why our team is committed to giving you honest guidance, step by step support, and real opportunities in destinations around the world.</p>
-            <p class="body-copy mb-3 leading-[normal] text-muted font-normal text-[1rem]">Whether you are a student, a professional, or a traveler, your success is our priority. Thank you for trusting Aventra to be part of your journey.</p>
-            <p class="leading-[normal] text-ink font-bold text-[1rem]">Let’s build your future together.</p>
-        </article>
     </div>
 </section>
 
-@php
-    $values = ['Integrity', 'Transparency', 'Professionalism', 'Personalised Guidance', 'Reliability', 'Commitment to Client Support'];
-@endphp
+{{-- Welcome note: text sits on the open sky of the photo on wide screens; on phones the photo sits above the text --}}
+<section class="welcome-hero" aria-labelledby="welcome-heading">
+    <img class="welcome-hero-img" loading="lazy" alt="" src="{{ asset($welcome['image']) }}">
+    <div class="wrap welcome-hero-content">
+        <div class="welcome-hero-text">
+            <p class="eyebrow mb-3">{{ $welcome['eyebrow'] }}</p>
+            <h2 id="welcome-heading" class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2.25rem] leading-[1.2]">{{ $welcome['title'] }}</h2>
+            <p class="body-copy mb-6 text-[1.0625rem]">{{ $welcome['text'] }}</p>
+            <ul class="welcome-points mb-7">
+                @foreach ($page->items('welcome', 'points') as $point)
+                    <li>
+                        <span class="welcome-point-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! \App\Cms\Icons::svg($point['icon'] ?? null) !!}</svg></span>
+                        {{ $point['label'] }}
+                    </li>
+                @endforeach
+            </ul>
+            @if (filled($welcome['signoff']))
+                <p class="welcome-signoff">{{ $welcome['signoff'] }}</p>
+            @endif
+        </div>
+    </div>
+</section>
+
 <section id="values" class="section-pad bg-mist">
     <div class="wrap text-center">
-        <p class="eyebrow mb-3">What guides us</p>
-        <h2 class="display mb-9 text-ink font-heading font-semibold text-[1.75rem]">Our Core Values</h2>
+        <p class="eyebrow mb-3">{{ $values['eyebrow'] }}</p>
+        <h2 class="display mb-9 text-ink font-heading font-semibold text-[1.75rem]">{{ $values['title'] }}</h2>
         <ul class="values-list">
-            @foreach ($values as $value)
+            @foreach ($page->items('values', 'items') as $value)
                 <li class="value-pill">{{ $value }}</li>
             @endforeach
         </ul>

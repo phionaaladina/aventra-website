@@ -4,7 +4,7 @@ export default {
     theme: {
         extend: {
             colors: {
-                ink: '#123c42',
+                ink: '#086365',
                 teal: '#168f98',
                 gold: '#efc33a',
                 cream: '#f8f7f2',

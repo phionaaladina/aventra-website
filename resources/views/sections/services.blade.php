@@ -1,47 +1,58 @@
+@php
+    /*
+     * Each service row: anchor, title, short label, photo (+ optional round inset or crossfade photo), text, optional note and a button.
+     * The button either opens an enquiry pop-up form or links to a page.
+     */
+    $services = collect($page->items('services', 'items'))
+        ->map(fn (array $service) => $service + ['anchor' => null])
+        ->map(fn (array $service) => array_merge($service, ['anchor' => $service['anchor'] ?: \Illuminate\Support\Str::slug($service['title'])]));
+@endphp
 <section id="services" class="section-pad">
     <div class="wrap">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <article id="air-ticketing" class="card flex flex-col">
-                <img class="card-img" loading="eager" alt="Commercial airliner approaching an airport" src="{{ asset('images/commercial-airliner-approaching-an-airport.jpg') }}">
-                <div class="p-6 flex flex-col flex-1">
-                    <h3 class="display mb-3 leading-[normal] text-black font-heading font-semibold text-[1.4375rem]">Air Ticketing</h3>
-                    <p class="body-copy mb-5 flex-1 leading-[normal] text-muted font-normal text-[1rem]">Ask about domestic and international flights, reservations, ticket re-issuance, cancellations, one way and return tickets, multi city journeys, group bookings and corporate travel management. Routes, fares and conditions are confirmed on enquiry.</p>
-                    <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-interest="Air Ticketing" href="{{ route('contact') }}">Enquire About Air Tickets</a>
+        <nav class="service-jump" aria-label="Jump to a service">
+            @foreach ($services as $service)
+                <a href="#{{ $service['anchor'] }}">{{ $service['title'] }}</a>
+            @endforeach
+        </nav>
+
+        @foreach ($services as $service)
+            @php($hasSwap = filled($service['swap'] ?? null))
+            <article id="{{ $service['anchor'] }}" class="package-row grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $loop->even]) @if ($hasSwap) data-img-swap @endif>
+                    {{-- Optional video in place of the main photo; the photo shows while it loads (x-bg-video plays it only on screen) --}}
+                    @if (filled($service['video'] ?? null))
+                        <x-bg-video class="spotlight-main" :src="$service['video']" :poster="$service['image']" />
+                    @else
+                        <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}">
+                    @endif
+                    {{-- Optional second photo, crossfaded in by app.js on hover and every few seconds --}}
+                    @if ($hasSwap)
+                        <img class="spotlight-main img-swap-alt" loading="lazy" decoding="async" alt="{{ $service['swap_alt'] ?? '' }}" src="{{ asset($service['swap']) }}">
+                    @endif
+                    @if (filled($service['inset'] ?? null))
+                        <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $service['inset_alt'] ?? '' }}" src="{{ asset($service['inset']) }}">
+                    @endif
+                </div>
+                <div @class(['package-text', 'md:order-1' => $loop->even])>
+                    <span class="package-number" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <p class="package-location">{{ $service['label'] ?? '' }}</p>
+                    <h2 class="display mb-3 text-ink font-heading font-semibold text-[1.5rem] md:text-[1.85rem]">{{ $service['title'] }}</h2>
+                    <p class="body-copy text-[1.0625rem] max-w-lg">{{ $service['text'] ?? '' }}</p>
+                    @if (filled($service['note'] ?? null))
+                        <p class="service-note">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            {{ $service['note'] }}
+                        </p>
+                    @endif
+                    <div class="flex flex-wrap gap-3 pt-7">
+                        @if (($service['action'] ?? 'enquiry') === 'enquiry')
+                            <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="{{ $service['enquiry'] ?? 'general' }}" data-interest="{{ $service['interest'] ?? $service['title'] }}" href="{{ route('contact') }}">{{ $service['button'] }}</a>
+                        @else
+                            <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ \App\Cms\Links::url($service['link'] ?? null) }}">{{ $service['button'] }}</a>
+                        @endif
+                    </div>
                 </div>
             </article>
-            <article id="visas" class="card flex flex-col">
-                <img class="card-img" loading="eager" alt="Open passport with travel stamps" src="{{ asset('images/open-passport-with-travel-stamps.jpg') }}">
-                <div class="p-6 flex flex-col flex-1">
-                    <h3 class="display mb-3 leading-[normal] text-black font-heading font-semibold text-[1.4375rem]">Visa Application Assistance</h3>
-                    <p class="body-copy mb-4 leading-[normal] text-muted font-normal text-[1.0625rem]">Get documentation guidance, application and interview preparation, and support during the visa process. Enquire about Canada, the United Kingdom, Schengen destinations, Dubai and selected African countries. Requirements vary.</p>
-                    <p class="rounded-xl p-4 mb-5 flex-1 bg-sand leading-[normal] text-umber font-normal text-[1.0625rem]">Aventra provides advisory and documentation assistance only. Visa decisions are made solely by the respective embassies and high commissions. Visa approval is not guaranteed.</p>
-                    <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-interest="Visa Application Assistance" href="{{ route('contact') }}">Enquire About Visa Assistance</a>
-                </div>
-            </article>
-            <article id="hotels" class="card flex flex-col">
-                <img class="card-img" loading="eager" alt="Bright modern hotel room with neutral decor" src="{{ asset('images/bright-modern-hotel-room-with-neutral-decor.jpg') }}">
-                <div class="p-6 flex flex-col flex-1">
-                    <h3 class="display mb-3 leading-[normal] text-black font-heading font-semibold text-[1.4375rem]">Hotel Bookings &amp; Accommodation</h3>
-                    <p class="body-copy mb-5 flex-1 leading-[normal] text-muted font-normal text-[1.0625rem]">Ask about local and international hotels, budget and higher rated options, and group, family or corporate stays. Early check in and airport transfer coordination may be available upon request. Rates and availability need confirmation.</p>
-                    <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-interest="Hotel Bookings &amp; Accommodation" href="{{ route('contact') }}">Enquire About Accommodation</a>
-                </div>
-            </article>
-            <article id="safaris" class="card flex flex-col">
-                <img class="card-img" loading="eager" alt="Safari vehicles crossing an African savanna" src="{{ asset('images/safari-vehicles-crossing-an-african-savanna.jpg') }}">
-                <div class="p-6 flex flex-col flex-1">
-                    <h3 class="display mb-3 leading-[normal] text-black font-heading font-semibold text-[1.4375rem]">Safaris &amp; Tour Packages</h3>
-                    <p class="body-copy mb-5 flex-1 leading-[normal] text-muted font-normal text-[1.0625rem]">Browse separate collections of international tour destinations and wildlife safaris, then request availability and a personalised quote.</p>
-                    <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="#packages">Explore Destinations</a>
-                </div>
-            </article>
-            <article id="insurance" class="card flex flex-col">
-                <img class="card-img" loading="eager" alt="Passport, globe and suitcase representing travel preparation" src="{{ asset('images/passport-globe-and-suitcase-representing-travel-pr.jpg') }}">
-                <div class="p-6 flex flex-col flex-1">
-                    <h3 class="display mb-3 leading-[normal] text-black font-heading font-semibold text-[1.4375rem]">Travel Insurance</h3>
-                    <p class="body-copy mb-5 flex-1 leading-[normal] text-muted font-normal text-[1.0625rem]">Ask Aventra about travel insurance when preparing for a journey. Providers, policies, coverage, exclusions and prices must be reviewed and confirmed before any purchase.</p>
-                    <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-interest="Travel Insurance" href="{{ route('contact') }}">Enquire About Travel Insurance</a>
-                </div>
-            </article>
-        </div>
+        @endforeach
     </div>
 </section>

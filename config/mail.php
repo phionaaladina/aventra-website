@@ -115,4 +115,17 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Test copies: where emails go
+    |--------------------------------------------------------------------------
+    |
+    | Outside the live site (APP_ENV other than "production"), every email is sent
+    | only to this address, whoever it was meant for. If it is empty, emails are
+    | written to the log and nobody receives them (see AppServiceProvider).
+    |
+    */
+
+    'test_recipient' => env('MAIL_TEST_RECIPIENT'),
+
 ];
