@@ -27,9 +27,9 @@ class AdminContentEditorTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(PageResource::getUrl('index'))
             ->assertOk()
-            ->assertSee(['Home', 'About Us', 'Our Services', 'Tour Packages', 'Safaris', 'Study Abroad', 'FAQs', 'Contact', 'Site-wide settings']);
+            ->assertSee(['Home', 'About Us', 'Our Services', 'Tour Packages', 'Safaris', 'Study Abroad', 'Paid Hospitality Internships', 'FAQs', 'Contact', 'Site-wide settings']);
 
-        $this->assertSame(9, Page::query()->count());
+        $this->assertSame(10, Page::query()->count());
     }
 
     public function test_every_page_edit_form_opens(): void
@@ -91,14 +91,14 @@ class AdminContentEditorTest extends TestCase
         }
 
         $home = Page::query()->where('slug', 'home')->first();
-        $this->assertSame('images/lion2.webp', $home->content['safari']['image']);
+        $this->assertSame('images/leopard.jpg', $home->content['safari']['image']);
         $this->assertCount(5, $home->items('hero', 'slides'));
         $this->assertSame('Gorilla trekking in Bwindi, subject to permits', $home->items('safari', 'highlights')[0]);
 
         $services = Page::query()->where('slug', 'services')->first();
         $this->assertSame('air-ticketing', $services->items('services', 'items')[0]['anchor']);
 
-        $this->get(route('home'))->assertOk()->assertSee('images/lion2.webp');
+        $this->get(route('home'))->assertOk()->assertSee('images/leopard.jpg');
         $this->get(route('services'))->assertOk()->assertSee('id="air-ticketing"', false);
     }
 

@@ -10,5 +10,6 @@
     @include('sections.home-more')
     @include('sections.highlights')
     @include('sections.airlines')
+    @include('sections.home-testimonials')
     @include('sections.home-banner')
 @endsection

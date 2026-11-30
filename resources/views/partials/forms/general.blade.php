@@ -3,7 +3,7 @@
     $interests = [
         'Study Abroad', 'China Scholarships', 'UK Partial Scholarships', 'IELTS', 'Hospitality Internships',
         'Air Ticketing', 'Visa Application Assistance',
-        'Hotel Bookings & Accommodation', 'Tour Packages', 'Safaris', 'Airport Transfers', 'Other enquiry',
+        'Tour Packages', 'Safaris', 'Hotel Bookings & Accommodation', 'Airport Transfers', 'Other enquiry',
     ];
 @endphp
 <x-form.enquiry type="general" :prefix="$prefix" message-label="Message" :message-required="true">

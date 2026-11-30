@@ -5,10 +5,23 @@ namespace App\Cms\Pages;
 use App\Cms\Fields;
 use App\Cms\PageBlueprint;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Fieldset;
 
 class HomePage extends PageBlueprint
 {
+    /**
+     * Example testimonials to show the layout in the admin. They are not real clients, so they start hidden from the website;
+     * the client replaces them with real words and switches them on.
+     *
+     * @var list<array{quote: string, name: string, detail: string, visible: bool}>
+     */
+    public const SAMPLE_TESTIMONIALS = [
+        ['quote' => 'Aventra found us affordable return tickets to London at short notice and kept us updated on WhatsApp until we landed. Very professional and friendly service.', 'name' => 'Brenda K.', 'detail' => 'Air Ticketing · London', 'visible' => false],
+        ['quote' => 'The team guided me through every step of my scholarship application, from choosing a university to preparing my documents. I am now studying in China.', 'name' => 'Joseph M.', 'detail' => 'China Scholarships', 'visible' => false],
+        ['quote' => 'Our gorilla trek in Bwindi was the highlight of our year. Everything was arranged for us, from permits to the lodge, and the guide was excellent.', 'name' => 'Grace & Daniel N.', 'detail' => 'Gorilla Trekking · Bwindi', 'visible' => false],
+    ];
+
     public function slug(): string
     {
         return 'home';
@@ -78,7 +91,7 @@ class HomePage extends PageBlueprint
                 Fields::text('button', 'Button on the boarding pass', required: true),
                 Fields::paragraph('note', 'Small print', rows: 2),
             ]),
-            $this->section('safari', '4. Safari spotlight', 'The lion photos with "Meet Uganda’s wildlife up close". The round animal photos under it are edited in Site-wide settings.', [
+            $this->section('safari', '4. Safari spotlight', 'The safari photos with "Meet Uganda’s wildlife up close". The round animal photos under it are edited in Site-wide settings.', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::lines('highlights', 'Tick-list', 'Point'),
@@ -144,7 +157,23 @@ class HomePage extends PageBlueprint
                     ])
                     ->columnSpanFull())->values()->all(),
             ]),
-            $this->section('banner', '9. Closing banner', 'The "Ready to plan your next journey?" banner above the footer. (The airline logos above it are edited in Site-wide settings.)', [
+            $this->section('testimonials', '9. Client testimonials', 'What clients say about Aventra. Each testimonial has a "Show on website" switch: switched off, it stays here but is hidden from the website. The three examples start switched off: replace them with real clients’ words (with their permission), then switch them on. While none is switched on, the website shows an invitation for clients to share their experience.', [
+                ...Fields::heading(intro: true),
+                Fields::paragraph('invite_text', 'Invitation text', 'Shown while there are no testimonials yet.', rows: 2),
+                Fields::text('invite_button', 'Invitation button text', 'Goes to the Contact page.'),
+                Fields::cards('items', 'Testimonials', 'Testimonial', [
+                    Fields::paragraph('quote', 'What the client said', rows: 4, required: true),
+                    Fields::text('name', 'Client name', 'E.g. "Sarah N." if they prefer only an initial.', required: true),
+                    Fields::text('detail', 'Service or trip', 'E.g. "Visa assistance · Canada" or "Gorilla trek, 2026".'),
+                    Fields::photo('photo', 'photo_alt', 'Client photo (optional)', required: false),
+                    Toggle::make('visible')
+                        ->label('Show on website')
+                        ->helperText('Switch off to hide this testimonial from the website while keeping it here.')
+                        ->default(true),
+                ], titleKey: 'name')
+                    ->itemLabel(fn (array $state): ?string => filled($state['name'] ?? null) ? $state['name'].($state['visible'] ?? true ? '' : ' (hidden)') : null),
+            ]),
+            $this->section('banner', '10. Closing banner', 'The "Ready to plan your next journey?" banner above the footer. (The airline logos above it are edited in Site-wide settings.)', [
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::text('button', 'Main button text', 'Goes to the Contact page.', required: true),
@@ -174,9 +203,9 @@ class HomePage extends PageBlueprint
                 'intro' => 'Flights, tours, safaris and practical travel support, planned around your needs.',
                 'items' => [
                     ['title' => 'Air Ticketing', 'image' => 'images/airticket-web.jpg', 'alt' => 'Air tickets tucked in a passport beside a model plane and a globe', 'text' => 'Ask about one-way, round-trip and multi-city flights worldwide.', 'button' => 'Explore Air Ticketing', 'link' => 'services#air-ticketing'],
+                    ['title' => 'Visa Application Assistance', 'image' => 'images/open-passport-with-travel-stamps.jpg', 'alt' => 'Open passport with travel stamps', 'text' => 'Guidance on requirements and preparing applications.', 'button' => 'Explore Visa Assistance', 'link' => 'services#visas'],
                     ['title' => 'Tour Packages', 'image' => 'images/zanzibar-coast-with-turquoise-water-white-sand-and.jpg', 'alt' => 'Zanzibar coast with turquoise water and white sand', 'text' => 'Discover holidays, sightseeing, pilgrimages and cultural journeys.', 'button' => 'Explore Tour Packages', 'link' => 'tours'],
                     ['title' => 'Safaris', 'image' => 'images/african-elephant-on-the-grasslands-of-the-masai-ma.jpg', 'alt' => 'Safari vehicle with travellers watching an elephant herd on the grasslands', 'text' => 'Wildlife-focused journeys in Uganda and beyond.', 'button' => 'Explore Wildlife Safaris', 'link' => 'safaris'],
-                    ['title' => 'Visa Application Assistance', 'image' => 'images/open-passport-with-travel-stamps.jpg', 'alt' => 'Open passport with travel stamps', 'text' => 'Guidance on requirements and preparing applications.', 'button' => 'Explore Visa Assistance', 'link' => 'services#visas'],
                     ['title' => 'Hotel Bookings and Reservations', 'image' => 'images/hosp2.jpeg', 'alt' => 'Elegant hotel room with two beds, crisp white linen and soft wall lighting', 'text' => 'Ask about local and international accommodation.', 'button' => 'Explore Hotel Bookings', 'link' => 'services#hotels', 'swap_image' => 'images/hosp4-web.jpeg', 'swap_alt' => 'Hotel bedroom with a king bed and a window overlooking the city at dusk'],
                     ['title' => 'Airport Transfers', 'image' => 'images/airport.jpg', 'alt' => 'Businessman working on a laptop in the back seat of a private car', 'text' => 'Arrange airport pick-ups, drop-offs and group transfers.', 'button' => 'Explore Airport Transfers', 'link' => 'services#airport-transfers'],
                 ],
@@ -199,16 +228,16 @@ class HomePage extends PageBlueprint
             'safari' => [
                 'eyebrow' => 'Into the wild',
                 'title' => 'Meet Uganda’s wildlife up close',
-                'text' => 'From lions resting in the savannah to gorillas in misty forests, we plan safaris around your dates, budget and pace.',
+                'text' => 'From leopards resting in the trees to gorillas in misty forests, we plan safaris around your dates, budget and pace.',
                 'highlights' => [
                     'Gorilla trekking in Bwindi, subject to permits',
                     'Game drives in Murchison Falls and Queen Elizabeth',
                     'Regional safaris in Kenya and Rwanda',
                 ],
-                'image' => 'images/lion2.webp',
-                'alt' => 'Lion and lioness resting together on a rock',
-                'inset' => 'images/lion.jpg',
-                'inset_alt' => 'Lion resting on the grass beside its cub',
+                'image' => 'images/leopard.jpg',
+                'alt' => 'Leopard resting on a tree branch',
+                'inset' => 'images/hippo1.jpg',
+                'inset_alt' => 'White rhino and her calf running across the dry savannah',
                 'badge_title' => 'Big Five safaris',
                 'badge_text' => 'Uganda & East Africa',
                 'primary_button' => 'Explore Safaris',
@@ -282,11 +311,19 @@ class HomePage extends PageBlueprint
                 'travel_links' => [
                     ['label' => 'Air Ticketing', 'link' => 'services#air-ticketing'],
                     ['label' => 'Visa Application Assistance', 'link' => 'services#visas'],
-                    ['label' => 'Hotel Bookings & Accommodation', 'link' => 'services#hotels'],
                     ['label' => 'Tour Packages', 'link' => 'tours'],
                     ['label' => 'Safaris', 'link' => 'safaris'],
+                    ['label' => 'Hotel Bookings & Accommodation', 'link' => 'services#hotels'],
                     ['label' => 'Airport Transfers', 'link' => 'services#airport-transfers'],
                 ],
+            ],
+            'testimonials' => [
+                'eyebrow' => 'What our clients say',
+                'title' => 'Client testimonials',
+                'intro' => 'Travellers, students and interns share their experience of planning with Aventra.',
+                'invite_text' => 'Travelled, studied or interned abroad with Aventra? We would love to hear how it went and share your story with future clients.',
+                'invite_button' => 'Share Your Experience',
+                'items' => self::SAMPLE_TESTIMONIALS,
             ],
             'banner' => [
                 'eyebrow' => 'Uganda and beyond',

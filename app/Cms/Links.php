@@ -32,6 +32,7 @@ class Links
             'study-abroad#ielts' => 'Study Abroad → IELTS',
             'study-abroad#work-programmes' => 'Study Abroad → Internships Abroad',
             'study-abroad#hospitality' => 'Study Abroad → Hospitality Internships',
+            'internships' => 'Paid Hospitality Internships page',
             'about' => 'About Us page',
             'faqs' => 'FAQs page',
             'contact' => 'Contact page',

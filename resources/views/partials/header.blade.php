@@ -2,7 +2,10 @@
     // The last item (Contact) is shown as the call-to-action button
     $navItems = config('navigation.main');
     $cta = array_pop($navItems);
-    $childUrl = fn (array $child): string => route($child['route']).'#'.$child['anchor'];
+    // A dropdown link goes to a section of a page (anchor) or to its own page (route parameters)
+    $childUrl = fn (array $child): string => route($child['route'], $child['params'] ?? []).(filled($child['anchor'] ?? null) ? '#'.$child['anchor'] : '');
+    // A top-level item with an anchor jumps to a section of another page, so it is never marked as the current page
+    $itemUrl = fn (array $item): string => route($item['route']).(filled($item['anchor'] ?? null) ? '#'.$item['anchor'] : '');
 @endphp
 <header id="site-header" class="site-header z-40">
     @include('partials.topbar')
@@ -14,7 +17,7 @@
         <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-6 whitespace-nowrap">
             <ul class="flex items-center gap-0.5">
                 @foreach ($navItems as $item)
-                    @php($current = request()->routeIs($item['route']))
+                    @php($current = request()->routeIs($item['route'], $item['route'].'.*') && blank($item['anchor'] ?? null))
                     @isset($item['children'])
                         <li class="has-dropdown">
                             <div class="flex items-center">
@@ -43,7 +46,7 @@
                             </div>
                         </li>
                     @else
-                        <li><a class="nav-link" href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a></li>
+                        <li><a class="nav-link" href="{{ $itemUrl($item) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a></li>
                     @endisset
                 @endforeach
             </ul>
@@ -57,7 +60,7 @@
     <nav id="mobile-nav" aria-label="Mobile navigation" class="xl:hidden border-t border-[#e3eae5] bg-white" hidden="">
         <div class="wrap grid gap-1 py-4">
             @foreach ($navItems as $item)
-                @php($current = request()->routeIs($item['route']))
+                @php($current = request()->routeIs($item['route'], $item['route'].'.*') && blank($item['anchor'] ?? null))
                 @isset($item['children'])
                     <details class="mobile-group">
                         <summary class="mobile-link" @if ($current) aria-current="page" @endif>
@@ -72,7 +75,7 @@
                         </div>
                     </details>
                 @else
-                    <a class="mobile-link" href="{{ route($item['route']) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a>
+                    <a class="mobile-link" href="{{ $itemUrl($item) }}" @if ($current) aria-current="page" @endif>{{ $item['label'] }}</a>
                 @endisset
             @endforeach
             <a class="btn nav-cta bg-sun hover:bg-gold mt-3 leading-[normal] text-ink font-bold text-[1rem]" href="{{ route($cta['route']) }}">{{ $cta['label'] }}</a>

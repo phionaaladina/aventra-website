@@ -28,7 +28,7 @@
                     <span class="intern-number" aria-hidden="true">01</span>
                     <h3 class="display mb-2 text-ink font-heading font-semibold text-[1.35rem]">{{ $internships['hospitality_title'] }}</h3>
                     <p class="body-copy mb-5 text-[0.95rem]">{{ $internships['hospitality_text'] }}</p>
-                    <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[0.95rem]" data-enquiry="general" data-interest="Hospitality Internships" href="{{ route('contact') }}">{{ $internships['hospitality_button'] }}</a>
+                    <a class="btn bg-teal leading-[normal] text-white font-normal text-[0.95rem]" href="{{ route('internships') }}">{{ $internships['hospitality_button'] }}</a>
                 </div>
             </article>
         </div>
