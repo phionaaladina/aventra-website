@@ -82,15 +82,19 @@ class EnquiryController extends Controller
     {
         $rules = [
             'full_name' => ['required', 'string', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:50', 'required_without:email'],
-            'email' => ['nullable', 'email', 'max:255', 'required_without:phone'],
+            'phone' => [$form->needsPhoneAndEmail() ? 'required' : 'nullable', 'string', 'max:50', 'required_without:email'],
+            'email' => [$form->needsPhoneAndEmail() ? 'required' : 'nullable', 'email', 'max:255', 'required_without:phone'],
             'interest' => ['nullable', 'string', 'max:255'],
             'programme_interest' => ['nullable', 'string', 'max:255'],
-            'message' => [$form === EnquiryForm::General ? 'required' : 'nullable', 'string', 'max:5000'],
+            'message' => [$form->needsMessage() ? 'required' : 'nullable', 'string', 'max:5000'],
         ];
 
         foreach (array_keys($form->fields()) as $field) {
             $rules[$field] = [in_array($field, $form->requiredFields(), true) ? 'required' : 'nullable', 'string', 'max:1000'];
+        }
+
+        if (isset($rules['date_of_birth'])) {
+            array_push($rules['date_of_birth'], 'date', 'before:today');
         }
 
         foreach (['departure' => 'return_date', 'check_in' => 'check_out'] as $start => $end) {

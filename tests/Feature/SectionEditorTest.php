@@ -26,7 +26,7 @@ class SectionEditorTest extends TestCase
     {
         $response = $this->get(EditSection::getUrl(['page' => 'home', 'section' => 'hero']))->assertOk();
 
-        $response->assertSeeInOrder(['Home', '1. Top video banner', '2. Our Travel Services', '3. Flight enquiry', '6. Gorilla trekking feature', '9. Closing banner', 'Google search settings']);
+        $response->assertSeeInOrder(['Home', '1. Top video banner', '2. Our Travel Services', '3. Flight enquiry', '6. Gorilla trekking feature', '9. Client testimonials', '10. Closing banner', 'Google search settings']);
         $response->assertSeeInOrder(['About Us', '1. Top banner', '6. Closing box']);
         $response->assertSee(['Site-wide settings', 'Contact details', 'Airline logos']);
     }
@@ -56,6 +56,51 @@ class SectionEditorTest extends TestCase
         $this->assertSame('Kept value title', $page->section('values')['title']);
 
         $this->get(route('about'))->assertSee('Our Process')->assertSee('Kept value title');
+    }
+
+    public function test_saving_the_internship_programmes_keeps_every_programme_page_working(): void
+    {
+        Livewire::test(EditSection::class, ['page' => 'internships', 'section' => 'programmes'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertNotNull(Page::query()->where('slug', 'internships')->value('content'));
+
+        $this->get(route('internships.show', 'france'))
+            ->assertOk()
+            ->assertSee(['Approximately US$810', 'Kitchen / Culinary', 'Submit Application']);
+        $this->get(route('internships.show', 'other-seasonal-opportunities'))
+            ->assertOk()
+            ->assertSee('Submit Enquiry');
+    }
+
+    public function test_internships_intro_can_be_edited_from_the_admin(): void
+    {
+        Livewire::test(EditSection::class, ['page' => 'internships', 'section' => 'intro'])
+            ->fillForm(['content.intro.title' => 'Work abroad this year'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('internships'))->assertSee('Work abroad this year');
+    }
+
+    public function test_testimonials_added_in_the_admin_show_on_the_home_page(): void
+    {
+        Livewire::test(EditSection::class, ['page' => 'home', 'section' => 'testimonials'])
+            ->fillForm(['content.testimonials.items' => [
+                ['quote' => 'They planned our Zanzibar honeymoon perfectly.', 'name' => 'Grace A.', 'detail' => 'Tour package · Zanzibar', 'visible' => true],
+                ['quote' => 'Kept in the dashboard only.', 'name' => 'Hidden Client', 'detail' => '', 'visible' => false],
+            ]])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('home'))
+            ->assertSee('id="testimonials"', false)
+            ->assertSee(['They planned our Zanzibar honeymoon perfectly.', 'Grace A.'])
+            ->assertDontSee('Hidden Client');
+
+        $saved = Page::query()->where('slug', 'home')->first()->section('testimonials')['items'];
+        $this->assertFalse(collect($saved)->firstWhere('name', 'Hidden Client')['visible']);
     }
 
     public function test_section_cannot_be_saved_with_a_required_field_empty(): void

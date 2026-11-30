@@ -87,7 +87,12 @@
                                 @endforeach
                             </ul>
                         @endif
-                        <p class="body-copy flex-1 text-[1rem]">{{ $scholarships["{$key}_text"] }}</p>
+                        {{-- An empty line in the text starts a new paragraph --}}
+                        <div class="flex-1">
+                            @foreach (preg_split('/\R\s*\R/',trim((string) $scholarships["{$key}_text"])) as $paragraph)
+                                <p class="body-copy mb-3 text-[1rem]">{{ $paragraph }}</p>
+                            @endforeach
+                        </div>
                         <a class="btn enquiry-link self-start bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="study" data-interest="{{ $card['interest'] }}" data-destination="{{ $card['destination'] }}" href="{{ route('contact') }}">{{ $scholarships["{$key}_button"] }}</a>
                     </div>
                 </article>

@@ -25,7 +25,7 @@ class EnquiriesByForm extends ChartWidget
      *
      * @var list<string>
      */
-    private const COLOURS = ['#168f98', '#efc33a', '#086365', '#e07a5f', '#81b29a', '#6c8ead', '#b5838d', '#9aa5a8'];
+    private const COLOURS = ['#168f98', '#efc33a', '#086365', '#e07a5f', '#81b29a', '#6c8ead', '#b5838d', '#9aa5a8', '#c08a3e', '#5e548e'];
 
     protected function getData(): array
     {

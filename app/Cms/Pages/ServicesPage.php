@@ -111,20 +111,14 @@ class ServicesPage extends PageBlueprint
                         'button' => 'Enquire About Visa Assistance', 'action' => 'enquiry', 'enquiry' => 'visa', 'interest' => 'Visa Application Assistance',
                     ],
                     [
-                        'anchor' => 'hotels', 'title' => 'Hotel Bookings & Accommodation',
-                        'image' => 'images/hosp3.jpeg', 'alt' => 'Hotel twin room with warm wood panelling, framed leaf prints and blue accents',
-                        'slideshow' => [
-                            ['image' => 'images/hosp4-web.jpeg', 'alt' => 'Hotel bedroom with a king bed and a window overlooking the city at dusk'],
-                            ['image' => 'images/hosp1.jpeg', 'alt' => 'Calm twin bedroom with sage-green headboards and soft ambient lighting'],
-                            ['image' => 'images/hosp2.jpeg', 'alt' => 'Elegant hotel room with two beds, crisp white linen and soft wall lighting'],
-                        ],
-                        'text' => 'We arrange hotel bookings and accommodation for individuals, families, groups and corporate travellers, offering a range of options from affordable stays to premium hotels. Whether travelling locally or internationally, we help you find accommodation that suits your preferences, needs and budget.',
-                        'button' => 'Enquire About Accommodation', 'action' => 'enquiry', 'enquiry' => 'hotel', 'interest' => 'Hotel Bookings & Accommodation',
-                    ],
-                    [
                         'anchor' => 'tour-packages', 'title' => 'Tour Packages',
-                        'image' => 'images/zanzibar-coast-with-turquoise-water-white-sand-and.jpg', 'alt' => 'Zanzibar coast with turquoise water and white sand',
-                        'inset' => 'images/dubai-skyline-illuminated-at-night.jpg', 'inset_alt' => 'Dubai skyline illuminated at night',
+                        'image' => 'images/tour1.jpg', 'alt' => 'Colourful hot-air balloons rising over the valleys of Cappadocia at sunrise',
+                        'slideshow' => [
+                            ['image' => 'images/tour2.jpg', 'alt' => 'White houses and blue domes on the cliffs of Santorini at sunset'],
+                            ['image' => 'images/tour3.jpg', 'alt' => 'Overwater bungalows above a turquoise lagoon and coral reef'],
+                            ['image' => 'images/tour4.jpg', 'alt' => 'Burj Khalifa and the Dubai skyline reflected in a fountain lake'],
+                            ['image' => 'images/tour5.jpg', 'alt' => 'Couple by the River Seine with the Eiffel Tower in Paris behind them'],
+                        ],
                         'text' => 'Discover a variety of affordable local and international tour packages, including holidays, honeymoons, sightseeing tours, pilgrimages and cultural experiences. From destination selection and travel arrangements to accommodation and activities, each package is designed to make exploring new places easier and more enjoyable. Whether travelling individually, as a couple, with family or in a group, there are experiences to suit different interests and travel preferences.',
                         'button' => 'Explore Tour Packages', 'action' => 'link', 'link' => 'tours',
                     ],
@@ -134,6 +128,17 @@ class ServicesPage extends PageBlueprint
                         'inset' => 'images/lion.jpg', 'inset_alt' => 'Lion resting on the grass beside its cub',
                         'text' => 'Experience wildlife safaris across East Africa, including Uganda, Kenya, Tanzania, Rwanda and other destinations across Africa. Our safari trips feature guided game drives through national parks and game reserves, opportunities to see elephants, lions, giraffes and other wildlife, as well as activities such as gorilla trekking and chimpanzee tracking. Packages also include accommodation, park visits and other safari activities.',
                         'button' => 'Explore Wildlife Safaris', 'action' => 'link', 'link' => 'safaris',
+                    ],
+                    [
+                        'anchor' => 'hotels', 'title' => 'Hotel Bookings & Accommodation',
+                        'image' => 'images/hosp3.jpeg', 'alt' => 'Hotel twin room with warm wood panelling, framed leaf prints and blue accents',
+                        'slideshow' => [
+                            ['image' => 'images/hosp4-web.jpeg', 'alt' => 'Hotel bedroom with a king bed and a window overlooking the city at dusk'],
+                            ['image' => 'images/hosp1.jpeg', 'alt' => 'Calm twin bedroom with sage-green headboards and soft ambient lighting'],
+                            ['image' => 'images/hosp2.jpeg', 'alt' => 'Elegant hotel room with two beds, crisp white linen and soft wall lighting'],
+                        ],
+                        'text' => 'We arrange hotel bookings and accommodation for individuals, families, groups and corporate travellers, offering a range of options from affordable stays to premium hotels. Whether travelling locally or internationally, we help you find accommodation that suits your preferences, needs and budget.',
+                        'button' => 'Enquire About Accommodation', 'action' => 'enquiry', 'enquiry' => 'hotel', 'interest' => 'Hotel Bookings & Accommodation',
                     ],
                     [
                         'anchor' => 'airport-transfers', 'title' => 'Airport Transfers',

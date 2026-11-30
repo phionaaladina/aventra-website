@@ -23,7 +23,8 @@ class PageContentTest extends TestCase
             'services' => ['services', 'Visa Application Assistance'],
             'tours' => ['tours', 'Holiday Packages'],
             'safaris' => ['safaris', 'Regional Safaris'],
-            'study abroad' => ['study-abroad', 'China Scholarship Opportunities'],
+            'study abroad' => ['study-abroad', 'China Fully Funded Scholarships'],
+            'paid hospitality internships' => ['internships', 'Choose your internship programme'],
             'study abroad uk scholarships' => ['study-abroad', 'UK Partial Scholarships'],
             'faqs' => ['faqs', 'Is visa approval guaranteed?'],
             'contact' => ['contact', 'Send a general message'],
@@ -36,6 +37,33 @@ class PageContentTest extends TestCase
         $this->get(route($routeName))
             ->assertOk()
             ->assertSee($expectedText);
+    }
+
+    public function test_example_testimonials_start_hidden_so_the_invitation_shows(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('id="testimonials"', false)
+            ->assertSee('Share Your Experience')
+            ->assertDontSee('Brenda K.');
+    }
+
+    public function test_only_testimonials_switched_on_appear_on_the_website(): void
+    {
+        Page::factory()->slug('home')->create([
+            'content' => [
+                'testimonials' => ['items' => [
+                    ['quote' => 'Our visa was sorted quickly and clearly.', 'name' => 'Sarah N.', 'detail' => 'Visa assistance · Canada', 'visible' => true],
+                    ['quote' => 'Hidden for now.', 'name' => 'Peter O.', 'detail' => 'Tour package', 'visible' => false],
+                ]],
+            ],
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSeeInOrder(['Our visa was sorted quickly and clearly.', 'Sarah N.', 'Visa assistance · Canada'])
+            ->assertDontSee('Peter O.')
+            ->assertDontSee('Share Your Experience');
     }
 
     public function test_saved_section_content_replaces_the_starting_content(): void

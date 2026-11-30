@@ -6,6 +6,7 @@ use App\Cms\Pages\AboutPage;
 use App\Cms\Pages\ContactPage;
 use App\Cms\Pages\FaqsPage;
 use App\Cms\Pages\HomePage;
+use App\Cms\Pages\InternshipsPage;
 use App\Cms\Pages\SafarisPage;
 use App\Cms\Pages\ServicesPage;
 use App\Cms\Pages\SiteSettings;
@@ -28,6 +29,7 @@ class Blueprints
         ToursPage::class,
         SafarisPage::class,
         StudyAbroadPage::class,
+        InternshipsPage::class,
         FaqsPage::class,
         ContactPage::class,
         SiteSettings::class,

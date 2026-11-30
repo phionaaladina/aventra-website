@@ -635,7 +635,8 @@ const DATE_PAIRS = [
 const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 document.querySelectorAll('.enquiry-form').forEach((form) => {
-    form.querySelectorAll('input[type="date"]').forEach((input) => (input.min = today));
+    // Date of birth (data-past-dates) is the one date that must be in the past
+    form.querySelectorAll('input[type="date"]:not([data-past-dates])').forEach((input) => (input.min = today));
     form.addEventListener('change', (event) => {
         syncConditionalFields(form);
         DATE_PAIRS.forEach(([start, end]) => {

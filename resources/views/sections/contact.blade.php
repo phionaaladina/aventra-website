@@ -6,7 +6,7 @@
 <section id="contact" class="contact-hero section-pad">
     <img class="contact-hero-img" loading="eager" alt="" src="{{ asset($section['image']) }}">
     <div class="wrap contact-hero-inner grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-14 items-start">
-        <div class="lg:pt-6">
+        <div class="contact-hero-text">
             <p class="eyebrow mb-3">{{ $section['eyebrow'] }}</p>
             <h1 class="display mb-4 text-ink font-heading font-semibold text-[2rem] md:text-[2.5rem]">{{ $section['title'] }}</h1>
             @if (filled($section['intro']))

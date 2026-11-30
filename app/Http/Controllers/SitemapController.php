@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Cms\Blueprints;
+use App\Cms\Internships;
 use App\Cms\PageBlueprint;
 use App\Models\Page;
 use Illuminate\Http\Response;
@@ -24,6 +25,13 @@ class SitemapController extends Controller
                 'priority' => $blueprint->slug() === 'home' ? '1.0' : '0.8',
             ])
             ->values();
+
+        // Each Paid Hospitality Internship programme has its own page
+        $pages = $pages->concat(Internships::programmes()->map(fn (array $programme): array => [
+            'url' => route('internships.show', $programme['slug']),
+            'lastModified' => $lastChanged->get('internships')?->toAtomString(),
+            'priority' => '0.7',
+        ]));
 
         return response()
             ->view('sitemap', ['pages' => $pages])
