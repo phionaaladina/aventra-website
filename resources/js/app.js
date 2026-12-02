@@ -68,7 +68,24 @@ onProgress();
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Home hero slideshow: the slides change on their own every 3.5 seconds for everyone (reduced-motion visitors get
+// Playback speed of a video, as set in the admin ("Adjust … speed" → data-speed). 1 = normal speed, as on the live site.
+const videoSpeed = (video) => {
+    const speed = Number(video?.dataset.speed);
+    return Number.isFinite(speed) && speed > 0 ? speed : 1;
+};
+const applySpeed = (video) => {
+    video.defaultPlaybackRate = videoSpeed(video);
+    video.playbackRate = videoSpeed(video);
+};
+document.querySelectorAll('video[data-speed]').forEach(applySpeed);
+
+// Photos zoomed in the admin ("Adjust position and zoom") are clipped to their own rounded corners (see [data-framed] in app.css)
+document.querySelectorAll('[data-framed]').forEach((element) => {
+    element.style.setProperty('--frame-radius', getComputedStyle(element).borderTopLeftRadius);
+});
+
+// Home hero slideshow: the slides change on their own every few seconds (Home → Top video banner → "Seconds each headline
+// stays on screen", 3.5 by default) for everyone (reduced-motion visitors get
 // a plain fade, see app.css). The arrows at the banner's edges step through them and the timer carries on from
 // there. Only keyboard focus on the headline buttons pauses it, so keyboard users can reach a button.
 document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
@@ -87,10 +104,17 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         slider.dispatchEvent(new CustomEvent('hero:slide', { detail: { index: current, count: slides.length } }));
     };
 
+    // How long each headline stays, in milliseconds (set in the admin)
+    const seconds = Number(slider.dataset.slideSeconds);
+    const holdMs = (Number.isFinite(seconds) && seconds > 0 ? seconds : 3.5) * 1000;
+
     let timer = null;
     const start = () => {
-        clearInterval(timer);
-        timer = setInterval(() => show(current + 1), 3500);
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            show(current + 1);
+            start();
+        }, holdMs);
     };
 
     const step = (by) => {
@@ -99,7 +123,7 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     };
     section.querySelector('[data-hero-prev]')?.addEventListener('click', () => step(-1));
     section.querySelector('[data-hero-next]')?.addEventListener('click', () => step(1));
-    slider.addEventListener('focusin', (event) => event.target.matches(':focus-visible') && clearInterval(timer));
+    slider.addEventListener('focusin', (event) => event.target.matches(':focus-visible') && clearTimeout(timer));
     slider.addEventListener('focusout', start);
     start();
 });
@@ -114,6 +138,7 @@ document.querySelectorAll('[data-hero-video]').forEach((video) => {
     }
     const slideCount = slider.querySelectorAll('.hero-slide').length;
     let segmentIndex = 0;
+    applySpeed(video);
 
     const segmentBounds = () => {
         const length = video.duration / slideCount;
@@ -195,6 +220,7 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         }
 
         fetchClip(clip);
+        applySpeed(clip);
         clip.currentTime = 0;
         // The previous picture stays until this clip is really playing, so the banner never shows a frozen frame
         clip.play()
@@ -239,9 +265,9 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     showPhotoFor(0);
 });
 
-// Image swap: [data-img-swap] holds a photo with one or more photos (.img-swap-alt) stacked on it. Hovering moves
-// to the next photo, and while on screen they also move on every 4.5 seconds (paused during hover), looping back
-// to the first. It is only a fade, so it runs for everyone.
+// Image swap: [data-img-swap] holds a photo with one or more photos (.img-swap-alt) stacked on it. While on screen they
+// play as a slideshow on their own, moving on every 3.5 seconds and looping back to the first (no hover needed).
+// It is only a fade, so it runs for everyone.
 document.querySelectorAll('[data-img-swap]').forEach((holder) => {
     const alternates = [...holder.querySelectorAll('.img-swap-alt')];
     const first = holder.querySelector('img:not(.img-swap-alt):not(.spotlight-inset)') ?? holder.querySelector('video');
@@ -260,14 +286,9 @@ document.querySelectorAll('[data-img-swap]').forEach((holder) => {
     let isOnScreen = false;
     const start = () => {
         clearInterval(timer);
-        if (isOnScreen) timer = setInterval(swap, 4500);
+        if (isOnScreen) timer = setInterval(swap, 3500);
     };
 
-    holder.addEventListener('mouseenter', () => {
-        clearInterval(timer);
-        swap();
-    });
-    holder.addEventListener('mouseleave', start);
     new IntersectionObserver(([entry]) => {
         isOnScreen = entry.isIntersecting;
         isOnScreen ? start() : clearInterval(timer);
@@ -681,15 +702,6 @@ document.querySelectorAll('.enquiry-modal').forEach((dialog) => {
     dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
     // Clicking the dimmed backdrop closes the pop-up
     dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
-});
-
-// Flight card in the home banner: it shows as soon as the page opens, on every visit and every reload.
-// The × hides it until the next page load.
-document.querySelectorAll('[data-hero-flight]').forEach((heroFlight) => {
-    heroFlight.querySelector('[data-hero-flight-close]').addEventListener('click', () => {
-        heroFlight.classList.add('is-leaving');
-        window.setTimeout(() => (heroFlight.hidden = true), 400);
-    });
 });
 
 // Enquiry forms

@@ -24,8 +24,8 @@
             </div>
 
             <div class="spotlight-collage is-mirrored order-1 lg:order-2">
-                <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $study['alt'] }}" src="{{ asset($study['image']) }}">
-                <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $study['inset_alt'] }}" src="{{ asset($study['inset']) }}">
+                <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $study['alt'] }}" src="{{ asset($study['image']) }}"{{ \App\Cms\Media::style($study, 'image') }}>
+                <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $study['inset_alt'] }}" src="{{ asset($study['inset']) }}"{{ \App\Cms\Media::style($study, 'inset') }}>
                 @if (filled($study['badge_title']))
                     <p class="spotlight-badge">
                         <span class="spotlight-badge-icon">
@@ -67,7 +67,7 @@
             @foreach ($scholarshipCards as $key => $card)
                 <article id="{{ $card['anchor'] }}" class="scholar-card">
                     <div class="scholar-media">
-                        <img loading="lazy" alt="{{ $scholarships["{$key}_alt"] }}" src="{{ asset($scholarships["{$key}_image"]) }}">
+                        <img loading="lazy" alt="{{ $scholarships["{$key}_alt"] }}" src="{{ asset($scholarships["{$key}_image"]) }}"{{ \App\Cms\Media::style($scholarships, "{$key}_image") }}>
                         @if (filled($scholarships["{$key}_badge"] ?? null))
                             <span class="scholar-badge"><span class="scholar-badge-dot" aria-hidden="true"></span>{{ $scholarships["{$key}_badge"] }}</span>
                         @endif
@@ -104,7 +104,7 @@
 
         <article id="ielts" class="ielts-panel mt-12">
             <div class="ielts-media">
-                <img loading="lazy" alt="{{ $scholarships['ielts_alt'] }}" src="{{ asset($scholarships['ielts_image']) }}">
+                <img loading="lazy" alt="{{ $scholarships['ielts_alt'] }}" src="{{ asset($scholarships['ielts_image']) }}"{{ \App\Cms\Media::style($scholarships, 'ielts_image') }}>
                 @if (filled($scholarships['ielts_badge']))
                     <span class="feature-badge">{{ $scholarships['ielts_badge'] }}</span>
                 @endif

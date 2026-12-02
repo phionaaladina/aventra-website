@@ -5,7 +5,9 @@
 <section id="safaris" class="section-pad">
     <div class="wrap">
         <div class="max-w-3xl mb-6">
-            <p class="eyebrow mb-3">{{ $local['eyebrow'] }}</p>
+            @if (filled($local['eyebrow'] ?? null))
+                <p class="eyebrow mb-3">{{ $local['eyebrow'] }}</p>
+            @endif
             <h2 class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $local['title'] }}</h2>
             @if (filled($local['intro']))
                 <p class="body-copy text-[1.0625rem]">{{ $local['intro'] }}</p>
@@ -16,7 +18,7 @@
             <x-package-row
                 :number="str_pad($loop->iteration, 2, '0', STR_PAD_LEFT)"
                 :title="$safari['name']" :text="$safari['text'] ?? ''" :location="$safari['location'] ?? ''"
-                :image="$safari['image']" :position="$safari['position'] ?? null" :alt="$safari['alt'] ?? ''" :inset="filled($safari['inset'] ?? null) ? $safari['inset'] : null" :inset-alt="$safari['inset_alt'] ?? ''"
+                :image="$safari['image']" :frame="\App\Cms\Media::style($safari, 'image', 'position')" :inset-frame="\App\Cms\Media::style($safari, 'inset')" :alt="$safari['alt'] ?? ''" :inset="filled($safari['inset'] ?? null) ? $safari['inset'] : null" :inset-alt="$safari['inset_alt'] ?? ''"
                 kind="Wildlife safari" interest="Safaris" :button="$local['button']"
                 :flip="$loop->even" />
         @endforeach
@@ -35,7 +37,7 @@
         </div>
         <div class="grid md:grid-cols-2 gap-6">
             @foreach ($page->items('regional', 'items') as $safari)
-                <x-destination-card :name="$safari['name']" :subtitle="$safari['subtitle'] ?? null" :text="$safari['text'] ?? ''" :image="$safari['image']" :alt="$safari['alt'] ?? ''" kind="Wildlife safari" interest="Safaris" :button="$safari['button']" />
+                <x-destination-card :name="$safari['name']" :subtitle="$safari['subtitle'] ?? null" :text="$safari['text'] ?? ''" :image="$safari['image']" :frame="\App\Cms\Media::style($safari, 'image')" :alt="$safari['alt'] ?? ''" kind="Wildlife safari" interest="Safaris" :button="$safari['button']" />
             @endforeach
         </div>
 

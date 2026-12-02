@@ -11,6 +11,6 @@
         </div>
     </div>
     <div class="cta-split-media">
-        <img class="cta-split-img object-[55%_32%]" src="{{ asset($banner['image']) }}" alt="{{ $banner['alt'] }}" loading="lazy" decoding="async" width="1067" height="1600">
+        <img class="cta-split-img object-[55%_32%]" src="{{ asset($banner['image']) }}"{{ \App\Cms\Media::style($banner, 'image') }} alt="{{ $banner['alt'] }}" loading="lazy" decoding="async" width="1067" height="1600">
     </div>
 </section>

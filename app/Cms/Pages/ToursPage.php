@@ -81,7 +81,7 @@ class ToursPage extends PageBlueprint
                 'position' => 'center 52%',
             ],
             'holidays' => [
-                'eyebrow' => 'See more of the world',
+                'eyebrow' => '',
                 'title' => 'Holiday Packages',
                 'intro' => 'These destinations are examples, not a complete list. Select a destination and your travel dates to enquire about availability and pricing, or ask about a tailored journey anywhere in the world. Costs depend on your dates, number of travellers and requested itinerary.',
                 'items' => [

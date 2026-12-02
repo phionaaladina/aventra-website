@@ -48,9 +48,9 @@ class SafarisPage extends PageBlueprint
                     Fields::text('name', 'Park or reserve', required: true),
                     Fields::text('location', 'Location', 'E.g. "Western Uganda".'),
                     Fields::paragraph('text', 'Short description', rows: 2),
-                    Fields::photo('image', 'alt', 'Main photo'),
-                    Fields::photo('inset', 'inset_alt', 'Small round photo (optional)', required: false),
                     Fields::focus(),
+                    Fields::photo('image', 'alt', 'Main photo', legacyPosition: 'position'),
+                    Fields::photo('inset', 'inset_alt', 'Small round photo (optional)', required: false),
                 ], 'name'),
             ]),
             $this->section('regional', '3. Regional safaris', 'The dark cards for safaris outside Uganda, and the availability notes.', [
@@ -79,7 +79,7 @@ class SafarisPage extends PageBlueprint
                 'position' => '60% 35%',
             ],
             'local' => [
-                'eyebrow' => 'Into the wild',
+                'eyebrow' => '',
                 'title' => 'Local Safaris · Uganda',
                 'intro' => 'Wildlife journeys through parks, reserves and forests in Uganda and beyond. Availability and pricing vary with the destination, season, number of travellers, accommodation and requested itinerary. Send us your preferred dates to check availability and receive a quotation.',
                 'button' => 'Enquire About This Safari',

@@ -14,7 +14,7 @@
                         <blockquote class="testimonial-quote">{{ $item['quote'] }}</blockquote>
                         <figcaption class="testimonial-person">
                             @if (filled($item['photo'] ?? null))
-                                <img class="testimonial-photo" loading="lazy" alt="{{ $item['photo_alt'] ?? '' }}" src="{{ asset($item['photo']) }}">
+                                <img class="testimonial-photo" loading="lazy" alt="{{ $item['photo_alt'] ?? '' }}" src="{{ asset($item['photo']) }}"{{ \App\Cms\Media::style($item, 'photo') }}>
                             @else
                                 <span class="testimonial-initial" aria-hidden="true">{{ mb_strtoupper(mb_substr(trim($item['name']), 0, 1)) }}</span>
                             @endif

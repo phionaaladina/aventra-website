@@ -4,7 +4,7 @@
     $contact = $site->section('contact');
 @endphp
 <section id="contact" class="contact-hero section-pad">
-    <img class="contact-hero-img" loading="eager" alt="" src="{{ asset($section['image']) }}">
+    <img class="contact-hero-img" loading="eager" alt="" src="{{ asset($section['image']) }}"{{ \App\Cms\Media::style($section, 'image') }}>
     <div class="wrap contact-hero-inner grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-14 items-start">
         <div class="contact-hero-text">
             <p class="eyebrow mb-3">{{ $section['eyebrow'] }}</p>

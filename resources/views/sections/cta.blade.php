@@ -24,12 +24,12 @@
             'cta-band-cover' => $isCover,
         ])>
             @if ($isCover)
-                <img class="cta-band-cover-img" loading="lazy" alt="" src="{{ asset($cta['image']) }}" @if (filled($cta['position'] ?? null)) style="object-position: {{ $cta['position'] }}" @endif>
+                <img class="cta-band-cover-img" loading="lazy" alt="" src="{{ asset($cta['image']) }}"{{ \App\Cms\Media::style($cta, 'image', 'position') }}>
                 @if (filled($cta['credit'] ?? null))
                     <small class="cta-band-credit">{{ $cta['credit'] }}</small>
                 @endif
             @elseif ($isLightCard)
-                <img class="cta-band-img" loading="lazy" alt="" src="{{ asset($cta['image']) }}">
+                <img class="cta-band-img" loading="lazy" alt="" src="{{ asset($cta['image']) }}"{{ \App\Cms\Media::style($cta, 'image', 'position') }}>
             @endif
             <div class="cta-band-text">
                 <h2 @class(['display mb-3 leading-[normal] font-heading font-semibold text-[1.6875rem]', 'text-white' => ! $isLightCard, 'text-ink' => $isLightCard, 'md:text-[2rem]' => $isCover])>{{ $cta['title'] }}</h2>

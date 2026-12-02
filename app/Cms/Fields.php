@@ -6,10 +6,16 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Slider;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\ViewField;
 use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
  * Plain-language form fields shared by every page blueprint.
@@ -80,42 +86,120 @@ class Fields
     /**
      * A photo with its description, side by side.
      */
-    public static function photo(string $image, string $alt, string $label, bool $required = true): Fieldset
+    public static function photo(string $image, string $alt, string $label, bool $required = true, ?string $legacyPosition = null): Fieldset
     {
         return Fieldset::make($label)
             ->schema([
                 self::image($image, 'Photo', required: $required),
                 self::alt($alt),
+                self::adjust($image, $legacyPosition),
             ])
             ->columns(1)
             ->columnSpan(1);
     }
 
     /**
-     * Which part of a cropped photo stays in view.
+     * An older "focus point" setting (e.g. "center 8%"). It is kept, hidden, so photos placed with it stay placed;
+     * the "Adjust" sliders (see adjust()) start from it and take over once used.
      */
-    public static function focus(string $name = 'position', string $label = 'Photo focus point'): Select
+    public static function focus(string $name = 'position'): Hidden
     {
-        return Select::make($name)
+        return Hidden::make($name);
+    }
+
+    /**
+     * Sliders to move a photo or video inside its frame, zoom in, and (for videos) set the playback speed,
+     * with a live preview. Stored beside the file as "{key}_x", "{key}_y", "{key}_zoom" and "{key}_speed"
+     * (read on the site by App\Cms\Media). Switching "Adjust" off puts the photo back to how it comes.
+     */
+    public static function adjust(string $key, ?string $legacyPosition = null, bool $video = false): Group
+    {
+        $toggle = "{$key}_adjust";
+        $isOn = fn (Get $get): bool => (bool) $get($toggle);
+        // Set while the form loads (not saved): whether this adjustment was saved switched on, as opposed to switched on
+        // just now because of an older focus point setting
+        $savedOn = "{$key}_saved_on";
+        // A slider with no saved value starts at its default, or for the focus point at the older "focus point" setting
+        $slider = fn (string $name, string $label, float $min, float $max, float $step, float $default, ?int $legacyAxis = null) => Slider::make($name)
             ->label($label)
-            ->helperText('If the important part of the photo is cut off, choose where it is.')
-            ->options([
-                'center' => 'Middle',
-                'center 18%' => 'Near the top',
-                'center 25%' => 'Upper middle',
-                'center 30%' => 'Slightly above middle',
-                'center 75%' => 'Lower middle',
-                '25% center' => 'Left',
-                '75% center' => 'Right',
-                '60% 30%' => 'Upper right',
-                '40% 30%' => 'Upper left',
-                '85% 40%' => 'Far right',
-                'center 52%' => 'Just below middle',
-                '50% 62%' => 'Lower centre',
-                '60% 35%' => 'Right, slightly up',
-                '60% 55%' => 'Right, slightly down',
-            ])
-            ->placeholder('Middle (default)');
+            ->range($min, $max)
+            ->step($step)
+            ->decimalPlaces($step < 1 ? 2 : 0)
+            ->default($default)
+            ->afterStateHydrated(function (Slider $component, mixed $state, Get $get) use ($default, $legacyAxis, $legacyPosition, $savedOn): void {
+                // An empty slider reads as 0, so only an adjustment that was saved switched on is kept as it is
+                if ($get($savedOn) === true && is_numeric($state) && $state >= $component->getMinValue()) {
+                    return;
+                }
+                $legacy = $legacyAxis !== null && $legacyPosition !== null ? Media::parsePosition($get($legacyPosition)) : null;
+                $component->state($legacy[$legacyAxis] ?? $default);
+            })
+            ->tooltips()
+            ->live(debounce: 250)
+            ->visible($isOn)
+            ->dehydrated($isOn)
+            ->columnSpanFull();
+
+        $fields = [
+            Toggle::make($toggle)
+                ->label($video ? 'Adjust position, zoom and speed' : 'Adjust position and zoom')
+                ->helperText('Move the '.($video ? 'video' : 'photo').' inside its frame or zoom in, so the important part shows. Switch off to show it as it comes.')
+                ->live()
+                ->afterStateHydrated(function (Toggle $component, mixed $state, Get $get, Set $set) use ($legacyPosition, $savedOn): void {
+                    $set($savedOn, $state === true);
+                    // Switched on when saved on, or when the photo was placed with the older focus point setting
+                    // (switching it off clears that older setting, see below)
+                    $component->state($state === true || ($legacyPosition !== null && filled($get($legacyPosition))));
+                })
+                ->afterStateUpdated(function (bool $state, Set $set) use ($legacyPosition): void {
+                    if (! $state && $legacyPosition !== null) {
+                        $set($legacyPosition, null);
+                    }
+                })
+                ->columnSpanFull(),
+            ViewField::make("{$key}_preview")
+                ->view('filament.fields.media-preview')
+                ->viewData(fn (Get $get): array => [
+                    'url' => self::fileUrl($get($key)),
+                    'isVideo' => $video,
+                    'css' => Media::css(Media::frame([
+                        "{$key}_x" => $get("{$key}_x") ?? 50,
+                        "{$key}_y" => $get("{$key}_y") ?? 50,
+                        "{$key}_zoom" => $get("{$key}_zoom"),
+                    ], $key)),
+                    'speed' => Media::speed(["{$key}_speed" => $get("{$key}_speed")], $key),
+                ])
+                ->visible($isOn)
+                ->dehydrated(false)
+                ->columnSpanFull(),
+            $slider("{$key}_x", 'Move left ↔ right (%)', 0, 100, 1, 50, 0),
+            $slider("{$key}_y", 'Move up ↕ down (%)', 0, 100, 1, 50, 1),
+            $slider("{$key}_zoom", 'Zoom in (%)', Media::MIN_ZOOM, Media::MAX_ZOOM, 5, Media::MIN_ZOOM),
+        ];
+
+        if ($video) {
+            $fields[] = $slider("{$key}_speed", 'Playback speed (1 = normal, lower = slower)', Media::MIN_SPEED, Media::MAX_SPEED, 0.05, 1);
+        }
+
+        return Group::make($fields)->columnSpanFull();
+    }
+
+    /**
+     * The web address of an uploaded (or just-chosen) file, for the admin preview.
+     */
+    private static function fileUrl(mixed $state): ?string
+    {
+        $file = is_array($state) ? (array_values($state)[0] ?? null) : $state;
+
+        if ($file instanceof TemporaryUploadedFile) {
+            try {
+                return $file->temporaryUrl();
+            } catch (\Throwable) {
+                return null;
+            }
+        }
+
+        return is_string($file) && $file !== '' ? asset($file) : null;
     }
 
     public static function link(string $name, string $label = 'Button goes to', bool $required = true): Select
@@ -218,6 +302,16 @@ class Fields
             self::image('image', 'Banner photo', required: true),
             self::alt(),
             self::focus(),
+            self::adjust('image', 'position'),
+            Select::make('text')
+                ->label('Text colour on the banner')
+                ->helperText('Choose dark text when the left side of the photo is light, so the title stays easy to read.')
+                ->options([
+                    'light' => 'White text (for darker photos)',
+                    'dark' => 'Dark text (for light photos)',
+                ])
+                ->default('light')
+                ->selectablePlaceholder(false),
         ];
     }
 
@@ -243,8 +337,9 @@ class Fields
                 ->live(),
             self::image('image', 'Photo')
                 ->visible(fn (Get $get): bool => $get('style') !== 'plain'),
-            self::focus()
-                ->visible(fn (Get $get): bool => $get('style') === 'cover'),
+            self::focus(),
+            self::adjust('image', 'position')
+                ->visible(fn (Get $get): bool => $get('style') !== 'plain'),
             self::text('credit', 'Photo credit', 'Only needed if the photo licence asks you to credit the photographer.')
                 ->visible(fn (Get $get): bool => $get('style') === 'cover'),
         ];
