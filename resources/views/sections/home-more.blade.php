@@ -23,8 +23,8 @@
 
         {{-- Photo collage, mirrored from the safari spotlight: round inset bottom-left, badge on the right --}}
         <div class="spotlight-collage is-mirrored order-1 lg:order-2">
-            <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $programmes['alt'] }}" src="{{ asset($programmes['image']) }}">
-            <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $programmes['inset_alt'] }}" src="{{ asset($programmes['inset']) }}">
+            <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $programmes['alt'] }}" src="{{ asset($programmes['image']) }}"{{ \App\Cms\Media::style($programmes, 'image') }}>
+            <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $programmes['inset_alt'] }}" src="{{ asset($programmes['inset']) }}"{{ \App\Cms\Media::style($programmes, 'inset') }}>
             @if (filled($programmes['badge_title']))
                 <p class="spotlight-badge">
                     <span class="spotlight-badge-icon">

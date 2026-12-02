@@ -91,6 +91,7 @@ class SiteSettings extends PageBlueprint
                     Fields::text('name', 'Animal', required: true),
                     Fields::text('place', 'Where to see them', required: true),
                     Fields::image('image', 'Photo', 'A square photo works best; it is shown in a circle.', required: true),
+                    Fields::adjust('image'),
                     Fields::alt(),
                 ], 'name'),
             ]),

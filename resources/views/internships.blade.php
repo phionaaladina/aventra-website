@@ -11,7 +11,7 @@
             <div class="internship-grid">
                 @foreach (\App\Cms\Internships::programmes() as $programme)
                     <a class="trip-tile" href="{{ route('internships.show', $programme['slug']) }}">
-                        <img class="trip-tile-img" loading="lazy" alt="{{ $programme['alt'] ?? '' }}" src="{{ asset($programme['image']) }}">
+                        <img class="trip-tile-img" loading="lazy" alt="{{ $programme['alt'] ?? '' }}" src="{{ asset($programme['image']) }}"{{ \App\Cms\Media::style($programme, 'image') }}>
                         <span class="trip-tile-tag">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         <span class="trip-tile-body">
                             <span class="trip-tile-title">{{ $programme['country'] }}</span>

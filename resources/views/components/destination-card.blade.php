@@ -1,8 +1,8 @@
 {{-- Dark destination card (tours and safaris pages): photo, large gold name, short description and an enquiry button --}}
-@props(['name', 'text', 'image', 'alt', 'kind', 'interest', 'subtitle' => null, 'button' => null])
+@props(['name', 'text', 'image', 'alt', 'kind', 'interest', 'subtitle' => null, 'button' => null, 'frame' => ''])
 <article {{ $attributes->merge(['class' => 'destination-card']) }}>
     <div class="destination-card-media">
-        <img class="destination-card-img" loading="lazy" alt="{{ $alt }}" src="{{ asset($image) }}">
+        <img class="destination-card-img" loading="lazy" alt="{{ $alt }}" src="{{ asset($image) }}"{{ $frame }}>
     </div>
     <div class="destination-card-body">
         <h3 class="destination-card-name">{{ $name }}</h3>

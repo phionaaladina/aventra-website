@@ -6,7 +6,9 @@
 <section id="packages" class="section-pad">
     <div class="wrap">
         <div id="holidays" class="max-w-3xl mb-10">
-            <p class="eyebrow mb-3">{{ $holidays['eyebrow'] }}</p>
+            @if (filled($holidays['eyebrow']))
+                <p class="eyebrow mb-3">{{ $holidays['eyebrow'] }}</p>
+            @endif
             <h2 class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $holidays['title'] }}</h2>
             @if (filled($holidays['intro']))
                 <p class="body-copy text-[1.0625rem]">{{ $holidays['intro'] }}</p>
@@ -15,7 +17,7 @@
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($page->items('holidays', 'items') as $holiday)
-                <x-destination-card :name="$holiday['name']" :text="$holiday['text'] ?? ''" :image="$holiday['image']" :alt="$holiday['alt'] ?? ''" :button="filled($holiday['button'] ?? null) ? $holiday['button'] : null" kind="Tour package" interest="Tour Packages" />
+                <x-destination-card :name="$holiday['name']" :text="$holiday['text'] ?? ''" :image="$holiday['image']" :frame="\App\Cms\Media::style($holiday, 'image')" :alt="$holiday['alt'] ?? ''" :button="filled($holiday['button'] ?? null) ? $holiday['button'] : null" kind="Tour package" interest="Tour Packages" />
             @endforeach
         </div>
 
@@ -51,7 +53,7 @@
             <x-package-row
                 :number="str_pad($loop->iteration, 2, '0', STR_PAD_LEFT)"
                 :title="$trip['name']" :text="$trip['text'] ?? ''" :location="$trip['location'] ?? ''"
-                :image="$trip['image']" :alt="$trip['alt'] ?? ''"
+                :image="$trip['image']" :frame="\App\Cms\Media::style($trip, 'image')" :alt="$trip['alt'] ?? ''"
                 kind="Tour package" interest="Tour Packages" :button="$trip['button']"
                 :flip="$loop->even" />
         @endforeach

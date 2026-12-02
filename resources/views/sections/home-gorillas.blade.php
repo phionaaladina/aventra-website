@@ -5,9 +5,9 @@
         <div class="gorilla-media">
             <div class="gorilla-video">
                 @if (filled($gorillas['video']))
-                    <x-bg-video class="gorilla-video-el" :src="$gorillas['video']" :poster="$gorillas['poster']" />
+                    <x-bg-video class="gorilla-video-el" :src="$gorillas['video']" :poster="$gorillas['poster']" :media="$gorillas" />
                 @else
-                    <img class="gorilla-video-el" loading="lazy" alt="" src="{{ asset($gorillas['poster']) }}">
+                    <img class="gorilla-video-el" loading="lazy" alt="" src="{{ asset($gorillas['poster']) }}"{{ \App\Cms\Media::style($gorillas, 'poster') }}>
                 @endif
                 @if (filled($gorillas['video_label']))
                     <span class="gorilla-video-label">
@@ -17,7 +17,7 @@
                 @endif
             </div>
             <figure class="gorilla-photo">
-                <img loading="lazy" alt="{{ $gorillas['alt'] }}" src="{{ asset($gorillas['image']) }}" width="720" height="1080">
+                <img loading="lazy" alt="{{ $gorillas['alt'] }}" src="{{ asset($gorillas['image']) }}"{{ \App\Cms\Media::style($gorillas, 'image') }} width="720" height="1080">
             </figure>
         </div>
 

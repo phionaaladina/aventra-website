@@ -114,22 +114,17 @@ class PageContentTest extends TestCase
         $this->assertStringContainsString('Aponye Complex, Ntinda · First Floor, Room 228', $footer);
     }
 
-    public function test_home_banner_has_a_flight_card_that_opens_the_flight_pop_up(): void
+    public function test_home_banner_has_no_flight_card_but_the_flight_pop_up_is_still_on_the_page(): void
     {
         $page = $this->get(route('home'))->assertOk()->getContent();
         $hero = substr($page, strpos($page, 'class="home-hero"'));
         $hero = substr($hero, 0, strpos($hero, '</section>'));
-        $card = substr($hero, strpos($hero, 'class="hero-flight'));
 
-        $this->assertStringContainsString('Air Ticket Enquiry', $card);
-        $this->assertStringContainsString('data-enquiry="flight"', $card);
+        $this->assertStringNotContainsString('hero-flight', $hero, 'The banner should not show the flight enquiry card.');
         $this->assertStringNotContainsString('<form', $hero, 'The banner should not show the flight form open.');
         $this->assertStringContainsString('id="enquiry-flight"', $page, 'The flight pop-up should be on the page.');
-        $this->assertStringContainsString('data-hero-flight-close', $card, 'The card should have a close button.');
-        $this->assertStringNotContainsString('EBB', $card, 'Flights are not only from Entebbe, so the card should not say so.');
         $this->assertDoesNotMatchRegularExpression('/name="origin"[^>]*value="[^"]+"/s', $page, 'The flight form should not pre-fill a departure airport.');
-        $this->assertStringNotContainsString('hero-flight-intro', $card, 'The card should not repeat the long explanation.');
-        $this->assertStringNotContainsString('class="flight-quote"', $page, 'The home page should use the card, not the full-width bar.');
+        $this->assertStringNotContainsString('class="flight-quote"', $page, 'The home page should not show the full-width flight bar.');
     }
 
     public function test_home_page_has_a_closed_boarding_pass_flight_card_after_the_services(): void
@@ -165,7 +160,7 @@ class PageContentTest extends TestCase
         $before = substr($page, 0, strpos($page, 'Bwindi Impenetrable National Park'));
 
         $this->assertStringContainsString('images/gorilla.jpeg', substr($before, -1500).$card);
-        $this->assertStringContainsString('object-position: center 18%', substr($before, -1500), 'The tall photo should be cropped from near the top so the mother’s head shows.');
+        $this->assertStringContainsString('object-position: 50% 18%', substr($before, -1500), 'The tall photo should be cropped from near the top so the mother’s head shows.');
     }
 
     public function test_hotel_row_shows_a_slideshow_of_all_four_hotel_photos(): void
@@ -214,7 +209,7 @@ class PageContentTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSeeInOrder([
-                'data-slide-video="0"', asset('videos/wild.mp4'),
+                'data-slide-video="0"', asset('videos/elephant.mp4'),
                 'data-slide-video="1"', asset('videos/plane.mp4'),
                 'data-slide-video="2"', asset('videos/tour.mp4'),
                 'data-slide-video="3"', asset('videos/gorillavideo.mp4'),

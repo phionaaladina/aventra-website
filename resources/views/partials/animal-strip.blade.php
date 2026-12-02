@@ -3,7 +3,7 @@
     <ul class="animal-list">
         @foreach ($site->items('animals', 'items') as $animal)
             <li class="animal-item">
-                <img class="animal-photo" loading="lazy" alt="{{ $animal['alt'] ?? '' }}" src="{{ asset($animal['image']) }}">
+                <img class="animal-photo" loading="lazy" alt="{{ $animal['alt'] ?? '' }}" src="{{ asset($animal['image']) }}"{{ \App\Cms\Media::style($animal, 'image') }}>
                 <span>
                     <strong class="animal-name">{{ $animal['name'] }}</strong>
                     <span class="animal-place">{{ $animal['place'] }}</span>

@@ -30,6 +30,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            // "Forgot password?" link on the sign-in page: emails a reset link to the admin's address (uses the site's mail settings)
+            ->passwordReset()
             ->brandName('Aventra')
             ->brandLogo(asset('images/logo-header-transparent.png'))
             ->brandLogoHeight('2.75rem')

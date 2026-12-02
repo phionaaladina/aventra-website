@@ -103,6 +103,71 @@ class SectionEditorTest extends TestCase
         $this->assertFalse(collect($saved)->firstWhere('name', 'Hidden Client')['visible']);
     }
 
+    public function test_a_photo_can_be_moved_and_zoomed_from_the_admin(): void
+    {
+        Livewire::test(EditSection::class, ['page' => 'home', 'section' => 'flights'])
+            ->assertSchemaStateSet(['content.flights.image_adjust' => false])
+            ->fillForm([
+                'content.flights.image_adjust' => true,
+                'content.flights.image_x' => 30,
+                'content.flights.image_y' => 70,
+                'content.flights.image_zoom' => 150,
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('home'))
+            ->assertSee('object-position: 30% 70%;', false)
+            ->assertSee('--zoom: 1.5;', false);
+
+        $flights = Page::query()->where('slug', 'home')->first()->content['flights'];
+        $this->assertEquals([true, 30, 70, 150], [$flights['image_adjust'], $flights['image_x'], $flights['image_y'], $flights['image_zoom']]);
+        $this->assertArrayNotHasKey('image_saved_on', $flights, 'The loading marker should not be saved.');
+    }
+
+    public function test_switching_the_adjustment_off_shows_the_photo_as_it_comes(): void
+    {
+        Page::factory()->slug('home')->create(['content' => ['flights' => ['image_adjust' => true, 'image_x' => 30, 'image_y' => 70, 'image_zoom' => 150]]]);
+
+        Livewire::test(EditSection::class, ['page' => 'home', 'section' => 'flights'])
+            ->assertSchemaStateSet(['content.flights.image_adjust' => true, 'content.flights.image_x' => 30.0])
+            ->fillForm(['content.flights.image_adjust' => false])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $flights = Page::query()->where('slug', 'home')->first()->section('flights');
+        $this->assertArrayNotHasKey('image_x', $flights);
+        $this->assertArrayNotHasKey('image_zoom', $flights);
+    }
+
+    public function test_video_speed_and_headline_timing_can_be_set_from_the_admin(): void
+    {
+        Livewire::test(EditSection::class, ['page' => 'home', 'section' => 'gorillas'])
+            ->fillForm(['content.gorillas.video_adjust' => true, 'content.gorillas.video_speed' => 0.75])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        Livewire::test(EditSection::class, ['page' => 'home', 'section' => 'hero'])
+            ->assertSchemaStateSet(['content.hero.slide_seconds' => 3.5])
+            ->fillForm(['content.hero.slide_seconds' => 6])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('home'))
+            ->assertSee('data-speed="0.75"', false)
+            ->assertSee('data-slide-seconds="6"', false);
+    }
+
+    public function test_an_older_focus_point_carries_over_to_the_sliders(): void
+    {
+        Livewire::test(EditSection::class, ['page' => 'home', 'section' => 'safari'])
+            ->assertSchemaStateSet([
+                'content.safari.image_adjust' => true,
+                'content.safari.image_x' => 50.0,
+                'content.safari.image_y' => 8.0,
+            ]);
+    }
+
     public function test_section_cannot_be_saved_with_a_required_field_empty(): void
     {
         Livewire::test(EditSection::class, ['page' => 'about', 'section' => 'how'])

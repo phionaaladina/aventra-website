@@ -7,7 +7,7 @@
             @foreach ($page->items('trips', 'items') as $trip)
                 @php($isSafari = ($trip['type'] ?? null) === 'safari')
                 <a @class(['trip-tile enquiry-link', 'is-feature' => $loop->first, 'is-wide' => $loop->iteration === 2]) data-enquiry="trip" data-kind="{{ $isSafari ? 'Wildlife safari' : 'Tour package' }}" data-destination="{{ $trip['name'] }}" data-interest="{{ $isSafari ? 'Safaris' : 'Tour Packages' }}" href="{{ route('contact') }}">
-                    <img class="trip-tile-img" loading="lazy" alt="{{ $trip['alt'] ?? '' }}" src="{{ asset($trip['image']) }}">
+                    <img class="trip-tile-img" loading="lazy" alt="{{ $trip['alt'] ?? '' }}" src="{{ asset($trip['image']) }}"{{ \App\Cms\Media::style($trip, 'image') }}>
                     <span class="trip-tile-tag">{{ $isSafari ? 'Safari' : 'Holiday' }}</span>
                     <span class="trip-tile-body">
                         <span class="trip-tile-title">{{ $trip['name'] }}</span>

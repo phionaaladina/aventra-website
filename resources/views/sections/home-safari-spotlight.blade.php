@@ -3,7 +3,7 @@
     <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {{-- Photo collage: large photo, round inset and a floating badge --}}
         <div class="spotlight-collage">
-            <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $safari['alt'] }}" src="{{ asset($safari['image']) }}" width="1280" height="853">
+            <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $safari['alt'] }}" src="{{ asset($safari['image']) }}" width="1280" height="853" @if (filled($safari['position'] ?? null)) style="object-position: {{ $safari['position'] }}" @endif>
             <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $safari['inset_alt'] }}" src="{{ asset($safari['inset']) }}" width="678" height="452">
             @if (filled($safari['badge_title']))
                 <p class="spotlight-badge">
@@ -16,7 +16,9 @@
         </div>
 
         <div>
-            <p class="eyebrow mb-3">{{ $safari['eyebrow'] }}</p>
+            @if (filled($safari['eyebrow'] ?? null))
+                <p class="eyebrow mb-3">{{ $safari['eyebrow'] }}</p>
+            @endif
             <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $safari['title'] }}</h2>
             <p class="body-copy mb-6 text-[1rem] max-w-lg">{{ $safari['text'] }}</p>
             <ul class="spotlight-list mb-8">

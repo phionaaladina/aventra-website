@@ -51,6 +51,7 @@ class AboutPage extends PageBlueprint
                 ...Fields::heading(),
                 Fields::paragraph('text', 'Text'),
                 Fields::image('image', 'Background photo', 'A wide photo with open sky on the right, where the text sits.', required: true),
+                Fields::adjust('image'),
                 Fields::cards('points', 'Points with icons', 'Point', [
                     Fields::text('label', 'Point', required: true),
                     Fields::icon(),

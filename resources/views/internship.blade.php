@@ -10,7 +10,7 @@
         $isSeasonal = ($programme['form'] ?? 'application') === 'seasonal';
     @endphp
     <section class="page-hero">
-        <img class="page-hero-img" loading="eager" alt="{{ $programme['alt'] ?? '' }}" src="{{ asset($programme['image']) }}">
+        <img class="page-hero-img" loading="eager" alt="{{ $programme['alt'] ?? '' }}" src="{{ asset($programme['image']) }}"{{ \App\Cms\Media::style($programme, 'image') }}>
         <div class="wrap page-hero-content">
             <div class="page-hero-panel">
                 <nav aria-label="Breadcrumb" class="page-hero-crumbs">
@@ -34,14 +34,6 @@
                 @foreach ($paragraphs as $paragraph)
                     <p class="body-copy mb-4 text-[1.0625rem]">{{ $paragraph }}</p>
                 @endforeach
-                @if (filled($programme['placements'] ?? null))
-                    <h3 class="programme-subheading">Available placements</h3>
-                    <ul class="programme-placements">
-                        @foreach (array_filter($programme['placements']) as $placement)
-                            <li>{{ $placement }}</li>
-                        @endforeach
-                    </ul>
-                @endif
                 <a class="btn mt-8 bg-teal leading-[normal] text-white font-bold text-[1rem]" href="#apply">{{ $programme['button'] ?? 'Apply Now' }}</a>
             </div>
             @if ($facts !== [])
@@ -85,7 +77,7 @@
                 <div class="internship-grid is-compact">
                     @foreach ($otherProgrammes as $other)
                         <a class="trip-tile" href="{{ route('internships.show', $other['slug']) }}">
-                            <img class="trip-tile-img" loading="lazy" alt="{{ $other['alt'] ?? '' }}" src="{{ asset($other['image']) }}">
+                            <img class="trip-tile-img" loading="lazy" alt="{{ $other['alt'] ?? '' }}" src="{{ asset($other['image']) }}"{{ \App\Cms\Media::style($other, 'image') }}>
                             <span class="trip-tile-body">
                                 <span class="trip-tile-title">{{ $other['country'] }}</span>
                                 <span class="trip-tile-text">{{ $other['summary'] ?? '' }}</span>

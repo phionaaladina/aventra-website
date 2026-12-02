@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Cms\Blueprints;
 use App\Models\Page;
+use App\Notifications\AdminPasswordReset;
+use Filament\Auth\Notifications\ResetPassword;
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
@@ -18,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // The admin "Forgot password?" email goes out straight away instead of waiting in the queue
+        $this->app->bind(ResetPassword::class, AdminPasswordReset::class);
     }
 
     /**

@@ -1,12 +1,12 @@
 {{-- Inner-page banner: breadcrumb, page title and a short tagline, from the page's "hero" section (image, alt, title, eyebrow, optional position and video) --}}
 @php($hero = $page->section('hero'))
-<section class="page-hero">
+<section @class(['page-hero', 'is-dark-text' => ($hero['text'] ?? 'light') === 'dark'])>
     @if (filled($hero['video'] ?? null))
-        <x-bg-video class="page-hero-img" :src="$hero['video']" :poster="$hero['image']" />
+        <x-bg-video class="page-hero-img" :src="$hero['video']" :poster="$hero['image']" :media="$hero" media-key="image" legacy-position="position" />
     @else
-        <img class="page-hero-img" loading="eager" alt="{{ $hero['alt'] }}" src="{{ asset($hero['image']) }}" @if (filled($hero['position'] ?? null)) style="object-position: {{ $hero['position'] }}" @endif>
+        <img class="page-hero-img" loading="eager" alt="{{ $hero['alt'] }}" src="{{ asset($hero['image']) }}"{{ \App\Cms\Media::style($hero, 'image', 'position') }}>
     @endif
-    {{-- The photo shows in full (no wash); the text sits on a solid teal panel so it stays readable on any photo --}}
+    {{-- The photo shows in full (no wash or panel); a crisp shadow on the text keeps it readable --}}
     <div class="wrap page-hero-content">
         <div class="page-hero-panel">
             <nav aria-label="Breadcrumb" class="page-hero-crumbs">

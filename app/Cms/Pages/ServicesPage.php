@@ -55,11 +55,13 @@ class ServicesPage extends PageBlueprint
                     Fields::video('video', 'Main video (optional)')
                         ->helperText('Plays in place of the main photo while this row is on screen; the main photo shows while it loads. A wide (landscape) MP4 works best, short and without sound.')
                         ->columnSpanFull(),
+                    Fields::adjust('video', video: true),
                     Fields::photo('inset', 'inset_alt', 'Small round photo (optional)', required: false),
                     Fields::photo('swap', 'swap_alt', 'Second main photo (optional, fades in and out)', required: false),
                     Fields::cards('slideshow', 'More main photos (optional slideshow)', 'Photo', [
                         Fields::image('image', 'Photo', required: true),
                         Fields::alt('alt'),
+                        Fields::adjust('image'),
                     ], titleKey: 'alt')
                         ->helperText('These fade in one after another after the main photo, every few seconds, then start again.'),
                     Fields::text('button', 'Button text', required: true),
@@ -92,6 +94,7 @@ class ServicesPage extends PageBlueprint
                 'image' => 'images/travel.jpg',
                 'alt' => 'Blue suitcase with passport and tickets beside an aircraft and world landmarks',
                 'position' => '85% 40%',
+                'text' => 'dark',
             ],
             'services' => [
                 'items' => [
