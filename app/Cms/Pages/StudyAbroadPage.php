@@ -57,9 +57,7 @@ class StudyAbroadPage extends PageBlueprint
                 ...Fields::heading(intro: true),
                 Fieldset::make('China scholarships card')
                     ->schema([
-                        Fields::text('china_country', 'Country name on the photo'),
                         Fields::text('china_title', 'Card heading', required: true),
-                        Fields::text('china_badge', 'Label on the photo'),
                         Fields::lines('china_facts', 'Key facts (shown as tags)', 'Fact'),
                         Fields::paragraph('china_text', 'Text', 'Leave an empty line between paragraphs.'),
                         Fields::text('china_button', 'Button text', 'Opens the study abroad form.', required: true),
@@ -68,9 +66,7 @@ class StudyAbroadPage extends PageBlueprint
                     ->columnSpanFull(),
                 Fieldset::make('UK partial scholarships card')
                     ->schema([
-                        Fields::text('uk_country', 'Country name on the photo'),
                         Fields::text('uk_title', 'Card heading', required: true),
-                        Fields::text('uk_badge', 'Label on the photo'),
                         Fields::lines('uk_facts', 'Key facts (shown as tags)', 'Fact'),
                         Fields::paragraph('uk_text', 'Text', 'Leave an empty line between paragraphs.'),
                         Fields::text('uk_button', 'Button text', 'Opens the study abroad form.', required: true),
@@ -82,7 +78,6 @@ class StudyAbroadPage extends PageBlueprint
                     ->schema([
                         Fields::text('ielts_eyebrow', 'Small heading'),
                         Fields::text('ielts_title', 'Heading', required: true),
-                        Fields::text('ielts_badge', 'Label on the photo'),
                         Fields::paragraph('ielts_text', 'Text'),
                         Fields::lines('ielts_skills', 'Skills (shown as tiles)', 'Skill'),
                         Fields::lines('ielts_points', 'What is included (tick-list)', 'Point'),
@@ -97,7 +92,6 @@ class StudyAbroadPage extends PageBlueprint
                 Fieldset::make('Hospitality internships')
                     ->schema([
                         Fields::text('hospitality_title', 'Heading', required: true),
-                        Fields::text('hospitality_badge', 'Label on the photo'),
                         Fields::paragraph('hospitality_text', 'Text', rows: 2),
                         Fields::text('hospitality_button', 'Button text', 'Goes to the Paid Hospitality Internships page.', required: true),
                         Fields::photo('hospitality_image', 'hospitality_alt', 'Photo'),
@@ -145,18 +139,14 @@ class StudyAbroadPage extends PageBlueprint
                 'eyebrow' => 'Scholarships and language preparation',
                 'title' => 'Scholarships & IELTS',
                 'intro' => 'Funding to help you study abroad, and the English test preparation many universities ask for.',
-                'china_country' => 'China',
                 'china_title' => 'China Fully Funded Scholarships',
-                'china_badge' => 'Open now',
-                'china_facts' => ['Ongoing Opportunities', 'No Fixed Deadline'],
+                'china_facts' => [],
                 'china_text' => "Explore ongoing scholarship opportunities at universities in China. Opportunities are available across different universities and courses, with application timelines varying by programme.\n\nContact us to find out which universities and courses are currently accepting applications, whether you qualify and how to apply.",
                 'china_button' => 'Enquire About China Scholarships',
                 'china_image' => 'images/scholarships.jpeg',
                 'china_alt' => 'Smiling graduates in caps and gowns holding their diplomas',
-                'uk_country' => 'United Kingdom',
                 'uk_title' => 'UK Partial Scholarships',
-                'uk_badge' => 'Open now',
-                'uk_facts' => ['Plenty of options', 'Covers part of tuition'],
+                'uk_facts' => [],
                 'uk_text' => 'Plenty of ongoing partial scholarships at UK universities, reducing your tuition fees. Ask us which universities and courses are open, whether you qualify and how to apply.',
                 'uk_button' => 'Enquire About UK Scholarships',
                 'uk_image' => 'images/students.jpg',
@@ -164,7 +154,6 @@ class StudyAbroadPage extends PageBlueprint
                 'scholarships_note' => 'Scholarship awards and admission are decided by each institution and are not guaranteed.',
                 'ielts_eyebrow' => 'Language preparation',
                 'ielts_title' => 'IELTS Preparation',
-                'ielts_badge' => 'Flexible online classes',
                 'ielts_text' => 'Get ready for all four parts of the IELTS test with coaching that fits around your schedule.',
                 'ielts_skills' => ['Listening', 'Reading', 'Writing', 'Speaking'],
                 'ielts_points' => ['Mock tests', 'Performance feedback', 'Test strategies', 'Time management', 'Flexible online classes', 'Test scheduling support'],
@@ -174,11 +163,10 @@ class StudyAbroadPage extends PageBlueprint
                 'ielts_alt' => 'Student preparing for an examination with books and a laptop',
             ],
             'internships' => [
-                'eyebrow' => 'Work and gain experience',
+                'eyebrow' => '',
                 'title' => 'Internships Abroad',
                 'intro' => 'Explore paid hospitality internships abroad. Every opportunity, its requirements and terms are confirmed individually before you apply.',
                 'hospitality_title' => 'Paid Hospitality Internships',
-                'hospitality_badge' => 'Hotels, restaurants & tourism',
                 'hospitality_text' => 'Paid hotel internships in France, Hong Kong and Thailand, plus other seasonal opportunities abroad. See each programme and apply online.',
                 'hospitality_button' => 'View Internship Programmes',
                 'hospitality_image' => 'images/chef1-web.jpg',

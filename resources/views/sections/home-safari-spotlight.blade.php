@@ -19,8 +19,8 @@
             @if (filled($safari['eyebrow'] ?? null))
                 <p class="eyebrow mb-3">{{ $safari['eyebrow'] }}</p>
             @endif
-            <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $safari['title'] }}</h2>
-            <p class="body-copy mb-6 text-[1rem] max-w-lg">{{ $safari['text'] }}</p>
+            <h2 class="display mb-5 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2rem]">{{ $safari['title'] }}</h2>
+            <p class="body-copy mb-6 text-body max-w-lg">{{ $safari['text'] }}</p>
             <ul class="spotlight-list mb-8">
                 @foreach ($page->items('safari', 'highlights') as $highlight)
                     <li>

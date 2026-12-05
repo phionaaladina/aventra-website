@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Static cuts of DM Sans (SIL OFL) used for body text; headings use Montserrat from Google Fonts */
+/* Static cuts of DM Sans (SIL OFL) used for body text; headings use Fraunces (below), the page banners Montserrat from Google Fonts */
 @font-face {
     font-family: 'Aventra Sans';
     src: url('../fonts/dm-sans-400.woff') format('woff');
@@ -17,6 +17,14 @@
     font-display: swap;
 }
 
+/* Fraunces SemiBold (SIL OFL): the serif titles on the home service cards */
+@font-face {
+    font-family: 'Aventra Serif';
+    src: url('../fonts/fraunces-600.woff') format('woff');
+    font-weight: 600;
+    font-display: swap;
+}
+
 @layer base {
     :root {
         --ink: #168f98;
@@ -26,6 +34,14 @@
         --brand-orange: #f9c400;
         --cream: #f8f7f2;
         --muted: #466267;
+        /* Fonts, sizes and the hero highlight colour: the admin can change these under Site-wide settings → Fonts and colours */
+        --hero-accent: #f0b545;
+        --font-heading: 'Aventra Serif', Georgia, serif;
+        --heading-weight: 600;
+        --heading-style: normal;
+        --heading-scale: 1;
+        --font-body: 'DM Sans', sans-serif;
+        --body-size: 1.15rem;
         --topbar-h: 34px;
         --header-h: calc(84px + var(--topbar-h));
     }
@@ -40,8 +56,11 @@
         margin: 0;
         color: var(--ink);
         background: var(--cream);
-        font-family: 'DM Sans', sans-serif;
+        font-family: var(--font-body);
     }
+
+    /* Only set once the admin picks a paragraph thickness or italic; until then paragraphs inherit as before */
+    p { font-weight: var(--body-weight, inherit); font-style: var(--body-style, inherit); }
 
     [hidden] {
         display: none !important;
@@ -57,9 +76,12 @@
     .site-shell { width: 100%; overflow-x: clip; padding-top: var(--header-h); }
     .wrap { width: 100%; max-width: 1240px; margin: auto; padding-inline: clamp(20px, 4vw, 48px); }
     .section-pad { padding-block: clamp(64px, 7vw, 100px); }
-    .display { font-family: Montserrat, 'DM Sans', sans-serif; letter-spacing: -0.02em; line-height: 1.2; }
+    /* Headings: Fraunces serif (as in the Canva design). The banners at the top of pages keep Montserrat for now */
+    .display { font-family: var(--font-heading); font-style: var(--heading-style); font-weight: var(--heading-weight); letter-spacing: -0.01em; line-height: 1.2; }
+    .page-hero .display { font-family: Montserrat, 'DM Sans', sans-serif; font-style: normal; font-weight: 600; letter-spacing: -0.02em; }
     .eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
-    .body-copy { line-height: 1.75; color: var(--muted); }
+    /* Paragraphs match the home service cards: DM Sans, soft grey, 1.15rem */
+    .body-copy { font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6; color: var(--muted); }
 
     .btn {
         display: inline-flex;
@@ -79,6 +101,13 @@
 
     .card { background: #fff; border: 1px solid #dce7e2; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 36px #168f9809; }
     .card-img { width: 100%; height: 210px; object-fit: cover; }
+    /* Home "Our Travel Services" cards, as designed in Canva: serif title, grey line of text, teal pill button */
+    .service-card-media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+    .service-card-media .card-img { height: 100%; }
+    .service-card-media .img-swap-alt { position: absolute; inset: 0; }
+    .service-card-title { margin-bottom: 14px; color: var(--teal); font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.45rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: -0.01em; line-height: 1.25; }
+    .service-card-text { margin-bottom: 26px; color: var(--muted); font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6; }
+    .service-card-btn { padding: 14px 30px; background: var(--teal); color: #fff; font-family: var(--font-body); font-size: 1.1rem; font-weight: 400; line-height: normal; }
     .soft-panel { background: #edf3f0; border-radius: 22px; }
     .image-frame { border-radius: 26px; overflow: hidden; }
     .image-frame img { width: 100%; height: 100%; object-fit: cover; }
@@ -92,7 +121,7 @@
     .faq details { border-bottom: 1px solid #cbdcd7; padding: 17px 0; }
     /* :where() keeps specificity low so per-question utility classes win */
     :where(.faq) summary { font-weight: 700; cursor: pointer; }
-    .faq details p { margin: 12px 0 0; line-height: 1.7; color: var(--muted); }
+    .faq details p { margin: 12px 0 0; font-size: var(--body-size); line-height: 1.6; color: var(--muted); }
 
     /* Fixed header with a constant height; only the shadow changes on scroll (see .is-scrolled in app.js) */
     .site-header { position: fixed; inset: 0 0 auto; height: var(--header-h); background: #fff; border-bottom: 1px solid #e3eae5; transition: box-shadow 0.25s, background-color 0.25s, border-color 0.25s; }
@@ -181,6 +210,8 @@
     .mobile-sublink:hover { color: var(--teal); border-color: var(--teal); }
 
     .offer-list li { border-bottom: 1px solid #d3e2dd; }
+    /* Bullet lists read at the same size as paragraphs */
+    .offer-list li, .spotlight-list li, .gorilla-list li { font-size: var(--body-size); line-height: 1.6; }
     .offer-list a { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; color: var(--ink); text-decoration: none; transition: color 0.2s, padding 0.2s; }
     .offer-list a::after { content: '→'; color: var(--teal); }
     .offer-list a:hover { color: var(--teal); padding-left: 6px; }
@@ -208,7 +239,7 @@
     .payment-tile-name { font-family: Montserrat, "Aventra Sans", sans-serif; font-size: 1.15rem; font-weight: 800; line-height: 1; }
     /* Keep "Back to top" clear of the floating WhatsApp button */
     @media (min-width: 640px) { .footer-bottom-inner { padding-right: 96px; } }
-    .footer-heading { margin-bottom: 22px; color: #fff; font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.02em; }
+    .footer-heading { margin-bottom: 22px; color: #fff; font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.1rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: 0.02em; }
     .footer-heading::after { content: none; }
     .footer-list { display: grid; gap: 14px; }
     .footer-nav-link { color: #d6eaea; font-size: 1rem; transition: color 0.2s, translate 0.2s; }
@@ -306,11 +337,11 @@
     .destination-card:hover { transform: translateY(-6px); box-shadow: 0 28px 56px #168f9833; }
     .destination-card-media { position: relative; overflow: hidden; }
     /* Like the home service cards: the photo fades softly into white at the bottom, where the name and text sit */
-    .destination-card-media::after { content: ''; position: absolute; inset: auto 0 0; height: 60%; background: linear-gradient(180deg, #fff0, #ffffffb8 60%, #fff); pointer-events: none; }
+    .destination-card-media::after { content: ''; position: absolute; inset: auto 0 0; height: 75%; background: linear-gradient(180deg, #fff0, #ffffffdd 45%, #fff 70%); pointer-events: none; }
     .destination-card-img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: center 30%; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .destination-card:hover .destination-card-img { transform: scale(1.07); }
     .destination-card-body { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; margin-top: -64px; padding: 4px 26px 26px; }
-    .destination-card-name { margin-bottom: 6px; color: var(--ink); font-family: Montserrat, sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1.15; text-transform: uppercase; }
+    .destination-card-name { margin-bottom: 6px; color: var(--ink); font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.6rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: 0.02em; line-height: 1.15; text-transform: uppercase; }
     .destination-card-subtitle { margin-bottom: 8px; color: var(--teal); font-weight: 700; }
     .destination-card-text { flex: 1; margin-bottom: 20px; color: var(--muted); line-height: 1.65; }
     .destination-card-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 11px 20px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
@@ -347,8 +378,8 @@
     .scholar-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
     .scholar-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
     .scholar-card:hover .scholar-media img { transform: scale(1.05); }
-    .scholar-country { position: absolute; left: 24px; bottom: 18px; z-index: 1; display: grid; color: #fff; font-family: Merriweather, Georgia, serif; font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.1; padding: 12px 18px; border-radius: 16px; background: var(--teal); box-shadow: 0 10px 24px #00000033; }
-    .scholar-country span { margin-bottom: 4px; color: var(--gold); font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
+    .scholar-country { position: absolute; left: 24px; bottom: 18px; z-index: 1; display: grid; color: #fff; font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(clamp(1.6rem, 2.6vw, 2.1rem) * var(--heading-scale)); font-weight: var(--heading-weight); line-height: 1.1; padding: 12px 18px; border-radius: 16px; background: var(--teal); box-shadow: 0 10px 24px #00000033; }
+    .scholar-country span { margin-bottom: 4px; color: var(--gold); font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
     .scholar-badge { position: absolute; top: 16px; right: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #ffffffeb; color: var(--ink); font-size: 0.8rem; font-weight: 700; box-shadow: 0 8px 20px #0000002e; }
     .scholar-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #22a06b; box-shadow: 0 0 0 0 #22a06b99; animation: scholar-pulse 2s ease-out infinite; }
     @keyframes scholar-pulse {
@@ -433,12 +464,12 @@
     .trip-tile-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .trip-tile:hover .trip-tile-img { transform: scale(1.08); }
     /* The photo fades into white at the bottom, where the dark text sits */
-    .trip-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #fff0 48%, #ffffffb8 70%, #fffffff0 90%); transition: opacity 0.35s; }
+    .trip-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #fff0 22%, #ffffffcc 45%, #fffffff5 62%, #fff 78%); transition: opacity 0.35s; }
     .trip-tile-tag { position: absolute; top: 16px; left: 16px; color: #fff; padding: 6px 12px; border: 1px solid #ffffff4d; border-radius: 999px; background: #ffffff26; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
     .trip-tile-body { display: flex; flex-direction: column; gap: 6px; padding: 22px; }
-    .trip-tile-title { font-family: Montserrat, sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+    .trip-tile-title { font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.25rem * var(--heading-scale)); font-weight: var(--heading-weight); line-height: 1.25; }
     .trip-tile.is-feature .trip-tile-title { font-size: clamp(1.5rem, 2.4vw, 2rem); }
-    .trip-tile-text { max-width: 420px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .trip-tile-text { max-width: 420px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
     .trip-tile-cta { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; max-height: 0; margin-top: 0; padding: 0 16px; overflow: hidden; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 0.88rem; font-weight: 700; opacity: 0; transition: max-height 0.35s, margin-top 0.35s, padding 0.35s, opacity 0.35s; }
     .trip-tile:hover .trip-tile-cta, .trip-tile:focus-visible .trip-tile-cta { max-height: 44px; margin-top: 8px; padding: 9px 16px; opacity: 1; }
     @media (hover: none) { .trip-tile-cta { max-height: 44px; margin-top: 8px; padding: 9px 16px; opacity: 1; } }
@@ -478,7 +509,7 @@
     .programme-tile-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: #d8ece9; color: var(--teal); transition: background-color 0.25s, color 0.25s; }
     .programme-tile:hover .programme-tile-icon { background: var(--teal); color: #fff; }
     .programme-tile-title { display: block; margin-bottom: 2px; color: var(--ink); font-size: 0.98rem; }
-    .programme-tile-text { display: block; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .programme-tile-text { display: block; color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
     .spotlight-list svg { flex-shrink: 0; margin-top: 2px; padding: 3px; border-radius: 50%; background: #d8ece9; color: var(--teal); box-sizing: content-box; width: 14px; height: 14px; }
     @media (max-width: 639px) {
         .spotlight-badge { left: 8px; bottom: 72px; }
@@ -504,7 +535,9 @@
     .page-hero.is-dark-text .page-hero-panel { text-shadow: 0 1px 2px #ffffffcc, 0 0 12px #ffffff99; }
     .page-hero.is-dark-text .page-hero-panel h1, .page-hero.is-dark-text .page-hero-crumbs [aria-current] { color: var(--ink); }
     .page-hero.is-dark-text .page-hero-crumbs, .page-hero.is-dark-text .page-hero-crumbs a { color: #1f3a3c; }
-    .page-hero.is-dark-text .page-hero-tagline { color: var(--brand-orange); text-shadow: 0 1px 1px #00000059; }
+    .page-hero.is-dark-text .page-hero-tagline { color: var(--brand-orange); }
+    /* The small tagline under each inner-page banner title has no shadow */
+    .page-hero-panel .page-hero-tagline { text-shadow: none; }
     .page-hero-panel .page-hero-crumbs { margin-bottom: 18px; }
     .page-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
     .page-hero-content { position: relative; z-index: 2; padding-block: 48px; }
@@ -549,24 +582,49 @@
     .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     .testimonial-card { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 28px; border: 1px solid #e2ecee; border-radius: 24px; background: #fff; box-shadow: 0 18px 40px #168f9814; }
     .testimonial-mark { color: var(--gold); }
-    .testimonial-quote { flex: 1; margin: 0; color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
+    .testimonial-quote { flex: 1; margin: 0; color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
     .testimonial-person { display: flex; align-items: center; gap: 12px; }
     .testimonial-photo, .testimonial-initial { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
     .testimonial-initial { display: inline-flex; align-items: center; justify-content: center; background: var(--teal); color: #fff; font-family: Montserrat, sans-serif; font-weight: 700; }
     .testimonial-name { display: block; color: var(--ink); font-weight: 700; }
     .testimonial-detail { display: block; color: var(--muted); font-size: 0.88rem; }
     .testimonial-invite { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 760px; margin-inline: auto; padding: clamp(28px, 4vw, 44px); border: 1px solid #e2ecee; border-radius: 26px; background: #fff; box-shadow: 0 18px 40px #168f9814; text-align: center; }
-    .testimonial-invite-text { color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+    .testimonial-invite-text { color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
 
     /* Paid Hospitality Internships: programme tiles (two per row), and each programme page's details, key facts and form */
     .internship-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 340px; gap: 18px; }
     .internship-grid.is-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 260px; }
     @media (max-width: 1023px) { .internship-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 639px) { .internship-grid, .internship-grid.is-compact { grid-template-columns: 1fr; grid-auto-rows: 270px; gap: 14px; } }
+
+    /* TRYING OUT: destination cards and photo tiles in the home service card style (photo on top, white panel below,
+       serif title, grey text, teal button) instead of text over a white fade. Delete this block to go back. */
+    .destination-card, .trip-tile { border: 1px solid #dce7e2; border-radius: 22px; box-shadow: 0 12px 36px #168f9809; }
+    .destination-card:hover, .trip-tile:hover { transform: translateY(-4px); box-shadow: 0 20px 44px #168f9818; }
+    .destination-card-media::after, .trip-tile::after { display: none; }
+    .destination-card-img { height: auto; aspect-ratio: 16 / 9; }
+    .destination-card-body { margin-top: 0; padding: 32px; }
+    .destination-card-name, .trip-tile-title { margin-bottom: 14px; color: var(--teal); font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.45rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: -0.01em; line-height: 1.25; text-transform: none; }
+    .destination-card-subtitle { margin-top: -6px; margin-bottom: 12px; }
+    .destination-card-text, .trip-tile-text { margin-bottom: 26px; color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
+    .destination-card-link, .trip-tile-cta,
+    .trip-tile:hover .trip-tile-cta, .trip-tile:focus-visible .trip-tile-cta { max-height: none; margin-top: auto; padding: 14px 30px; border: 0; background: var(--teal); color: #fff; font-size: 1.1rem; font-weight: 400; opacity: 1; }
+    .destination-card-link:hover { background: var(--teal); color: #fff; opacity: 0.88; }
+    .trip-tile { flex-direction: column; align-items: stretch; background: #fff; }
+    .trip-tile-img { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 16 / 9; flex-shrink: 0; }
+    .trip-tile-tag { z-index: 1; }
+    .trip-tile-body { flex: 1; gap: 0; padding: 32px; }
+    .trip-tile:hover .trip-tile-img { transform: none; }
+    .internship-grid, .internship-grid.is-compact, .service-grid { grid-auto-rows: auto; }
+    .trip-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; }
+    @media (max-width: 1023px) { .trip-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 639px) { .trip-mosaic { grid-template-columns: 1fr; } }
+    .trip-tile.is-feature, .trip-tile.is-wide { grid-column: auto; grid-row: auto; }
+    .trip-tile.is-feature .trip-tile-title { font-size: 1.45rem; }
     .programme-layout { display: grid; gap: 40px; align-items: start; }
     @media (min-width: 1024px) { .programme-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; } }
     .programme-facts { padding: 28px; border-radius: 24px; background: var(--teal); color: #fff; box-shadow: 0 24px 56px #168f9833; }
-    .programme-facts-title { margin-bottom: 18px; font-family: Montserrat, sans-serif; font-size: 1.2rem; font-weight: 700; }
+    .programme-facts-title { margin-bottom: 18px; font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.25rem * var(--heading-scale)); font-weight: var(--heading-weight); }
     .programme-facts dl { display: grid; gap: 0; margin: 0; }
     .programme-fact { padding-block: 14px; border-top: 1px solid #ffffff40; }
     .programme-fact:first-child { border-top: 0; padding-top: 0; }
@@ -603,7 +661,7 @@
 
     /* Photos and videos placed with the admin "Adjust" sliders (App\Cms\Media): moved via object-position, and zoomed
        in around their focus point. The zoomed picture is clipped back to its own box (and rounded corners, set by
-       app.js as --frame-radius) so it never spills over the page. */
+       app.js as --frame-radius-tl/-tr/-br/-bl) so it never spills over the page. */
     [data-framed] { transform-origin: calc(var(--fx, 50) * 1%) calc(var(--fy, 50) * 1%); }
     [data-framed][style*="--zoom"] {
         --zoom-inset: calc(1 - 1 / var(--zoom));
@@ -613,7 +671,8 @@
             calc((100 - var(--fx)) * var(--zoom-inset) * 1%)
             calc((100 - var(--fy)) * var(--zoom-inset) * 1%)
             calc(var(--fx) * var(--zoom-inset) * 1%)
-            round calc(var(--frame-radius, 0px) / var(--zoom))
+            round calc(var(--frame-radius-tl, 0px) / var(--zoom)) calc(var(--frame-radius-tr, 0px) / var(--zoom))
+                calc(var(--frame-radius-br, 0px) / var(--zoom)) calc(var(--frame-radius-bl, 0px) / var(--zoom))
         );
     }
     /* Floating WhatsApp button, bottom-right on every page */
@@ -703,9 +762,9 @@
     .hero-slide { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.6s; }
     .hero-slide.is-active { opacity: 1; visibility: visible; transform: none; }
     @media (prefers-reduced-motion: reduce) { .hero-slide { transform: none; } }
-    /* Headline in Montserrat, with the highlighted ending in gold */
-    .hero-slide-title { margin-bottom: 28px; max-width: 13em; color: #fff; font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 3px #0000008c, 0 0 1px #00000099; }
-    .hero-accent { position: relative; display: inline-block; color: #f0b545; font-weight: 700; }
+    /* Headline in the heading font (Fraunces), with the highlighted ending in gold */
+    .hero-slide-title { margin-bottom: 28px; max-width: 13em; color: #fff; font-family: var(--font-heading); font-style: var(--heading-style); font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: var(--heading-weight); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 3px #0000008c, 0 0 1px #00000099; }
+    .hero-accent { position: relative; display: inline-block; color: var(--hero-accent); font-weight: inherit; }
     .hero-accent:empty { display: none; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-slide .hero-btn { min-height: 52px; padding: 13px 26px; font-family: Barlow, 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; }
@@ -922,7 +981,7 @@
     .flight-quote { position: relative; z-index: 5; margin-top: -40px; }
     .home-hero:has(+ .flight-quote) .home-hero-content, .page-hero:has(+ .flight-quote) .page-hero-content { padding-bottom: 72px; }
     .flight-quote-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 16px; overflow: hidden; padding: 18px 20px; border-radius: 22px; background: var(--teal); box-shadow: 0 24px 56px #168f984d; color: #fff; }
-    .flight-quote-title { color: #fff; font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-weight: 700; }
+    .flight-quote-title { color: #fff; font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.2rem * var(--heading-scale)); font-weight: var(--heading-weight); }
     .flight-quote-intro { margin-top: 2px; color: #cfe1de; font-size: 0.9rem; line-height: 1.5; }
     .flight-quote-route { display: none; align-items: center; gap: 12px; }
     .flight-quote-stop { display: grid; color: #cfe1de; font-size: 0.72rem; line-height: 1.2; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -1005,4 +1064,13 @@
 @keyframes whatsapp-pulse {
     from { transform: scale(1); opacity: 0.55; }
     to { transform: scale(1.6); opacity: 0; }
+}
+
+/* Photo cards: a slight, even curve on every corner. The photo's own top corners are rounded to match, so they stay
+   curved even while the photo is zoomed (admin "Adjust" zoom, scroll-in and hover effects), which some browsers
+   would otherwise draw square. The zoom clip (see [data-framed]) picks up the same radius. */
+@layer components {
+    .card, .destination-card, .trip-tile { border-radius: 14px; }
+    .card-img, .destination-card-img, .trip-tile-img { border-radius: 13px 13px 0 0; }
+    .service-card-media, .destination-card-media { border-radius: 13px 13px 0 0; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); }
 }

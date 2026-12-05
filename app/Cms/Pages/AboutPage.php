@@ -85,8 +85,8 @@ class AboutPage extends PageBlueprint
                 'position' => 'center 30%',
             ],
             'about' => [
-                'eyebrow' => 'About us',
-                'title' => 'About Aventra',
+                'eyebrow' => '',
+                'title' => 'About Us',
                 'paragraphs' => [
                     'Aventra International Agency Ltd is a Uganda-based international travel and tourism agency serving individuals, families, groups and organisations.',
                     'Our approach combines personalised guidance, transparency and dependable support across travel, education and career enquiries.',
@@ -97,7 +97,7 @@ class AboutPage extends PageBlueprint
                 'alt' => 'Smiling Aventra travel agent at his desk handing over an air ticket',
             ],
             'welcome' => [
-                'eyebrow' => 'A welcome from Aventra',
+                'eyebrow' => '',
                 'title' => 'Your dreams, beyond borders.',
                 'text' => 'Studying, working or travelling abroad can feel overwhelming. We make every step clearer, whether you are a student, a professional or a traveller.',
                 'image' => 'images/travel.jpg',
@@ -109,7 +109,7 @@ class AboutPage extends PageBlueprint
                 'signoff' => 'Let’s build your future together.',
             ],
             'values' => [
-                'eyebrow' => 'What guides us',
+                'eyebrow' => '',
                 'title' => 'Our Core Values',
                 'items' => ['Integrity', 'Transparency', 'Professionalism', 'Personalised Guidance', 'Reliability', 'Commitment to Client Support'],
             ],

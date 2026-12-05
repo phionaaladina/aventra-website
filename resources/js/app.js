@@ -80,8 +80,13 @@ const applySpeed = (video) => {
 document.querySelectorAll('video[data-speed]').forEach(applySpeed);
 
 // Photos zoomed in the admin ("Adjust position and zoom") are clipped to their own rounded corners (see [data-framed] in app.css)
+// Each corner separately, so a photo rounded only at the top (card photos) keeps square bottom corners
 document.querySelectorAll('[data-framed]').forEach((element) => {
-    element.style.setProperty('--frame-radius', getComputedStyle(element).borderTopLeftRadius);
+    const style = getComputedStyle(element);
+    element.style.setProperty('--frame-radius-tl', style.borderTopLeftRadius);
+    element.style.setProperty('--frame-radius-tr', style.borderTopRightRadius);
+    element.style.setProperty('--frame-radius-br', style.borderBottomRightRadius);
+    element.style.setProperty('--frame-radius-bl', style.borderBottomLeftRadius);
 });
 
 // Home hero slideshow: the slides change on their own every few seconds (Home → Top video banner → "Seconds each headline
@@ -178,11 +183,15 @@ document.querySelectorAll('[data-hero-video]').forEach((video) => {
 document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     const section = slider.closest('section');
     const canPlay = !(prefersReducedMotion || navigator.connection?.saveData);
-    // Visitors who see no video get the still fallback photo instead
+    const clips = [...section.querySelectorAll('[data-slide-video]')];
+    // Visitors who see no video get the still fallback photo instead (the first clip autoplays from the HTML, so stop it)
     if (!canPlay) {
         section.querySelector('[data-hero-still]')?.classList.add('is-shown');
+        clips.forEach((clip) => {
+            clip.pause();
+            clip.classList.remove('is-shown');
+        });
     }
-    const clips = [...section.querySelectorAll('[data-slide-video]')];
     if (!clips.length) {
         return;
     }
@@ -191,7 +200,7 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     const clipFor = (index) => clips.find((clip) => Number(clip.dataset.slideVideo) === index);
     let currentIndex = 0;
 
-    // Clips start with preload="none" (except the first), so they don't all download at once and stall each other
+    // Clips start with preload="none" (except the first two), so they don't all download at once and stall each other
     const fetchClip = (clip) => {
         if (clip && clip.preload !== 'auto') {
             clip.preload = 'auto';
@@ -220,8 +229,13 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         }
 
         fetchClip(clip);
+        // Fetch the next headline's clip in the background now, so it is ready when its headline comes up
+        fetchClip(clipFor((index + 1) % slideCount));
         applySpeed(clip);
-        clip.currentTime = 0;
+        // The first clip may already be playing (autoplay): carry on rather than jump back to the start
+        if (!clip.classList.contains('is-shown') || clip.paused) {
+            clip.currentTime = 0;
+        }
         // The previous picture stays until this clip is really playing, so the banner never shows a frozen frame
         clip.play()
             .then(() => {
@@ -231,8 +245,6 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
                 clip.classList.add('is-shown');
                 hideOthers();
                 main?.pause();
-                // With this clip playing, fetch the next headline's clip in the background
-                fetchClip(clipFor((index + 1) % slideCount));
             })
             .catch(() => {});
     };
@@ -309,7 +321,23 @@ if (prefersReducedMotion || navigator.connection?.saveData) {
             }),
         { threshold: 0.15 },
     );
-    backgroundVideos.forEach((video) => videoWatcher.observe(video));
+    // Start downloading a little before the video scrolls into view, so it is already playing when it arrives
+    const videoFetcher = new IntersectionObserver(
+        (entries) =>
+            entries.forEach(({ target, isIntersecting }) => {
+                if (!isIntersecting) return;
+                videoFetcher.unobserve(target);
+                if (target.preload !== 'auto') {
+                    target.preload = 'auto';
+                    target.load();
+                }
+            }),
+        { rootMargin: '800px 0px' },
+    );
+    backgroundVideos.forEach((video) => {
+        videoFetcher.observe(video);
+        videoWatcher.observe(video);
+    });
 }
 
 // Scroll reveal: as each item scrolls into view it animates in with an effect suited to it
@@ -721,7 +749,7 @@ function showThanks(form) {
     form.reset();
     status(form, '');
     if (!thanks?.showModal) {
-        status(form, thanks?.querySelector('#enquiry-thanks-text')?.textContent ?? 'Your enquiry has been received. Aventra can follow up with details; this does not confirm availability or a booking.');
+        status(form, 'We’ve received your enquiry and our team will review your request and get back to you within 1 hour. We look forward to assisting you!');
         return;
     }
     thanks.querySelector('[data-thanks-name]').textContent = firstName ? `, ${firstName}` : '';

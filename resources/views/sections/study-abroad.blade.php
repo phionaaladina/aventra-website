@@ -7,8 +7,8 @@
         <article id="study" class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div class="order-2 lg:order-1">
                 <p class="eyebrow mb-3">{{ $study['eyebrow'] }}</p>
-                <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem] md:text-[2.25rem]">{{ $study['title'] }}</h2>
-                <p class="body-copy mb-6 text-[1.0625rem] max-w-lg">{{ $study['text'] }}</p>
+                <h2 class="display mb-5 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2.25rem]">{{ $study['title'] }}</h2>
+                <p class="body-copy mb-6 text-body max-w-lg">{{ $study['text'] }}</p>
                 <ul class="spotlight-list mb-6">
                     @foreach ($page->items('study', 'support') as $item)
                         <li>
@@ -18,7 +18,7 @@
                     @endforeach
                 </ul>
                 @if (filled($study['note']))
-                    <p class="body-copy mb-7 text-[0.95rem]">{{ $study['note'] }}</p>
+                    <p class="body-copy mb-7 text-body">{{ $study['note'] }}</p>
                 @endif
                 <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="study" data-interest="Study Abroad" href="{{ route('contact') }}">{{ $study['button'] }}</a>
             </div>
@@ -57,9 +57,9 @@
     <div class="wrap">
         <div class="max-w-3xl mb-10">
             <p class="eyebrow mb-3">{{ $scholarships['eyebrow'] }}</p>
-            <h2 class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $scholarships['title'] }}</h2>
+            <h2 class="display mb-4 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2rem]">{{ $scholarships['title'] }}</h2>
             @if (filled($scholarships['intro'] ?? null))
-                <p class="body-copy text-[1.0625rem]">{{ $scholarships['intro'] }}</p>
+                <p class="body-copy text-body">{{ $scholarships['intro'] }}</p>
             @endif
         </div>
 
@@ -68,15 +68,9 @@
                 <article id="{{ $card['anchor'] }}" class="scholar-card">
                     <div class="scholar-media">
                         <img loading="lazy" alt="{{ $scholarships["{$key}_alt"] }}" src="{{ asset($scholarships["{$key}_image"]) }}"{{ \App\Cms\Media::style($scholarships, "{$key}_image") }}>
-                        @if (filled($scholarships["{$key}_badge"] ?? null))
-                            <span class="scholar-badge"><span class="scholar-badge-dot" aria-hidden="true"></span>{{ $scholarships["{$key}_badge"] }}</span>
-                        @endif
-                        @if (filled($scholarships["{$key}_country"] ?? null))
-                            <p class="scholar-country"><span>Study in</span>{{ $scholarships["{$key}_country"] }}</p>
-                        @endif
                     </div>
                     <div class="scholar-body">
-                        <h3 class="display text-ink font-heading font-semibold text-[1.35rem]">{{ $scholarships["{$key}_title"] }}</h3>
+                        <h3 class="display text-ink font-heading heading-size-[1.35rem]">{{ $scholarships["{$key}_title"] }}</h3>
                         @if ($facts = $page->items('scholarships', "{$key}_facts"))
                             <ul class="scholar-facts">
                                 @foreach ($facts as $fact)
@@ -90,7 +84,7 @@
                         {{-- An empty line in the text starts a new paragraph --}}
                         <div class="flex-1">
                             @foreach (preg_split('/\R\s*\R/',trim((string) $scholarships["{$key}_text"])) as $paragraph)
-                                <p class="body-copy mb-3 text-[1rem]">{{ $paragraph }}</p>
+                                <p class="body-copy mb-3 text-body">{{ $paragraph }}</p>
                             @endforeach
                         </div>
                         <a class="btn enquiry-link self-start bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="study" data-interest="{{ $card['interest'] }}" data-destination="{{ $card['destination'] }}" href="{{ route('contact') }}">{{ $scholarships["{$key}_button"] }}</a>
@@ -105,16 +99,13 @@
         <article id="ielts" class="ielts-panel mt-12">
             <div class="ielts-media">
                 <img loading="lazy" alt="{{ $scholarships['ielts_alt'] }}" src="{{ asset($scholarships['ielts_image']) }}"{{ \App\Cms\Media::style($scholarships, 'ielts_image') }}>
-                @if (filled($scholarships['ielts_badge']))
-                    <span class="feature-badge">{{ $scholarships['ielts_badge'] }}</span>
-                @endif
             </div>
             <div class="ielts-body">
                 @if (filled($scholarships['ielts_eyebrow'] ?? null))
                     <p class="eyebrow mb-2">{{ $scholarships['ielts_eyebrow'] }}</p>
                 @endif
-                <h3 class="display mb-3 text-ink font-heading font-semibold text-[1.5rem] md:text-[1.75rem]">{{ $scholarships['ielts_title'] }}</h3>
-                <p class="body-copy mb-6 text-[1rem]">{{ $scholarships['ielts_text'] }}</p>
+                <h3 class="display mb-3 text-ink font-heading heading-size-[1.5rem] md:heading-size-[1.75rem]">{{ $scholarships['ielts_title'] }}</h3>
+                <p class="body-copy mb-6 text-body">{{ $scholarships['ielts_text'] }}</p>
 
                 <ul class="ielts-skills mb-6" aria-label="IELTS skills covered">
                     @foreach ($page->items('scholarships', 'ielts_skills') as $skill)

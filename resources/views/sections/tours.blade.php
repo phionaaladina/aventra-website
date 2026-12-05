@@ -9,9 +9,9 @@
             @if (filled($holidays['eyebrow']))
                 <p class="eyebrow mb-3">{{ $holidays['eyebrow'] }}</p>
             @endif
-            <h2 class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $holidays['title'] }}</h2>
+            <h2 class="display mb-4 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2rem]">{{ $holidays['title'] }}</h2>
             @if (filled($holidays['intro']))
-                <p class="body-copy text-[1.0625rem]">{{ $holidays['intro'] }}</p>
+                <p class="body-copy text-body">{{ $holidays['intro'] }}</p>
             @endif
         </div>
 
@@ -30,8 +30,8 @@
                 </span>
                 <div>
                     <p class="explore-banner-eyebrow">{{ $explore['eyebrow'] }}</p>
-                    <h3 class="display mb-2 text-white font-heading font-semibold text-[1.5rem] md:text-[1.875rem] leading-[1.2]">{{ $explore['title'] }}</h3>
-                    <p class="max-w-xl leading-[1.6] text-[#e6f4f6] text-[1.0625rem]">{{ $explore['text'] }}</p>
+                    <h3 class="display mb-2 text-white font-heading heading-size-[1.5rem] md:heading-size-[1.875rem] leading-[1.2]">{{ $explore['title'] }}</h3>
+                    <p class="max-w-xl leading-[1.6] text-[#e6f4f6] text-body">{{ $explore['text'] }}</p>
                 </div>
             </div>
             <a class="btn enquiry-link explore-banner-btn shrink-0 bg-gold leading-[normal] text-ink font-bold text-[1rem]" data-enquiry="trip" data-kind="Tour package" data-interest="Tour Packages" href="{{ route('contact') }}">
@@ -46,12 +46,11 @@
     <div class="wrap">
         <div class="max-w-3xl mb-6">
             <p class="eyebrow mb-3">{{ $cultural['eyebrow'] }}</p>
-            <h2 class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $cultural['title'] }}</h2>
+            <h2 class="display mb-4 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2rem]">{{ $cultural['title'] }}</h2>
         </div>
 
         @foreach ($page->items('cultural', 'items') as $trip)
             <x-package-row
-                :number="str_pad($loop->iteration, 2, '0', STR_PAD_LEFT)"
                 :title="$trip['name']" :text="$trip['text'] ?? ''" :location="$trip['location'] ?? ''"
                 :image="$trip['image']" :frame="\App\Cms\Media::style($trip, 'image')" :alt="$trip['alt'] ?? ''"
                 kind="Tour package" interest="Tour Packages" :button="$trip['button']"

@@ -2,7 +2,7 @@
 @php($hero = $page->section('hero'))
 <section @class(['page-hero', 'is-dark-text' => ($hero['text'] ?? 'light') === 'dark'])>
     @if (filled($hero['video'] ?? null))
-        <x-bg-video class="page-hero-img" :src="$hero['video']" :poster="$hero['image']" :media="$hero" media-key="image" legacy-position="position" />
+        <x-bg-video class="page-hero-img" :src="$hero['video']" :poster="$hero['image']" :media="$hero" media-key="image" legacy-position="position" eager />
     @else
         <img class="page-hero-img" loading="eager" alt="{{ $hero['alt'] }}" src="{{ asset($hero['image']) }}"{{ \App\Cms\Media::style($hero, 'image', 'position') }}>
     @endif

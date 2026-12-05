@@ -140,7 +140,7 @@ class PageContentTest extends TestCase
         $this->assertTrue(strpos($page, 'id="flights"') > strpos($page, 'Our Travel Services'), 'The flight section should come after Our Travel Services.');
     }
 
-    public function test_only_the_first_home_banner_clip_downloads_straight_away(): void
+    public function test_first_home_banner_clip_plays_as_the_page_opens_and_only_the_first_two_download_straight_away(): void
     {
         $page = $this->get(route('home'))->assertOk()->getContent();
 
@@ -148,7 +148,13 @@ class PageContentTest extends TestCase
 
         $this->assertNotEmpty($clips);
         foreach ($clips as [$tag, $index]) {
-            $this->assertStringContainsString($index === '0' ? 'preload="auto"' : 'preload="none"', $tag);
+            $this->assertStringContainsString((int) $index < 2 ? 'preload="auto"' : 'preload="none"', $tag);
+            if ($index === '0') {
+                $this->assertStringContainsString(' autoplay ', $tag);
+                $this->assertStringContainsString('is-shown', $tag);
+            } else {
+                $this->assertStringNotContainsString('autoplay', $tag);
+            }
         }
     }
 

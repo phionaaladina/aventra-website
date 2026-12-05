@@ -35,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('Aventra')
             ->brandLogo(asset('images/logo-header-transparent.png'))
             ->brandLogoHeight('2.75rem')
-            ->favicon(asset('favicon.png'))
+            ->favicon(asset('favicon-32x32.png'))
             // Bell icon at the top: a notice for each new website enquiry (sent by EnquiryController), checked every 30 seconds
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')

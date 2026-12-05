@@ -30,9 +30,9 @@
         <div class="wrap programme-layout">
             <div>
                 <p class="eyebrow mb-3">{{ $page->section('hero')['title'] }}</p>
-                <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $programme['country'] }}</h2>
+                <h2 class="display mb-5 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2rem]">{{ $programme['country'] }}</h2>
                 @foreach ($paragraphs as $paragraph)
-                    <p class="body-copy mb-4 text-[1.0625rem]">{{ $paragraph }}</p>
+                    <p class="body-copy mb-4 text-body">{{ $paragraph }}</p>
                 @endforeach
                 <a class="btn mt-8 bg-teal leading-[normal] text-white font-bold text-[1rem]" href="#apply">{{ $programme['button'] ?? 'Apply Now' }}</a>
             </div>
@@ -58,7 +58,7 @@
         <div class="wrap">
             <div class="programme-form-card">
                 <p class="eyebrow mb-3">{{ $programme['country'] }}</p>
-                <h2 class="display mb-3 text-ink font-heading font-semibold text-[1.6rem] md:text-[1.9rem]">{{ $isSeasonal ? $application['seasonal_title'] : $application['application_title'] }}</h2>
+                <h2 class="display mb-3 text-ink font-heading heading-size-[1.6rem] md:heading-size-[1.9rem]">{{ $isSeasonal ? $application['seasonal_title'] : $application['application_title'] }}</h2>
                 @if (filled($isSeasonal ? $application['seasonal_intro'] : $application['application_intro']))
                     <p class="body-copy mb-6">{{ $isSeasonal ? $application['seasonal_intro'] : $application['application_intro'] }}</p>
                 @endif

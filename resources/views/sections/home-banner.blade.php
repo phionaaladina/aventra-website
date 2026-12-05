@@ -3,8 +3,8 @@
 <section class="cta-split" aria-labelledby="photo-banner-heading">
     <div class="cta-split-content">
         <p class="hero-eyebrow cta-split-eyebrow mb-4">{{ $banner['eyebrow'] }}</p>
-        <h2 id="photo-banner-heading" class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2.25rem]">{{ $banner['title'] }}</h2>
-        <p class="mb-8 max-w-[520px] leading-[1.65] text-muted text-[1.0625rem]">{{ $banner['text'] }}</p>
+        <h2 id="photo-banner-heading" class="display mb-4 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2.25rem]">{{ $banner['title'] }}</h2>
+        <p class="mb-8 max-w-[520px] leading-[1.65] text-muted text-body">{{ $banner['text'] }}</p>
         <div class="flex flex-wrap gap-3">
             <a class="btn bg-teal leading-[normal] text-white text-[1rem]" href="{{ route('contact') }}">{{ $banner['button'] }}</a>
             <a class="btn cta-split-btn-outline leading-[normal] text-ink text-[1rem]" href="https://wa.me/{{ $site->section('contact')['whatsapp'] }}" target="_blank" rel="noopener noreferrer">{{ $banner['whatsapp_button'] }}</a>

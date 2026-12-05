@@ -25,8 +25,8 @@
             @if (filled($gorillas['eyebrow'] ?? null))
                 <p class="hero-eyebrow mb-4">{{ $gorillas['eyebrow'] }}</p>
             @endif
-            <h2 id="gorilla-heading" class="display mb-5 text-white font-heading font-semibold text-[1.9rem] md:text-[2.4rem] leading-[1.15]">{{ $gorillas['title'] }}</h2>
-            <p class="mb-7 max-w-lg text-[#d6eaea] text-[1.0625rem] leading-[1.7]">{{ $gorillas['text'] }}</p>
+            <h2 id="gorilla-heading" class="display mb-5 text-white font-heading heading-size-[1.9rem] md:heading-size-[2.4rem] leading-[1.15]">{{ $gorillas['title'] }}</h2>
+            <p class="mb-7 max-w-lg text-[#d6eaea] text-body leading-[1.7]">{{ $gorillas['text'] }}</p>
             <ul class="gorilla-list mb-7">
                 @foreach ($page->items('gorillas', 'highlights') as $highlight)
                     <li>

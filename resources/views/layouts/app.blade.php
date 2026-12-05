@@ -11,14 +11,21 @@
     @endunless
     <title>{{ $metaTitle ?? ($page ?? $site)->metaTitle() }}</title>
 
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+    <meta name="theme-color" content="#168f98">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Barlow:wght@400;500;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    {{-- Fonts and colours chosen in the admin (Site-wide settings → Fonts and colours) --}}
+    @php($theme = new \App\Cms\Theme($site->section('theme')))
+    <link href="{{ $theme->googleFontsUrl() }}" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>:root { {!! $theme->cssVariables() !!} }</style>
 </head>
 <body>
     @include('partials.test-site-banner')
