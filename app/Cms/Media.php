@@ -104,6 +104,22 @@ class Media
     }
 
     /**
+     * The <source> tags for a video: a smaller phone copy first (videos/x.mp4 → videos/x.mobile.mp4) when one
+     * sits beside it, then the video itself. Phones download the small copy, so the video starts sooner.
+     */
+    public static function videoSources(string $path): HtmlString
+    {
+        $mobilePath = preg_replace('/\.mp4$/i', '.mobile.mp4', $path);
+        $sources = '';
+
+        if ($mobilePath !== $path && is_file(public_path($mobilePath))) {
+            $sources .= '<source src="'.e(asset($mobilePath)).'" type="video/mp4" media="(max-width: 767px)">';
+        }
+
+        return new HtmlString($sources.'<source src="'.e(asset($path)).'" type="video/mp4">');
+    }
+
+    /**
      * Turns a CSS position such as "center 8%", "25% center" or "60% 35%" into [x, y] percentages.
      *
      * @return array{0: float, 1: float}|null

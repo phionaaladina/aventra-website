@@ -13,7 +13,7 @@
     @foreach ($page->items('hero', 'slides') as $slide)
         @if (filled($slide['video'] ?? null))
             <video @class(['home-hero-video home-hero-slide-video', 'is-shown' => $loop->first]) muted loop playsinline @if ($loop->first) autoplay @endif preload="{{ $loop->index < 2 ? 'auto' : 'none' }}" aria-hidden="true" data-slide-video="{{ $loop->index }}"{{ \App\Cms\Media::style($slide, 'video', 'video_position') }}{{ \App\Cms\Media::speedAttribute($slide, 'video') }}>
-                <source src="{{ asset($slide['video']) }}" type="video/mp4">
+                {{ \App\Cms\Media::videoSources($slide['video']) }}
             </video>
         @endif
     @endforeach

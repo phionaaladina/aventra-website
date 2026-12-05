@@ -10,7 +10,7 @@
             {{-- One photo tile per programme, each opening that programme's own page --}}
             <div class="internship-grid">
                 @foreach (\App\Cms\Internships::programmes() as $programme)
-                    <a class="trip-tile" href="{{ route('internships.show', $programme['slug']) }}">
+                    <a class="trip-tile is-card" href="{{ route('internships.show', $programme['slug']) }}">
                         <img class="trip-tile-img" loading="lazy" alt="{{ $programme['alt'] ?? '' }}" src="{{ asset($programme['image']) }}"{{ \App\Cms\Media::style($programme, 'image') }}>
                         <span class="trip-tile-body">
                             <span class="trip-tile-title">{{ $programme['country'] }}</span>

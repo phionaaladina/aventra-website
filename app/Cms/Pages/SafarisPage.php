@@ -57,7 +57,7 @@ class SafarisPage extends PageBlueprint
                 ...Fields::heading(),
                 Fields::cards('items', 'Safaris', 'Safari', [
                     Fields::text('name', 'Country', required: true),
-                    Fields::text('subtitle', 'Subtitle', 'E.g. "Masai Mara".'),
+                    Fields::text('subtitle', 'Place', 'The park or area, e.g. "Masai Mara". The card heading reads "Masai Mara, Kenya".'),
                     Fields::paragraph('text', 'Short description', rows: 2),
                     Fields::text('button', 'Button text', 'Opens the trip quote form.', required: true),
                     Fields::photo('image', 'alt', 'Photo'),

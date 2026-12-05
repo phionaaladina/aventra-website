@@ -2,11 +2,12 @@
 <section id="popular-trips" class="section-pad bg-mist">
     <div class="wrap">
         <x-section-heading :eyebrow="$trips['eyebrow']" :title="$trips['title']" :intro="$trips['intro']"/>
-        {{-- Photo mosaic: a large feature tile, a wide tile and two small tiles; each opens the trip enquiry pop-up --}}
+        {{-- Big photo tiles, two per row, the words on a solid white panel; each opens the trip enquiry pop-up --}}
+        @php($tripItems = $page->items('trips', 'items'))
         <div class="trip-mosaic">
-            @foreach ($page->items('trips', 'items') as $trip)
+            @foreach ($tripItems as $trip)
                 @php($isSafari = ($trip['type'] ?? null) === 'safari')
-                <a @class(['trip-tile enquiry-link', 'is-feature' => $loop->first, 'is-wide' => $loop->iteration === 2]) data-enquiry="trip" data-kind="{{ $isSafari ? 'Wildlife safari' : 'Tour package' }}" data-destination="{{ $trip['name'] }}" data-interest="{{ $isSafari ? 'Safaris' : 'Tour Packages' }}" href="{{ route('contact') }}">
+                <a class="trip-tile enquiry-link" data-enquiry="trip" data-kind="{{ $isSafari ? 'Wildlife safari' : 'Tour package' }}" data-destination="{{ $trip['name'] }}" data-interest="{{ $isSafari ? 'Safaris' : 'Tour Packages' }}" href="{{ route('contact') }}">
                     <img class="trip-tile-img" loading="lazy" alt="{{ $trip['alt'] ?? '' }}" src="{{ asset($trip['image']) }}"{{ \App\Cms\Media::style($trip, 'image') }}>
                     <span class="trip-tile-body">
                         <span class="trip-tile-title">{{ $trip['name'] }}</span>

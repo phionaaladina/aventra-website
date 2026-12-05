@@ -455,11 +455,10 @@
     @media (max-width: 1023px) { .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 280px; } }
     @media (max-width: 639px) { .service-grid { grid-template-columns: 1fr; grid-auto-rows: 270px; gap: 14px; } }
 
-    /* Home Popular Trips: photo mosaic with text over a dark fade, a type tag, and an enquiry pill that appears on hover */
-    .trip-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 250px; gap: 18px; }
+    /* Home Popular Trips: photo mosaic with the words on a white panel, and an enquiry pill that appears on hover */
+    /* Two big tiles side by side (2 up, 2 down), each the size of the old large feature tile */
+    .trip-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(340px, 38vw, 500px); gap: 18px; }
     .trip-tile { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; border-radius: 24px; color: var(--ink); text-decoration: none; box-shadow: 0 18px 40px #168f981f; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s; }
-    .trip-tile.is-feature { grid-column: span 2; grid-row: span 2; }
-    .trip-tile.is-wide { grid-column: span 2; }
     .trip-tile:hover { transform: translateY(-6px); box-shadow: 0 28px 56px #168f9833; }
     .trip-tile-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .trip-tile:hover .trip-tile-img { transform: scale(1.08); }
@@ -468,19 +467,15 @@
     .trip-tile-tag { position: absolute; top: 16px; left: 16px; color: #fff; padding: 6px 12px; border: 1px solid #ffffff4d; border-radius: 999px; background: #ffffff26; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
     .trip-tile-body { display: flex; flex-direction: column; gap: 6px; padding: 22px; }
     .trip-tile-title { font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.25rem * var(--heading-scale)); font-weight: var(--heading-weight); line-height: 1.25; }
-    .trip-tile.is-feature .trip-tile-title { font-size: clamp(1.5rem, 2.4vw, 2rem); }
-    .trip-tile-text { max-width: 420px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+    .trip-mosaic .trip-tile-title { font-size: calc(clamp(1.5rem, 2.4vw, 2rem) * var(--heading-scale)); }
+    .trip-tile-text { max-width: 420px; color: var(--muted); font-size: var(--body-size); line-height: 1.5; }
     .trip-tile-cta { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; max-height: 0; margin-top: 0; padding: 0 16px; overflow: hidden; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 0.88rem; font-weight: 700; opacity: 0; transition: max-height 0.35s, margin-top 0.35s, padding 0.35s, opacity 0.35s; }
     .trip-tile:hover .trip-tile-cta, .trip-tile:focus-visible .trip-tile-cta { max-height: 44px; margin-top: 8px; padding: 9px 16px; opacity: 1; }
     @media (hover: none) { .trip-tile-cta { max-height: 44px; margin-top: 8px; padding: 9px 16px; opacity: 1; } }
-    @media (max-width: 1023px) {
-        .trip-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 230px; }
-        .trip-tile.is-feature { grid-row: span 1; }
-    }
-    @media (max-width: 639px) {
-        .trip-mosaic { grid-template-columns: 1fr; grid-auto-rows: 260px; gap: 14px; }
-        .trip-tile.is-feature, .trip-tile.is-wide { grid-column: span 1; }
-    }
+    /* Popular Trips: the words sit on a solid white panel across the bottom of the photo, so they are always easy to read */
+    .trip-mosaic .trip-tile::after { display: none; }
+    .trip-mosaic .trip-tile-body { width: 100%; background: #fff; }
+    @media (max-width: 639px) { .trip-mosaic { grid-template-columns: 1fr; grid-auto-rows: 340px; gap: 14px; } }
 
     /* Home "What we offer": a dark teal panel beside a warm sand panel, with clickable rows */
     .offer-panel { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(26px, 3.5vw, 40px); border-radius: 28px; }
@@ -599,28 +594,23 @@
 
     /* TRYING OUT: destination cards and photo tiles in the home service card style (photo on top, white panel below,
        serif title, grey text, teal button) instead of text over a white fade. Delete this block to go back. */
-    .destination-card, .trip-tile { border: 1px solid #dce7e2; border-radius: 22px; box-shadow: 0 12px 36px #168f9809; }
-    .destination-card:hover, .trip-tile:hover { transform: translateY(-4px); box-shadow: 0 20px 44px #168f9818; }
-    .destination-card-media::after, .trip-tile::after { display: none; }
+    .destination-card, .trip-tile.is-card { border: 1px solid #dce7e2; border-radius: 22px; box-shadow: 0 12px 36px #168f9809; }
+    .destination-card:hover, .trip-tile.is-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px #168f9818; }
+    .destination-card-media::after, .trip-tile.is-card::after { display: none; }
     .destination-card-img { height: auto; aspect-ratio: 16 / 9; }
     .destination-card-body { margin-top: 0; padding: 32px; }
-    .destination-card-name, .trip-tile-title { margin-bottom: 14px; color: var(--teal); font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.45rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: -0.01em; line-height: 1.25; text-transform: none; }
+    .destination-card-name, .is-card .trip-tile-title { margin-bottom: 14px; color: var(--teal); font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.45rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: -0.01em; line-height: 1.25; text-transform: none; }
     .destination-card-subtitle { margin-top: -6px; margin-bottom: 12px; }
-    .destination-card-text, .trip-tile-text { margin-bottom: 26px; color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
-    .destination-card-link, .trip-tile-cta,
-    .trip-tile:hover .trip-tile-cta, .trip-tile:focus-visible .trip-tile-cta { max-height: none; margin-top: auto; padding: 14px 30px; border: 0; background: var(--teal); color: #fff; font-size: 1.1rem; font-weight: 400; opacity: 1; }
+    .destination-card-text, .is-card .trip-tile-text { margin-bottom: 26px; color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
+    .destination-card-link, .is-card .trip-tile-cta,
+    .trip-tile.is-card:hover .trip-tile-cta, .trip-tile.is-card:focus-visible .trip-tile-cta { max-height: none; margin-top: auto; padding: 14px 30px; border: 0; background: var(--teal); color: #fff; font-size: 1.1rem; font-weight: 400; opacity: 1; }
     .destination-card-link:hover { background: var(--teal); color: #fff; opacity: 0.88; }
-    .trip-tile { flex-direction: column; align-items: stretch; background: #fff; }
-    .trip-tile-img { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 16 / 9; flex-shrink: 0; }
-    .trip-tile-tag { z-index: 1; }
-    .trip-tile-body { flex: 1; gap: 0; padding: 32px; }
-    .trip-tile:hover .trip-tile-img { transform: none; }
+    .trip-tile.is-card { flex-direction: column; align-items: stretch; background: #fff; }
+    .is-card .trip-tile-img { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 16 / 9; flex-shrink: 0; }
+    .is-card .trip-tile-tag { z-index: 1; }
+    .is-card .trip-tile-body { flex: 1; gap: 0; padding: 32px; }
+    .trip-tile.is-card:hover .trip-tile-img { transform: none; }
     .internship-grid, .internship-grid.is-compact, .service-grid { grid-auto-rows: auto; }
-    .trip-mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; }
-    @media (max-width: 1023px) { .trip-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 639px) { .trip-mosaic { grid-template-columns: 1fr; } }
-    .trip-tile.is-feature, .trip-tile.is-wide { grid-column: auto; grid-row: auto; }
-    .trip-tile.is-feature .trip-tile-title { font-size: 1.45rem; }
     .programme-layout { display: grid; gap: 40px; align-items: start; }
     @media (min-width: 1024px) { .programme-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; } }
     .programme-facts { padding: 28px; border-radius: 24px; background: var(--teal); color: #fff; box-shadow: 0 24px 56px #168f9833; }
