@@ -126,6 +126,22 @@ class AdminContentEditorTest extends TestCase
             ->assertHasFormErrors(['content.contact.whatsapp' => 'regex']);
     }
 
+    public function test_second_phone_number_shows_in_the_admin_and_can_be_changed_there(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $page = Page::factory()->slug(Page::SITE)->create(['content' => ['contact' => ['phone' => '+256 786 306 670']]]);
+
+        Livewire::test(EditPage::class, ['record' => $page->getRouteKey()])
+            ->assertSchemaStateSet(['content.contact.phone_2' => '+256 393 003 090'])
+            ->fillForm(['content.contact.phone_2' => '+256 700 000 001'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('contact'))
+            ->assertSee('+256 700 000 001')
+            ->assertDontSee('+256 393 003 090');
+    }
+
     public function test_admin_can_read_an_enquiry(): void
     {
         $enquiry = Enquiry::query()->create([

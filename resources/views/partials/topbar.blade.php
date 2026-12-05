@@ -3,6 +3,7 @@
     $contact = $site->section('contact');
     $topbarItems = [
         ['tel:'.preg_replace('/[^\d+]/', '', $contact['phone']), $contact['phone'], 'phone'],
+        ...(filled($contact['phone_2'] ?? null) ? [['tel:'.preg_replace('/[^\d+]/', '', $contact['phone_2']), $contact['phone_2'], 'phone']] : []),
         ['mailto:'.$contact['email'], $contact['email'], 'mail'],
         [null, $contact['address_topbar'], 'pin'],
         ['https://wa.me/'.$contact['whatsapp'], 'WhatsApp us', 'chat'],
