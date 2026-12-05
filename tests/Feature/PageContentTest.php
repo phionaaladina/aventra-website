@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Cms\Media;
 use App\Cms\Pages\HomePage;
 use App\Models\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -156,6 +157,18 @@ class PageContentTest extends TestCase
                 $this->assertStringNotContainsString('autoplay', $tag);
             }
         }
+    }
+
+    public function test_phones_get_the_smaller_copy_of_a_video_when_one_sits_beside_it(): void
+    {
+        $this->assertSame(
+            '<source src="'.asset('videos/hero.mobile.mp4').'" type="video/mp4" media="(max-width: 767px)"><source src="'.asset('videos/hero.mp4').'" type="video/mp4">',
+            (string) Media::videoSources('videos/hero.mp4'),
+        );
+        $this->assertSame(
+            '<source src="'.asset('videos/airport.mp4').'" type="video/mp4">',
+            (string) Media::videoSources('videos/airport.mp4'),
+        );
     }
 
     public function test_bwindi_safari_shows_the_mother_gorilla_with_her_baby(): void

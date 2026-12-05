@@ -60,6 +60,7 @@ class SiteSettings extends PageBlueprint
             $this->section('contact', 'Contact details', 'Shown in the scrolling top bar, the footer, the Contact page and on every WhatsApp button.', [
                 Fields::text('company', 'Company name', required: true),
                 Fields::text('phone', 'Phone number', 'Write it the way visitors should see it, e.g. +256 786 306 670.', required: true),
+                Fields::text('phone_2', 'Second phone number', 'Optional, e.g. the office line. Leave empty to show only one number.'),
                 Fields::text('email', 'Email address', required: true)->email(),
                 Fields::text('whatsapp', 'WhatsApp number', 'Country code and number with no spaces or +, e.g. 256786306670.', required: true)
                     ->regex('/^\d{7,15}$/'),
@@ -169,6 +170,7 @@ class SiteSettings extends PageBlueprint
             'contact' => [
                 'company' => 'Aventra International Agency Ltd',
                 'phone' => '+256 786 306 670',
+                'phone_2' => '+256 393 003 090',
                 'email' => 'info@aventraug.com',
                 'whatsapp' => '256786306670',
                 'whatsapp_message' => 'Hello Aventra, I would like to make an enquiry.',

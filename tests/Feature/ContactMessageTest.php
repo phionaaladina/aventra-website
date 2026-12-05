@@ -22,6 +22,17 @@ class ContactMessageTest extends TestCase
             ->assertDontSee('christine@aventraug.com');
     }
 
+    public function test_both_phone_numbers_show_with_call_links_on_every_page(): void
+    {
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('+256 393 003 090')
+            ->assertSee('href="tel:+256393003090"', false)
+            ->assertSee('href="tel:+256786306670"', false);
+
+        $this->get(route('about'))->assertSee('href="tel:+256393003090"', false);
+    }
+
     public function test_general_message_from_the_contact_form_is_saved(): void
     {
         $response = $this->postJson(route('enquiries.store'), [

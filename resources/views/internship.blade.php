@@ -76,7 +76,7 @@
                 <x-section-heading eyebrow="More programmes" title="Other paid hospitality internships" :link="route('internships')" link-label="View all programmes"/>
                 <div class="internship-grid is-compact">
                     @foreach ($otherProgrammes as $other)
-                        <a class="trip-tile" href="{{ route('internships.show', $other['slug']) }}">
+                        <a class="trip-tile is-card" href="{{ route('internships.show', $other['slug']) }}">
                             <img class="trip-tile-img" loading="lazy" alt="{{ $other['alt'] ?? '' }}" src="{{ asset($other['image']) }}"{{ \App\Cms\Media::style($other, 'image') }}>
                             <span class="trip-tile-body">
                                 <span class="trip-tile-title">{{ $other['country'] }}</span>

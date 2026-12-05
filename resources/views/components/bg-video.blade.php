@@ -7,5 +7,5 @@
 --}}
 @props(['src', 'poster' => null, 'eager' => false, 'media' => [], 'mediaKey' => 'video', 'legacyPosition' => null])
 <video {{ $attributes }} muted loop playsinline @if ($eager) autoplay preload="auto" @else preload="none" @endif @if (filled($poster)) poster="{{ asset($poster) }}" @endif aria-hidden="true" data-bg-video{{ \App\Cms\Media::style($media, $mediaKey, $legacyPosition) }}{{ \App\Cms\Media::speedAttribute($media, $mediaKey) }}>
-    <source src="{{ asset($src) }}" type="video/mp4">
+    {{ \App\Cms\Media::videoSources($src) }}
 </video>

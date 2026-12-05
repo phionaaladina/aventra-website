@@ -62,13 +62,12 @@ class AboutPage extends PageBlueprint
                 ...Fields::heading(),
                 Fields::lines('items', 'Values', 'Value'),
             ]),
-            $this->section('how', '5. How we work', 'The three numbered steps and the notice under them.', [
+            $this->section('how', '5. How we work', 'The three steps of how Aventra works.', [
                 Fields::text('title', 'Heading', required: true),
                 Fields::cards('steps', 'Steps', 'Step', [
                     Fields::text('title', 'Step heading', required: true),
                     Fields::paragraph('text', 'Step text', rows: 2),
                 ]),
-                Fields::paragraph('notice', 'Notice (yellow box)'),
             ]),
             $this->section('cta', '6. Closing box', 'The call to action near the bottom of the page.', Fields::cta()),
         ];
@@ -120,7 +119,6 @@ class AboutPage extends PageBlueprint
                     ['title' => 'Preparation & Application', 'text' => 'We assist with relevant preparation, documentation, applications, interviews, bookings or other necessary steps.'],
                     ['title' => 'Placement, Travel & Support', 'text' => 'We support the relevant booking, travel or placement process and provide appropriate assistance.'],
                 ],
-                'notice' => 'Important: Admission, employment, placement and visa approval are not guaranteed. Requirements and decisions depend on the relevant institution, organisation or authority.',
             ],
             'cta' => [
                 'style' => 'photo',

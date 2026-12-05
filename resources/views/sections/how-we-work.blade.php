@@ -11,8 +11,5 @@
                 </article>
             @endforeach
         </div>
-        @if (filled($how['notice']))
-            <p class="mt-7 rounded-xl border-l-4 border-[#efc33a] p-5 bg-sand leading-[1.6] text-umber text-body">{{ $how['notice'] }}</p>
-        @endif
     </div>
 </section>
