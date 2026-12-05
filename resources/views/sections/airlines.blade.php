@@ -4,7 +4,7 @@
     <div class="wrap">
         <div class="text-center">
             <p class="eyebrow mb-3">{{ $airlines['eyebrow'] }}</p>
-            <h2 id="airlines-heading" class="display mb-10 text-ink font-heading font-semibold text-[1.75rem]">{{ $airlines['title'] }}</h2>
+            <h2 id="airlines-heading" class="display mb-10 text-ink font-heading heading-size-[1.75rem]">{{ $airlines['title'] }}</h2>
         </div>
         <ul class="airline-grid">
             @foreach ($site->items('airlines', 'items') as $airline)

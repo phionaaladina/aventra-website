@@ -5,9 +5,9 @@
         @if (filled($eyebrow))
             <p class="eyebrow mb-3">{{ $eyebrow }}</p>
         @endif
-        <h2 class="display mb-3 text-ink font-heading font-semibold text-[1.75rem]">{{ $title }}</h2>
+        <h2 class="display mb-3 text-ink font-heading heading-size-[1.75rem]">{{ $title }}</h2>
         @if ($intro)
-            <p class="body-copy text-[1rem]">{{ $intro }}</p>
+            <p class="body-copy text-body">{{ $intro }}</p>
         @endif
     </div>
     @if ($link)

@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-QwUuQEM_.css",
+    "file": "assets/app-CKHA53we.css",
     "name": "app",
     "names": [
       "app.css"
@@ -9,7 +9,8 @@
     "isEntry": true,
     "assets": [
       "assets/dm-sans-400-BNXFHLBB.woff",
-      "assets/dm-sans-700-D_fMWIvM.woff"
+      "assets/dm-sans-700-D_fMWIvM.woff",
+      "assets/fraunces-600-CmILiegy.woff"
     ]
   },
   "resources/fonts/dm-sans-400.woff": {
@@ -20,8 +21,12 @@
     "file": "assets/dm-sans-700-D_fMWIvM.woff",
     "src": "resources/fonts/dm-sans-700.woff"
   },
+  "resources/fonts/fraunces-600.woff": {
+    "file": "assets/fraunces-600-CmILiegy.woff",
+    "src": "resources/fonts/fraunces-600.woff"
+  },
   "resources/js/app.js": {
-    "file": "assets/app-CZ7bhudq.js",
+    "file": "assets/app-Bac2B8O2.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

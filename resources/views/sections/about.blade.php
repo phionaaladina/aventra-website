@@ -10,10 +10,12 @@
                 <img class="object-[center_25%]" loading="eager" alt="{{ $about['alt'] }}" src="{{ asset($about['image']) }}"{{ \App\Cms\Media::style($about, 'image') }}>
             </div>
             <div>
-                <p class="eyebrow mb-3">{{ $about['eyebrow'] }}</p>
-                <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem]">{{ $about['title'] }}</h2>
+                @if (filled($about['eyebrow'] ?? null))
+                    <p class="eyebrow mb-3">{{ $about['eyebrow'] }}</p>
+                @endif
+                <h2 class="display mb-5 text-ink font-heading heading-size-[1.75rem]">{{ $about['title'] }}</h2>
                 @foreach ($page->items('about', 'paragraphs') as $paragraph)
-                    <p @class(['body-copy text-[1rem]', 'mb-4' => ! $loop->last, 'mb-7' => $loop->last])>{{ $paragraph }}</p>
+                    <p @class(['body-copy text-body', 'mb-4' => ! $loop->last, 'mb-7' => $loop->last])>{{ $paragraph }}</p>
                 @endforeach
                 <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('contact') }}">{{ $about['button'] }}</a>
             </div>
@@ -26,9 +28,11 @@
     <img class="welcome-hero-img" loading="lazy" alt="" src="{{ asset($welcome['image']) }}"{{ \App\Cms\Media::style($welcome, 'image') }}>
     <div class="wrap welcome-hero-content">
         <div class="welcome-hero-text">
-            <p class="eyebrow mb-3">{{ $welcome['eyebrow'] }}</p>
-            <h2 id="welcome-heading" class="display mb-4 text-ink font-heading font-semibold text-[1.75rem] md:text-[2.25rem] leading-[1.2]">{{ $welcome['title'] }}</h2>
-            <p class="body-copy mb-6 text-[1.0625rem]">{{ $welcome['text'] }}</p>
+            @if (filled($welcome['eyebrow'] ?? null))
+                <p class="eyebrow mb-3">{{ $welcome['eyebrow'] }}</p>
+            @endif
+            <h2 id="welcome-heading" class="display mb-4 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2.25rem] leading-[1.2]">{{ $welcome['title'] }}</h2>
+            <p class="body-copy mb-6 text-body">{{ $welcome['text'] }}</p>
             <ul class="welcome-points mb-7">
                 @foreach ($page->items('welcome', 'points') as $point)
                     <li>
@@ -46,8 +50,10 @@
 
 <section id="values" class="section-pad bg-mist">
     <div class="wrap text-center">
-        <p class="eyebrow mb-3">{{ $values['eyebrow'] }}</p>
-        <h2 class="display mb-9 text-ink font-heading font-semibold text-[1.75rem]">{{ $values['title'] }}</h2>
+        @if (filled($values['eyebrow'] ?? null))
+            <p class="eyebrow mb-3">{{ $values['eyebrow'] }}</p>
+        @endif
+        <h2 class="display mb-9 text-ink font-heading heading-size-[1.75rem]">{{ $values['title'] }}</h2>
         <ul class="values-list">
             @foreach ($page->items('values', 'items') as $value)
                 <li class="value-pill">{{ $value }}</li>

@@ -4,7 +4,7 @@
             @foreach ($page->items('faqs', 'items') as $faq)
                 <details>
                     <summary class="leading-[normal] text-ink font-normal text-[1rem]">{{ $faq['question'] }}</summary>
-                    <p class="leading-[normal] text-muted font-normal text-[1rem]">{!! nl2br(e($faq['answer'])) !!}</p>
+                    <p class="leading-[1.6] text-muted text-body">{!! nl2br(e($faq['answer'])) !!}</p>
                 </details>
             @endforeach
         </div>

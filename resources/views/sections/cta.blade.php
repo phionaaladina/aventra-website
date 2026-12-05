@@ -32,8 +32,8 @@
                 <img class="cta-band-img" loading="lazy" alt="" src="{{ asset($cta['image']) }}"{{ \App\Cms\Media::style($cta, 'image', 'position') }}>
             @endif
             <div class="cta-band-text">
-                <h2 @class(['display mb-3 leading-[normal] font-heading font-semibold text-[1.6875rem]', 'text-white' => ! $isLightCard, 'text-ink' => $isLightCard, 'md:text-[2rem]' => $isCover])>{{ $cta['title'] }}</h2>
-                <p @class(['leading-[1.6] font-normal text-[1.0625rem] max-w-xl', 'text-[#cfe1de]' => $isPlain, 'text-muted' => $isLightCard, 'text-white' => $isCover])>
+                <h2 @class(['display mb-3 leading-[normal] font-heading heading-size-[1.6875rem]', 'text-white' => ! $isLightCard, 'text-ink' => $isLightCard, 'md:heading-size-[2rem]' => $isCover])>{{ $cta['title'] }}</h2>
+                <p @class(['leading-[1.6] text-body max-w-xl', 'text-[#cfe1de]' => $isPlain, 'text-muted' => $isLightCard, 'text-white' => $isCover])>
                     {{ $cta['text'] }}
                     @if ($showFaqLink)
                         You can also <a @class(['underline', 'text-white' => ! $isLightCard, 'text-teal font-semibold' => $isLightCard]) href="{{ route('faqs') }}">read our FAQs</a>.

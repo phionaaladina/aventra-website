@@ -45,7 +45,7 @@ class HomePage extends PageBlueprint
 
     public function metaTitle(): string
     {
-        return 'Aventra International Agency Ltd | Study, Travel & Work Without Borders';
+        return 'Aventra International Agency Ltd | Connecting Flights, Destinations and Experiences';
     }
 
     public function metaDescription(): string
@@ -215,7 +215,7 @@ class HomePage extends PageBlueprint
                 ],
             ],
             'services' => [
-                'eyebrow' => 'Plan with confidence',
+                'eyebrow' => '',
                 'title' => 'Our Travel Services',
                 'intro' => 'Flights, tours, safaris and practical travel support, planned around your needs.',
                 'items' => [

@@ -18,7 +18,7 @@
                 <img class="footer-logo" width="514" height="317" loading="lazy" alt="{{ $brand['logo_alt'] }}" src="{{ asset($brand['logo']) }}">
             </a>
             @if (filled($brand['footer_tagline']))
-                <p class="body-copy mt-6 max-w-[260px] text-[1rem] leading-[1.7]">{{ $brand['footer_tagline'] }}</p>
+                <p class="body-copy mt-6 max-w-[260px] text-body leading-[1.7]">{{ $brand['footer_tagline'] }}</p>
             @endif
         </div>
 

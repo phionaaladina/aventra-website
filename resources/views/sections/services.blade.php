@@ -35,12 +35,11 @@
                     @endif
                 </div>
                 <div @class(['package-text', 'md:order-1' => $loop->even])>
-                    <span class="package-number" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                     @if (filled($service['label'] ?? null))
                         <p class="package-location">{{ $service['label'] }}</p>
                     @endif
-                    <h2 class="display mb-3 text-ink font-heading font-semibold text-[1.5rem] md:text-[1.85rem]">{{ $service['title'] }}</h2>
-                    <p class="body-copy text-[1.0625rem] max-w-lg">{{ $service['text'] ?? '' }}</p>
+                    <h2 class="display mb-3 text-ink font-heading heading-size-[1.5rem] md:heading-size-[1.85rem]">{{ $service['title'] }}</h2>
+                    <p class="body-copy text-body max-w-lg">{{ $service['text'] ?? '' }}</p>
                     @if (filled($service['note'] ?? null))
                         <p class="service-note">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>

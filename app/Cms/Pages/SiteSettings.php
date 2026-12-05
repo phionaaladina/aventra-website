@@ -6,7 +6,11 @@ use App\Cms\EnquiryEmails;
 use App\Cms\Fields;
 use App\Cms\PageBlueprint;
 use App\Cms\Socials;
+use App\Cms\Theme;
 use Closure;
+use Filament\Forms\Components\ColorPicker;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Support\Icons\Heroicon;
 
@@ -27,7 +31,7 @@ class SiteSettings extends PageBlueprint
 
     public function summary(): string
     {
-        return 'Phone, email, address, WhatsApp, social media, logo, footer, airline logos, animals and enquiry pop-ups.';
+        return 'Phone, email, address, WhatsApp, social media, logo, fonts and colours, footer, airline logos, animals and enquiry pop-ups.';
     }
 
     public function routeName(): ?string
@@ -37,7 +41,7 @@ class SiteSettings extends PageBlueprint
 
     public function metaTitle(): string
     {
-        return 'Aventra International Agency Ltd | Study, Travel & Work Without Borders';
+        return 'Aventra International Agency Ltd | Connecting Flights, Destinations and Experiences';
     }
 
     public function metaDescription(): string
@@ -78,6 +82,33 @@ class SiteSettings extends PageBlueprint
                 Fields::alt('logo_alt', 'Logo description'),
                 Fields::text('footer_tagline', 'Footer tagline', 'The short sentence under the logo in the footer.'),
                 Fields::text('copyright', 'Copyright name', 'Shown as "© [year] [name]. All rights reserved."', required: true),
+            ]),
+            $this->section('theme', 'Fonts and colours', 'The fonts, text sizes and brand colours used across the website. The banners at the top of each page keep their own font. Changes show on the website as soon as you save.', [
+                Fieldset::make('Headings')
+                    ->schema([
+                        Select::make('heading_font')->label('Font')->options(Theme::fontOptions())->required()->native(false)->searchable(),
+                        Select::make('heading_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->native(false),
+                        Select::make('heading_size')->label('Size')->options(Theme::HEADING_SIZES)->required()->native(false),
+                        Toggle::make('heading_italic')->label('Italic')->inline(false),
+                    ])
+                    ->columns(2),
+                Fieldset::make('Paragraphs')
+                    ->schema([
+                        Select::make('body_font')->label('Font')->options(Theme::fontOptions())->required()->native(false)->searchable(),
+                        Select::make('body_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->native(false),
+                        Select::make('body_size')->label('Size')->options(Theme::BODY_SIZES)->required()->native(false),
+                        Toggle::make('body_italic')->label('Italic')->inline(false),
+                    ])
+                    ->columns(2),
+                Fieldset::make('Brand colours')
+                    ->schema([
+                        ColorPicker::make('brand_colour')->label('Main brand colour')->helperText('Headings, buttons and the teal panels.')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('accent_colour')->label('Accent colour')->helperText('The gold lines, badges and highlights.')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('text_colour')->label('Paragraph text colour')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('background_colour')->label('Page background colour')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('hero_highlight_colour')->label('Home banner highlight colour')->helperText('The coloured ending of the big headline on the Home page.')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
+                    ])
+                    ->columns(2),
             ]),
             $this->section('airlines', 'Airline logos', 'The "Some of Our Airline Networks" section on the Home and Our Services pages.', [
                 ...Fields::heading(),
@@ -162,6 +193,7 @@ class SiteSettings extends PageBlueprint
                 'footer_tagline' => 'Connecting flights, destinations and experiences.',
                 'copyright' => 'Aventra International Agency Ltd',
             ],
+            'theme' => Theme::DEFAULTS,
             'airlines' => [
                 'eyebrow' => 'Flights to wherever you are going',
                 'title' => 'Some of Our Airline Networks',

@@ -3,8 +3,8 @@
     <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div class="order-2 lg:order-1">
             <p class="eyebrow mb-3">{{ $programmes['eyebrow'] }}</p>
-            <h2 class="display mb-5 text-ink font-heading font-semibold text-[1.75rem] md:text-[2rem]">{{ $programmes['title'] }}</h2>
-            <p class="body-copy mb-7 text-[1rem] max-w-lg">{{ $programmes['text'] }}</p>
+            <h2 class="display mb-5 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2rem]">{{ $programmes['title'] }}</h2>
+            <p class="body-copy mb-7 text-body max-w-lg">{{ $programmes['text'] }}</p>
             <div class="grid sm:grid-cols-2 gap-3 mb-8">
                 @foreach ($page->items('programmes', 'items') as $programme)
                     <a class="programme-tile" href="{{ \App\Cms\Links::url($programme['link'] ?? null) }}">

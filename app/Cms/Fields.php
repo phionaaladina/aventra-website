@@ -72,7 +72,13 @@ class Fields
             ->directory('videos/uploads')
             ->visibility('public')
             ->acceptedFileTypes(['video/mp4'])
-            ->maxSize(20480);
+            ->maxSize(20480)
+            // Phone videos keep their index at the end, so browsers would download the whole file before playing
+            ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file): ?string {
+                VideoFastStart::apply($file->getRealPath());
+
+                return $component->saveUploadedFile($file);
+            });
     }
 
     /**

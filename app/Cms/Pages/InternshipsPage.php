@@ -91,7 +91,7 @@ class InternshipsPage extends PageBlueprint
                 'position' => null,
             ],
             'intro' => [
-                'eyebrow' => 'Work and gain experience abroad',
+                'eyebrow' => '',
                 'title' => 'Choose your internship programme',
                 'intro' => 'Explore paid hospitality internships in France, Hong Kong and Thailand, as well as other seasonal opportunities. Open a programme to see its details and apply online.',
             ],

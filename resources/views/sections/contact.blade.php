@@ -8,9 +8,9 @@
     <div class="wrap contact-hero-inner grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-14 items-start">
         <div class="contact-hero-text">
             <p class="eyebrow mb-3">{{ $section['eyebrow'] }}</p>
-            <h1 class="display mb-4 text-ink font-heading font-semibold text-[2rem] md:text-[2.5rem]">{{ $section['title'] }}</h1>
+            <h1 class="display mb-4 text-ink font-heading heading-size-[2rem] md:heading-size-[2.5rem]">{{ $section['title'] }}</h1>
             @if (filled($section['intro']))
-                <p class="mb-8 max-w-md leading-[1.65] text-muted text-[1.0625rem]">{{ $section['intro'] }}</p>
+                <p class="mb-8 max-w-md leading-[1.65] text-muted text-body">{{ $section['intro'] }}</p>
             @endif
             <address class="contact-details not-italic">
                 <p class="contact-row">
@@ -40,8 +40,8 @@
         </div>
 
         <div class="card contact-form-card p-6 md:p-9">
-            <h3 class="display mb-2 text-ink font-heading font-semibold text-[1.25rem]">{{ $section['form_title'] }}</h3>
-            <p class="body-copy mb-6 text-[0.95rem]">{{ $section['form_intro'] }}</p>
+            <h3 class="display mb-2 text-ink font-heading heading-size-[1.25rem]">{{ $section['form_title'] }}</h3>
+            <p class="body-copy mb-6 text-body">{{ $section['form_intro'] }}</p>
             {{-- Posts to EnquiryController as a general enquiry; links from "Enquire about…" buttons pass ?interest= to label the message --}}
             <form id="contact-form" class="enquiry-form form-grid" novalidate method="post" action="{{ route('enquiries.store') }}">
                 @csrf
