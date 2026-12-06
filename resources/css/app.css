@@ -754,6 +754,8 @@
     @media (prefers-reduced-motion: reduce) { .hero-slide { transform: none; } }
     /* Headline in the heading font (Fraunces), with the highlighted ending in gold */
     .hero-slide-title { margin-bottom: 28px; max-width: 13em; color: #fff; font-family: var(--font-heading); font-style: var(--heading-style); font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: var(--heading-weight); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 3px #0000008c, 0 0 1px #00000099; }
+    /* Every main page title (h1) is in Manrope: the home hero slides, the page banners and the contact page */
+    h1.display, .page-hero h1.display, .hero-slide-title { font-family: Manrope, 'DM Sans', sans-serif; font-style: normal; letter-spacing: -0.02em; }
     .hero-accent { position: relative; display: inline-block; color: var(--hero-accent); font-weight: inherit; }
     .hero-accent:empty { display: none; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }

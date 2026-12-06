@@ -21,6 +21,7 @@ class Theme
         'cormorant-garamond' => ['label' => 'Cormorant Garamond (serif)', 'family' => 'Cormorant Garamond', 'fallback' => 'Georgia, serif'],
         'eb-garamond' => ['label' => 'EB Garamond (serif)', 'family' => 'EB Garamond', 'fallback' => 'Georgia, serif'],
         'source-serif-4' => ['label' => 'Source Serif (serif)', 'family' => 'Source Serif 4', 'fallback' => 'Georgia, serif'],
+        'manrope' => ['label' => 'Manrope (plain)', 'family' => 'Manrope', 'fallback' => 'sans-serif'],
         'dm-sans' => ['label' => 'DM Sans (plain)', 'family' => 'DM Sans', 'fallback' => 'sans-serif'],
         'montserrat' => ['label' => 'Montserrat (plain)', 'family' => 'Montserrat', 'fallback' => 'sans-serif'],
         'poppins' => ['label' => 'Poppins (plain)', 'family' => 'Poppins', 'fallback' => 'sans-serif'],
@@ -83,12 +84,13 @@ class Theme
     ];
 
     /**
-     * The fonts the layout always needs (page banners, buttons), as Google Fonts weights.
+     * The fonts the layout always needs (page titles, page banners, buttons), as Google Fonts weights.
      *
      * @var array<string, list<string>>
      */
     private const ALWAYS_LOADED = [
         'Montserrat' => ['0,500', '0,600', '0,700'],
+        'Manrope' => ['0,500', '0,600', '0,700'],
         'Barlow' => ['0,400', '0,500', '0,600'],
     ];
 

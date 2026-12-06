@@ -1,0 +1,117 @@
+name: Deploy to live site
+
+# Every push to main is tested, built and uploaded to the live server over FTP, then the
+# site is told to run its migrations and rebuild its caches. (The host only allows SSH from
+# one fixed IP address, which GitHub can't provide, so FTP is used instead.)
+# It can also be started by hand from the GitHub "Actions" tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at the same time; a newer push waits for the running one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_sqlite, sqlite3, zip, gd, bcmath
+          coverage: none
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build front-end assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run tests
+        run: php artisan test --compact
+
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, zip, gd, bcmath
+          coverage: none
+
+      - name: Install production PHP dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build front-end assets
+        run: |
+          npm ci
+          npm run build
+
+      # Only files that changed since the last deploy are uploaded (the first deploy uploads
+      # everything, so it is slow). Anything that lives only on the server is excluded so it
+      # is never overwritten or deleted: .env, storage/ and the CMS upload folders.
+      - name: Upload files over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .claude/**
+            **/node_modules/**
+            tests/**
+            storage/**
+            bootstrap/cache/**
+            .env
+            .env.*
+            database/database.sqlite
+            public/images/uploads/**
+            public/videos/uploads/**
+            public/storage
+            public/hot
+            .phpunit.result.cache
+            scr_rm.php
+
+      - name: Run migrations and rebuild caches on the live site
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 300 \
+            -X POST \
+            -H "Accept: application/json" \
+            -H "X-Deploy-Token: $DEPLOY_TOKEN" \
+            https://aventraug.com/deploy
