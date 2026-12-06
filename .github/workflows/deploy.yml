@@ -1,8 +1,9 @@
 name: Deploy to live site
 
-# Every push to main is tested, built and uploaded to the live server over FTP, then the
-# site is told to run its migrations and rebuild its caches. (The host only allows SSH from
-# one fixed IP address, which GitHub can't provide, so FTP is used instead.)
+# Every push to main is tested, built and packed into one zip, which is uploaded to the live
+# server over FTP; the site then unzips it, runs its migrations and rebuilds its caches
+# (public/deploy.php). The host only allows SSH from one fixed IP address, which GitHub
+# cannot provide, so FTP is used instead.
 # It can also be started by hand from the GitHub "Actions" tab.
 on:
   push:
@@ -74,44 +75,44 @@ jobs:
           npm ci
           npm run build
 
-      # Only files that changed since the last deploy are uploaded (the first deploy uploads
-      # everything, so it is slow). Anything that lives only on the server is excluded so it
-      # is never overwritten or deleted: .env, storage/ and the CMS upload folders.
-      - name: Upload files over FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          protocol: ftps
-          local-dir: ./
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            .claude/**
-            **/node_modules/**
-            tests/**
-            storage/**
-            bootstrap/cache/**
-            .env
-            .env.*
-            database/database.sqlite
-            public/images/uploads/**
-            public/videos/uploads/**
-            public/storage
-            public/hot
-            .phpunit.result.cache
-            scr_rm.php
+      # The whole site goes up as ONE zip file: this host takes seconds per FTP command, so
+      # uploading ~20,000 separate files would take many hours. Anything that lives only on
+      # the server is left out so it is never overwritten: .env, storage/ and the CMS uploads.
+      - name: Pack the release into one zip
+        run: |
+          zip -r -q release.zip . \
+            -x '.git/*' '.github/*' '.claude/*' 'node_modules/*' 'tests/*' \
+               'storage/*' 'bootstrap/cache/*' '.env' '.env.*' \
+               'database/database.sqlite' 'public/images/uploads/*' 'public/videos/uploads/*' \
+               'public/storage' 'public/hot' '.phpunit.result.cache' 'scr_rm.php' 'release.zip'
+          ls -lh release.zip
 
-      - name: Run migrations and rebuild caches on the live site
+      # The installer script goes up on its own first, so it is always the newest version
+      # (and exists on the very first deploy), then the zip goes into storage/app, which the
+      # public cannot download. FTPS certificate checks are off because shared hosts usually
+      # present a certificate for their own server name, not the FTP name.
+      - name: Upload over FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR || './' }}
+        run: |
+          upload() {
+            curl --fail --silent --show-error --ssl-reqd --insecure --ftp-pasv --ftp-create-dirs \
+              --retry 3 --max-time 1800 \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" \
+              --upload-file "$1" "ftp://$FTP_SERVER/${FTP_SERVER_DIR}$2"
+          }
+          upload public/deploy.php public/deploy.php
+          upload release.zip storage/app/release.zip
+
+      - name: Install the release on the live site
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          curl --fail-with-body --silent --show-error --max-time 300 \
+          curl --fail-with-body --silent --show-error --max-time 900 \
             -X POST \
             -H "Accept: application/json" \
             -H "X-Deploy-Token: $DEPLOY_TOKEN" \
-            https://aventraug.com/deploy
+            https://aventraug.com/deploy.php

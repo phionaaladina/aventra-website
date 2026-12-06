@@ -1,10 +1,8 @@
 <?php
 
-use App\Http\Controllers\DeployController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\InternshipController;
 use App\Http\Controllers\SitemapController;
-use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -26,9 +24,3 @@ Route::permanentRedirect('/programs', '/study-abroad')->name('programs');
 Route::post('/enquiries', [EnquiryController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('enquiries.store');
-
-// Called by the GitHub deploy workflow; protected by the DEPLOY_TOKEN in .env instead of a CSRF token
-Route::post('/deploy', DeployController::class)
-    ->middleware('throttle:5,1')
-    ->withoutMiddleware(PreventRequestForgery::class)
-    ->name('deploy');
