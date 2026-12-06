@@ -122,8 +122,11 @@ jobs:
           for candidate in "$FTP_SERVER_DIR" "./" "aventraug.com/" "public_html/" "/home/kemmytec/aventraug.com/"; do
             [ -z "$candidate" ] && continue
             path="$(to_url_path "$candidate")"
-            if ftp --list-only "ftp://$FTP_SERVER/$path" 2>/dev/null | tr -d '\r' | grep -qx 'artisan' \
-              && ftp --list-only "ftp://$FTP_SERVER/${path}public/" 2>/dev/null | tr -d '\r' | grep -qx 'index.php'; then
+            # Each listing is read in full before it is searched: GitHub runs this with
+            # pipefail, so piping straight into "grep -q" can count a match as a failure.
+            files="$(ftp --list-only "ftp://$FTP_SERVER/$path" 2>/dev/null | tr -d '\r' || true)"
+            public_files="$(ftp --list-only "ftp://$FTP_SERVER/${path}public/" 2>/dev/null | tr -d '\r' || true)"
+            if grep -qx 'artisan' <<< "$files" && grep -qx 'index.php' <<< "$public_files"; then
               site="$path"
               found=1
               echo "Site found in: $candidate"
