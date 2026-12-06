@@ -87,12 +87,13 @@ jobs:
                'public/storage' 'public/hot' '.phpunit.result.cache' 'scr_rm.php' 'release.zip'
           ls -lh release.zip
 
-      # The site folder is found by looking for artisan and public/index.php in a few likely
-      # places (FTP_SERVER_DIR first, if set), so a wrong guess fails loudly instead of
-      # uploading somewhere the site does not run from. The installer script then goes up on
-      # its own, so it is always the newest version, and the zip goes into storage/app, which
-      # the public cannot download. FTPS certificate checks are off because shared hosts
-      # usually present a certificate for their own server name, not the FTP name.
+      # The site folder is the one holding artisan and public/. The FTP login folder is
+      # checked first, from a single listing (this host is slow to open FTP connections and
+      # may refuse rapid ones), then FTP_SERVER_DIR and a few likely subfolders. A wrong guess
+      # fails loudly instead of uploading somewhere the site does not run from. The installer
+      # script goes up on its own, so it is always the newest version, and the zip goes into
+      # storage/app, which the public cannot download. FTPS certificate checks are off because
+      # shared hosts usually present a certificate for their own server name, not the FTP name.
       - name: Upload over FTP
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -102,7 +103,20 @@ jobs:
         run: |
           ftp() {
             curl --fail --silent --show-error --ssl-reqd --insecure --ftp-pasv \
-              --retry 3 --user "$FTP_USERNAME:$FTP_PASSWORD" "$@"
+              --retry 3 --retry-all-errors --retry-delay 10 \
+              --user "$FTP_USERNAME:$FTP_PASSWORD" "$@"
+          }
+
+          # Lists a folder ("" is the login folder), one name per line. Errors are shown.
+          list_folder() {
+            ftp --list-only "ftp://$FTP_SERVER/$1" | tr -d '\r' || true
+          }
+
+          # A folder is the site if its listing has both artisan and public. The listing is
+          # searched as a whole string: GitHub runs this with pipefail, so piping a live
+          # download into "grep -q" can count a match as a failure.
+          is_site() {
+            grep -qx 'artisan' <<< "$1" && grep -qx 'public' <<< "$1"
           }
 
           # Turns a folder into the form curl wants: "" for the login folder, "%2F..." for a
@@ -114,29 +128,31 @@ jobs:
             printf '%s' "$dir"
           }
 
-          echo "Folders in the FTP login folder:"
-          ftp --list-only "ftp://$FTP_SERVER/" || true
+          login_files="$(list_folder "")"
+          echo "Files in the FTP login folder:"
+          echo "$login_files"
 
           site=""
           found=0
-          for candidate in "$FTP_SERVER_DIR" "./" "aventraug.com/" "public_html/" "/home/kemmytec/aventraug.com/"; do
-            [ -z "$candidate" ] && continue
-            path="$(to_url_path "$candidate")"
-            # Each listing is read in full before it is searched: GitHub runs this with
-            # pipefail, so piping straight into "grep -q" can count a match as a failure.
-            files="$(ftp --list-only "ftp://$FTP_SERVER/$path" 2>/dev/null | tr -d '\r' || true)"
-            public_files="$(ftp --list-only "ftp://$FTP_SERVER/${path}public/" 2>/dev/null | tr -d '\r' || true)"
-            if grep -qx 'artisan' <<< "$files" && grep -qx 'index.php' <<< "$public_files"; then
-              site="$path"
-              found=1
-              echo "Site found in: $candidate"
-              break
-            fi
-            echo "Not the site folder: $candidate"
-          done
+          if is_site "$login_files"; then
+            found=1
+            echo "Site found in: the FTP login folder"
+          else
+            for candidate in "$FTP_SERVER_DIR" "aventraug.com/" "public_html/"; do
+              [ -z "$candidate" ] || [ "$candidate" = "./" ] && continue
+              path="$(to_url_path "$candidate")"
+              if is_site "$(list_folder "$path")"; then
+                site="$path"
+                found=1
+                echo "Site found in: $candidate"
+                break
+              fi
+              echo "Not the site folder: $candidate"
+            done
+          fi
 
           if [ "$found" != 1 ]; then
-            echo "::error::Could not find the site folder (one with artisan and public/index.php) over FTP. Set the FTP_SERVER_DIR secret to it, relative to the folders listed above."
+            echo "::error::Could not find the site folder (one with artisan and public) over FTP. Set the FTP_SERVER_DIR secret to it, relative to the FTP login folder listed above."
             exit 1
           fi
 
