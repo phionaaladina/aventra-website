@@ -3,6 +3,6 @@
 @section('content')
     @include('partials.page-hero')
     @include('sections.study-abroad')
-    @include('sections.careers')
-    @include('sections.cta')
+    @includeWhen($page->shows('internships'), 'sections.careers')
+    @includeWhen($page->shows('cta'), 'sections.cta')
 @endsection

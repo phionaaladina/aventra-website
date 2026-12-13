@@ -12,7 +12,7 @@
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="wrap header-bar flex items-center justify-between gap-5">
         <a href="{{ route('home') }}" aria-label="Aventra home" class="shrink-0">
-            <img class="header-logo" width="514" height="317" loading="eager" alt="{{ $site->section('brand')['logo_alt'] }}" src="{{ asset($site->section('brand')['logo']) }}">
+            <img class="header-logo" width="698" height="428" loading="eager" alt="{{ $site->section('brand')['logo_alt'] }}" src="{{ asset($site->section('brand')['logo']) }}">
         </a>
         <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-6 whitespace-nowrap">
             <ul class="flex items-center gap-0.5">

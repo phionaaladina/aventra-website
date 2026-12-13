@@ -70,7 +70,7 @@ class FaqsPage extends PageBlueprint
                     ['question' => 'How do I request a tour or wildlife safari quote?', 'answer' => 'Select a destination and enter your preferred dates, traveller count and requirements in the destination enquiry form. Aventra can then check availability and provide a quotation. Submitting the form does not confirm a booking.'],
                     ['question' => 'Are tour dates, safari inclusions or prices confirmed?', 'answer' => 'No fixed departures or prices have been supplied for publication. Dates, itineraries, accommodation and inclusions depend on the specific proposal; enquire for current options.'],
                     ['question' => 'What documents or eligibility requirements will I need?', 'answer' => 'They depend on the programme, destination and relevant institution or authority. Contact Aventra about your chosen route before preparing or submitting documents; do not send sensitive identity documents through these forms.'],
-                    ['question' => 'How can I contact Aventra about an enquiry?', 'answer' => 'Use the relevant enquiry form, email info@aventraug.com, or call or WhatsApp +256 786 306 670.'],
+                    ['question' => 'How can I contact Aventra about an enquiry?', 'answer' => 'Use the relevant enquiry form, email info@aventraug.com, call +256 786 306 670, or WhatsApp +256 732 971 247.'],
                 ],
             ],
             'cta' => [

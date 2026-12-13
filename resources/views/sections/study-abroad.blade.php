@@ -2,6 +2,7 @@
     $study = $page->section('study');
     $scholarships = $page->section('scholarships');
 @endphp
+@if ($page->shows('study'))
 <section id="study-programmes" class="section-pad overflow-hidden">
     <div class="wrap">
         <article id="study" class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -38,6 +39,7 @@
         </article>
     </div>
 </section>
+@endif
 
 {{-- Scholarships: the China and UK cards side by side (country name over the photo, fact tags, short text), then the IELTS panel across the full width --}}
 @php
@@ -53,6 +55,7 @@
     ];
     $defaultSkillIcon = '<path d="M20 6 9 17l-5-5"/>';
 @endphp
+@if ($page->shows('scholarships'))
 <section id="scholarships-ielts" class="section-pad bg-mist">
     <div class="wrap">
         <div class="max-w-3xl mb-10">
@@ -137,3 +140,4 @@
         </article>
     </div>
 </section>
+@endif

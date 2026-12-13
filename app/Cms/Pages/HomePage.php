@@ -150,7 +150,6 @@ class HomePage extends PageBlueprint
                 Fields::cards('items', 'Programme tiles', 'Programme', [
                     Fields::text('title', 'Programme', required: true),
                     Fields::icon(),
-                    Fields::text('text', 'Short description'),
                     Fields::link('link', 'Tile goes to'),
                 ]),
                 Fields::text('button', 'Button text', 'Goes to the Study Abroad page.', required: true),
@@ -174,7 +173,7 @@ class HomePage extends PageBlueprint
                     ->columnSpanFull())->values()->all(),
             ]),
             $this->section('testimonials', '9. Client testimonials', 'What clients say about Aventra. Each testimonial has a "Show on website" switch: switched off, it stays here but is hidden from the website. The three examples start switched off: replace them with real clients’ words (with their permission), then switch them on. While none is switched on, the website shows an invitation for clients to share their experience.', [
-                ...Fields::heading(intro: true),
+                ...Fields::heading(),
                 Fields::paragraph('invite_text', 'Invitation text', 'Shown while there are no testimonials yet.', rows: 2),
                 Fields::text('invite_button', 'Invitation button text', 'Goes to the Contact page.'),
                 Fields::cards('items', 'Testimonials', 'Testimonial', [
@@ -297,10 +296,10 @@ class HomePage extends PageBlueprint
                 'title' => 'Study Abroad & Internships',
                 'text' => 'Admissions, scholarships, language preparation and internships abroad, with guidance from your first question to arrival.',
                 'items' => [
-                    ['title' => 'Study Abroad', 'text' => 'Courses, admissions and application guidance.', 'link' => 'study-abroad#study', 'icon' => 'graduation'],
-                    ['title' => 'China Scholarships', 'text' => 'Ongoing opportunities to study in China.', 'link' => 'study-abroad#china-scholarships', 'icon' => 'award'],
-                    ['title' => 'IELTS Preparation', 'text' => 'Listening, Reading, Writing and Speaking.', 'link' => 'study-abroad#ielts', 'icon' => 'book'],
-                    ['title' => 'Internships Abroad', 'text' => 'Hospitality internships in hotels, restaurants and tourism abroad.', 'link' => 'study-abroad#hospitality', 'icon' => 'briefcase'],
+                    ['title' => 'Study Abroad', 'link' => 'study-abroad#study', 'icon' => 'graduation'],
+                    ['title' => 'China Scholarships', 'link' => 'study-abroad#china-scholarships', 'icon' => 'award'],
+                    ['title' => 'IELTS Preparation', 'link' => 'study-abroad#ielts', 'icon' => 'book'],
+                    ['title' => 'Internships Abroad', 'link' => 'study-abroad#hospitality', 'icon' => 'briefcase'],
                 ],
                 'button' => 'View all programmes',
                 'image' => 'images/students-walking-together-on-a-university-campus.jpg',
@@ -338,7 +337,6 @@ class HomePage extends PageBlueprint
             'testimonials' => [
                 'eyebrow' => 'What our clients say',
                 'title' => 'Client testimonials',
-                'intro' => 'Travellers, students and interns share their experience of planning with Aventra.',
                 'invite_text' => 'Travelled, studied or interned abroad with Aventra? We would love to hear how it went and share your story with future clients.',
                 'invite_button' => 'Share Your Experience',
                 'items' => self::SAMPLE_TESTIMONIALS,

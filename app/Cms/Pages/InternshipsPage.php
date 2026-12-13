@@ -12,6 +12,14 @@ use Filament\Forms\Components\Select;
  */
 class InternshipsPage extends PageBlueprint
 {
+    /**
+     * The programme list is the whole page, so its parts always show.
+     */
+    public function canHide(string $key): bool
+    {
+        return false;
+    }
+
     public function slug(): string
     {
         return 'internships';

@@ -5,7 +5,7 @@
     ->filter(fn (array $item): bool => filled($item['quote'] ?? null) && filled($item['name'] ?? null) && ($item['visible'] ?? true)))
 <section id="testimonials" class="section-pad">
     <div class="wrap">
-        <x-section-heading :eyebrow="$testimonials['eyebrow']" :title="$testimonials['title']" :intro="$testimonials['intro'] ?? null"/>
+        <x-section-heading centered :eyebrow="$testimonials['eyebrow']" :title="$testimonials['title']"/>
         @if ($items->isNotEmpty())
             <div class="testimonial-grid">
                 @foreach ($items as $item)

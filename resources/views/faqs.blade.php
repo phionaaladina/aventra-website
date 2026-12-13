@@ -2,6 +2,6 @@
 
 @section('content')
     @include('partials.page-hero')
-    @include('sections.faqs')
-    @include('sections.cta')
+    @includeWhen($page->shows('faqs'), 'sections.faqs')
+    @includeWhen($page->shows('cta'), 'sections.cta')
 @endsection

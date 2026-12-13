@@ -3,5 +3,5 @@
 @section('content')
     @include('partials.page-hero')
     @include('sections.tours')
-    @include('sections.cta')
+    @includeWhen($page->shows('cta'), 'sections.cta')
 @endsection

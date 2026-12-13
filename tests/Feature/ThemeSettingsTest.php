@@ -13,11 +13,13 @@ class ThemeSettingsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_starting_theme_keeps_the_built_in_heading_font_and_loads_dm_sans(): void
+    public function test_starting_theme_uses_manrope_headings_and_loads_dm_sans(): void
     {
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700', false)
+            ->assertSee('family=Manrope:ital,wght@0,400;0,500;0,600;0,700;0,800', false)
+            ->assertSee('--heading-weight: 700;', false)
             ->assertDontSee('family=Fraunces', false)
             ->assertDontSee('--font-heading:', false)
             ->assertSee('--teal: #168f98; --ink: #168f98;', false);

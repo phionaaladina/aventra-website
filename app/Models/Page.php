@@ -94,6 +94,14 @@ class Page extends Model
     }
 
     /**
+     * Whether a section is switched on (sections are shown until an admin turns them off).
+     */
+    public function shows(string $key): bool
+    {
+        return ($this->content[$key]['visible'] ?? true) !== false;
+    }
+
+    /**
      * Every section with defaults filled in, as the admin form expects it.
      *
      * @return array<string, array<string, mixed>>
@@ -102,7 +110,19 @@ class Page extends Model
     {
         $sections = array_keys($this->blueprint()->defaults() + ($this->content ?? []));
 
-        return collect($sections)->mapWithKeys(fn (string $key) => [$key => $this->section($key)])->all();
+        return collect($sections)->mapWithKeys(fn (string $key) => [$key => $this->sectionForEditing($key)])->all();
+    }
+
+    /**
+     * One section as the admin form expects it: a section never saved with its on/off switch counts as on.
+     *
+     * @return array<string, mixed>
+     */
+    public function sectionForEditing(string $key): array
+    {
+        return $this->blueprint()->canHide($key)
+            ? ['visible' => true, ...$this->section($key)]
+            : $this->section($key);
     }
 
     public function metaTitle(): string

@@ -1,6 +1,6 @@
-{{-- Section intro with an optional "view all" link on the right --}}
-@props(['eyebrow' => null, 'title', 'intro' => null, 'link' => null, 'linkLabel' => null])
-<div {{ $attributes->merge(['class' => 'mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5']) }}>
+{{-- Section intro with an optional "view all" link on the right; "centered" puts the words in the middle with no link --}}
+@props(['eyebrow' => null, 'title', 'intro' => null, 'link' => null, 'linkLabel' => null, 'centered' => false])
+<div {{ $attributes->merge(['class' => $centered ? 'mb-10 flex flex-col items-center text-center' : 'mb-10 flex flex-col md:flex-row md:items-end justify-between gap-5']) }}>
     <div class="max-w-2xl">
         @if (filled($eyebrow))
             <p class="eyebrow mb-3">{{ $eyebrow }}</p>

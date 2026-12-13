@@ -65,7 +65,7 @@ class EditSection extends Page
 
         $this->form->fill($isSeo
             ? ['meta_title' => $record->meta_title, 'meta_description' => $record->meta_description]
-            : ['content' => [$section => $record->section($section)]]);
+            : ['content' => [$section => $record->sectionForEditing($section)]]);
     }
 
     public static function getRelativeRouteName(Panel $panel): string
@@ -87,6 +87,7 @@ class EditSection extends Page
                 $items[] = NavigationItem::make($label)
                     ->key("content.{$slug}.{$key}")
                     ->group($blueprint->name())
+                    ->badge(fn (): ?string => WebsitePage::forSlug($slug)->shows($key) ? null : 'Hidden', color: 'gray')
                     ->url(fn (): string => static::getUrl(['page' => $slug, 'section' => $key]))
                     ->isActiveWhen(fn (): bool => original_request()->routeIs(static::getRouteName())
                         && original_request()->route('page') === $slug

@@ -3,6 +3,7 @@
     $explore = $page->section('explore');
     $cultural = $page->section('cultural');
 @endphp
+@if ($page->shows('holidays'))
 <section id="packages" class="section-pad">
     <div class="wrap">
         <div id="holidays" class="max-w-3xl mb-10">
@@ -21,6 +22,7 @@
             @endforeach
         </div>
 
+        @if ($page->shows('explore'))
         {{-- Closing prompt for destinations not listed: bright gradient banner with a compass tile and a faint globe --}}
         <div class="explore-banner mt-10">
             <svg class="explore-banner-globe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/><path d="M4.5 6.5h15"/><path d="M4.5 17.5h15"/></svg>
@@ -39,9 +41,12 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
         </div>
+        @endif
     </div>
 </section>
+@endif
 
+@if ($page->shows('cultural'))
 <section id="cultural" class="section-pad bg-mist">
     <div class="wrap">
         <div class="max-w-3xl mb-6">
@@ -60,3 +65,4 @@
         @include('sections.trip-pricing', ['kind' => 'Tour package'])
     </div>
 </section>
+@endif

@@ -11,10 +11,7 @@
                         <span class="programme-tile-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! \App\Cms\Icons::svg($programme['icon'] ?? null) !!}</svg>
                         </span>
-                        <span>
-                            <strong class="programme-tile-title">{{ $programme['title'] }}</strong>
-                            <span class="programme-tile-text">{{ $programme['text'] ?? '' }}</span>
-                        </span>
+                        <strong class="programme-tile-title">{{ $programme['title'] }}</strong>
                     </a>
                 @endforeach
             </div>

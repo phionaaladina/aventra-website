@@ -3,7 +3,7 @@
 @section('content')
     @include('partials.page-hero')
     @include('sections.flight-quote', ['prefix' => 'services-flight'])
-    @include('sections.services')
-    @include('sections.airlines')
-    @include('sections.cta')
+    @includeWhen($page->shows('services'), 'sections.services')
+    @includeWhen(\App\Models\Page::site()->shows('airlines'), 'sections.airlines')
+    @includeWhen($page->shows('cta'), 'sections.cta')
 @endsection

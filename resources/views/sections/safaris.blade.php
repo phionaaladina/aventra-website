@@ -2,6 +2,7 @@
     $local = $page->section('local');
     $regional = $page->section('regional');
 @endphp
+@if ($page->shows('local'))
 <section id="safaris" class="section-pad">
     <div class="wrap">
         <div class="max-w-3xl mb-6">
@@ -27,7 +28,9 @@
         </div>
     </div>
 </section>
+@endif
 
+@if ($page->shows('regional'))
 <section id="regional-safaris" class="section-pad bg-mist">
     <div class="wrap">
         <div class="max-w-3xl mb-10">
@@ -47,3 +50,4 @@
         @include('sections.trip-pricing', ['kind' => 'Wildlife safari'])
     </div>
 </section>
+@endif

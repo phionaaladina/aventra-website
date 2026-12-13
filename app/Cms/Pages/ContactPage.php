@@ -7,6 +7,14 @@ use App\Cms\PageBlueprint;
 
 class ContactPage extends PageBlueprint
 {
+    /**
+     * The contact details are the whole page, so they always show.
+     */
+    public function canHide(string $key): bool
+    {
+        return false;
+    }
+
     public function slug(): string
     {
         return 'contact';

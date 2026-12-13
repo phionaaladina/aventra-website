@@ -3,6 +3,6 @@
 @section('content')
     @include('partials.page-hero')
     @include('sections.about')
-    @include('sections.how-we-work')
-    @include('sections.cta')
+    @includeWhen($page->shows('how'), 'sections.how-we-work')
+    @includeWhen($page->shows('cta'), 'sections.cta')
 @endsection

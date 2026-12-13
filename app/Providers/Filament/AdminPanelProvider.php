@@ -4,6 +4,9 @@ namespace App\Providers\Filament;
 
 use App\Cms\Blueprints;
 use App\Cms\PageBlueprint;
+use App\Cms\SiteIcon;
+use App\Notifications\AdminSignInCode;
+use Filament\Auth\MultiFactor\Email\EmailAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -32,10 +35,17 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             // "Forgot password?" link on the sign-in page: emails a reset link to the admin's address (uses the site's mail settings)
             ->passwordReset()
+            // Profile page (account menu, top right): name, email, password, and turning the emailed sign-in code on or off
+            ->profile()
+            // Optional emailed sign-in code: once a staff member turns it on, each sign-in also asks for a 6-digit code
+            // sent to their email. AdminSignInCode sends it straight away (the hosting runs no queue worker).
+            ->multiFactorAuthentication([
+                EmailAuthentication::make()->codeNotification(AdminSignInCode::class),
+            ])
             ->brandName('Aventra')
-            ->brandLogo(asset('images/logo-header-transparent.png'))
+            ->brandLogo(asset('images/aventra-logo.png'))
             ->brandLogoHeight('2.75rem')
-            ->favicon(asset('favicon-32x32.png'))
+            ->favicon(fn (): string => SiteIcon::current()->url(32))
             // Bell icon at the top: a notice for each new website enquiry (sent by EnquiryController), checked every 30 seconds
             ->databaseNotifications()
             ->databaseNotificationsPolling('30s')

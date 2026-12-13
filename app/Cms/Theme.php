@@ -68,8 +68,8 @@ class Theme
      * @var array<string, string|bool>
      */
     public const DEFAULTS = [
-        'heading_font' => 'fraunces',
-        'heading_weight' => '600',
+        'heading_font' => 'manrope',
+        'heading_weight' => '700',
         'heading_italic' => false,
         'heading_size' => '1',
         'body_font' => 'dm-sans',
@@ -90,8 +90,8 @@ class Theme
      */
     private const ALWAYS_LOADED = [
         'Montserrat' => ['0,500', '0,600', '0,700'],
-        'Manrope' => ['0,500', '0,600', '0,700'],
-        'Barlow' => ['0,400', '0,500', '0,600'],
+        'Manrope' => ['0,400', '0,500', '0,600', '0,700', '0,800'],
+        'Barlow' => ['0,400', '0,500', '0,600', '0,700'],
     ];
 
     /**
@@ -162,13 +162,12 @@ class Theme
     }
 
     /**
-     * The default Fraunces Semi-bold is served from the site itself (the exact cut used in the Canva design);
-     * any other weight or italic comes from Google Fonts.
+     * The default Manrope is already loaded in every upright weight for the page titles, so it needs no extra
+     * font request; italic or any other font comes from Google Fonts.
      */
     private function usesBuiltInHeadingFont(): bool
     {
-        return $this->choice('heading_font', self::FONTS) === 'fraunces'
-            && $this->choice('heading_weight', self::WEIGHTS) === '600'
+        return $this->choice('heading_font', self::FONTS) === 'manrope'
             && ! $this->isOn('heading_italic');
     }
 

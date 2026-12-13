@@ -3,6 +3,7 @@
     $welcome = $page->section('welcome');
     $values = $page->section('values');
 @endphp
+@if ($page->shows('about'))
 <section id="about" class="section-pad">
     <div class="wrap">
         <div class="grid lg:grid-cols-2 gap-10 items-center">
@@ -22,8 +23,10 @@
         </div>
     </div>
 </section>
+@endif
 
 {{-- Welcome note: text sits on the open sky of the photo on wide screens; on phones the photo sits above the text --}}
+@if ($page->shows('welcome'))
 <section class="welcome-hero" aria-labelledby="welcome-heading">
     <img class="welcome-hero-img" loading="lazy" alt="" src="{{ asset($welcome['image']) }}"{{ \App\Cms\Media::style($welcome, 'image') }}>
     <div class="wrap welcome-hero-content">
@@ -47,7 +50,9 @@
         </div>
     </div>
 </section>
+@endif
 
+@if ($page->shows('values'))
 <section id="values" class="section-pad bg-mist">
     <div class="wrap text-center">
         @if (filled($values['eyebrow'] ?? null))
@@ -61,3 +66,4 @@
         </ul>
     </div>
 </section>
+@endif

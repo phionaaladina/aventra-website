@@ -2,6 +2,7 @@
 
 namespace App\Cms;
 
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 
 /**
@@ -53,6 +54,14 @@ abstract class PageBlueprint
     }
 
     /**
+     * Whether admins may hide a section from the website. The page banner stays, as it holds the page title.
+     */
+    public function canHide(string $key): bool
+    {
+        return $key !== 'hero';
+    }
+
+    /**
      * The section keys and their labels, in page order (for the admin sidebar).
      *
      * @return array<string, string>
@@ -83,10 +92,21 @@ abstract class PageBlueprint
             ->id($key)
             ->description($description)
             ->statePath($key)
-            ->schema($fields)
+            ->schema($this->canHide($key) ? [self::visibilityToggle(), ...$fields] : $fields)
             ->columns(2)
             ->columnSpanFull()
             ->collapsible()
             ->collapsed();
+    }
+
+    /**
+     * The on/off switch at the top of a section. Turning it off hides the section but keeps its content.
+     */
+    private static function visibilityToggle(): Toggle
+    {
+        return Toggle::make('visible')
+            ->label('Show this section on the website')
+            ->helperText('Turn off to hide this section. Its content is kept, so you can turn it back on at any time.')
+            ->columnSpanFull();
     }
 }

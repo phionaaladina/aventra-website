@@ -11,11 +11,16 @@
     @endunless
     <title>{{ $metaTitle ?? ($page ?? $site)->metaTitle() }}</title>
 
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
-    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+    {{-- Site icons: the standard Aventra icons, or the one uploaded under Site-wide settings → Logo and footer --}}
+    @php($siteIcon = \App\Cms\SiteIcon::current())
+    @if ($icoUrl = $siteIcon->icoUrl())
+        <link rel="icon" href="{{ $icoUrl }}" sizes="any">
+    @endif
+    @foreach ([96, 48, 32, 16] as $size)
+        <link rel="icon" type="image/png" sizes="{{ $size }}x{{ $size }}" href="{{ $siteIcon->url($size) }}">
+    @endforeach
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ $siteIcon->url(180) }}">
+    <link rel="manifest" href="{{ route('manifest') }}">
     <meta name="theme-color" content="#168f98">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

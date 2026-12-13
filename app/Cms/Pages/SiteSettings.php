@@ -19,6 +19,14 @@ use Filament\Support\Icons\Heroicon;
  */
 class SiteSettings extends PageBlueprint
 {
+    /**
+     * Only the airline logos are a section of their own on the pages; the rest are settings.
+     */
+    public function canHide(string $key): bool
+    {
+        return $key === 'airlines';
+    }
+
     public function slug(): string
     {
         return 'site';
@@ -78,9 +86,12 @@ class SiteSettings extends PageBlueprint
                     ->prefixIcon(Heroicon::OutlinedLink))
                 ->values()
                 ->all()),
-            $this->section('brand', 'Logo and footer', 'The logo at the top of every page and the footer at the bottom.', [
+            $this->section('brand', 'Logo and footer', 'The logo at the top of every page, the small site icon and the footer at the bottom.', [
                 Fields::image('logo', 'Logo', 'A PNG with a transparent background looks best.', required: true),
                 Fields::alt('logo_alt', 'Logo description'),
+                Fields::image('favicon', 'Site icon (favicon)', 'The small icon in browser tabs, bookmarks, phone home screens and Google search results. Use a square PNG with a transparent background, at least 512 × 512 pixels, with a simple shape that is still clear when tiny. Leave empty to use the standard Aventra icon. Google can take a few weeks to show a new icon in its results.')
+                    ->imageEditorAspectRatios(['1:1'])
+                    ->columnSpanFull(),
                 Fields::text('footer_tagline', 'Footer tagline', 'The short sentence under the logo in the footer.'),
                 Fields::text('copyright', 'Copyright name', 'Shown as "© [year] [name]. All rights reserved."', required: true),
             ]),
@@ -172,7 +183,7 @@ class SiteSettings extends PageBlueprint
                 'phone' => '+256 786 306 670',
                 'phone_2' => '+256 393 003 090',
                 'email' => 'info@aventraug.com',
-                'whatsapp' => '256786306670',
+                'whatsapp' => '256732971247',
                 'whatsapp_message' => 'Hello Aventra, I would like to make an enquiry.',
                 'address_short' => 'Aponye Complex, Ntinda · First Floor, Room 228',
                 'address_topbar' => 'Aponye Complex, Ntinda · First Floor, Room 228',
@@ -190,7 +201,7 @@ class SiteSettings extends PageBlueprint
                 'pinterest' => 'https://pin.it/3NnGcPATh',
             ],
             'brand' => [
-                'logo' => 'images/logo-header-transparent.png',
+                'logo' => 'images/aventra-logo.png',
                 'logo_alt' => 'Official Aventra International Agency Ltd logo, with teal aircraft and teal and gold swooshes',
                 'footer_tagline' => 'Connecting flights, destinations and experiences.',
                 'copyright' => 'Aventra International Agency Ltd',
