@@ -769,14 +769,15 @@
     .hero-slide.is-active { opacity: 1; visibility: visible; transform: none; }
     @media (prefers-reduced-motion: reduce) { .hero-slide { transform: none; } }
     /* Headline: big, extra-bold white type, with the highlighted ending in gold. The client wants no
-       obvious dark shadow: a thin, sharp edge under each letter and a small shadow below make the words look raised. */
-    .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.04; text-wrap: balance; text-shadow: 0 1px 0 #10282b59, 0 2px 0 #10282b40, 0 4px 6px #10282b59; }
+       obvious dark shadow: the letters look raised (embossed) by a solid edge in a darker shade of their own colour (--edge),
+       with a small shadow below. */
+    .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.04; text-wrap: balance; --edge: #fff; text-shadow: 0 0.014em 0 color-mix(in srgb, var(--edge) 88%, #10282b), 0 0.028em 0 color-mix(in srgb, var(--edge) 78%, #10282b), 0 0.042em 0 color-mix(in srgb, var(--edge) 68%, #10282b), 0 0.075em 0.09em #10282b66; }
     /* Phones: as big as "and experiences" fits on one line, so headlines take three or four lines and fill the screen */
     @media (max-width: 767px) { .hero-slide-title { font-size: min(4.2rem, calc((100vw - 40px) / 8.7)); } }
     /* Every main page title (h1) uses the heading font, always upright: the home hero slides, the page banners and the contact page */
     h1.display, .page-hero h1.display, .hero-slide-title { font-family: var(--font-heading); font-style: normal; font-weight: 800; letter-spacing: -0.02em; }
     .hero-slide-title { font-weight: 800; letter-spacing: -0.01em; }
-    .hero-accent { position: relative; display: inline-block; color: var(--hero-accent); font-weight: inherit; }
+    .hero-accent { position: relative; display: inline-block; color: var(--hero-accent); font-weight: inherit; --edge: var(--hero-accent); text-shadow: 0 0.014em 0 color-mix(in srgb, var(--edge) 88%, #5a3200), 0 0.028em 0 color-mix(in srgb, var(--edge) 78%, #5a3200), 0 0.042em 0 color-mix(in srgb, var(--edge) 68%, #5a3200), 0 0.075em 0.09em #10282b66; }
     .hero-accent:empty { display: none; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-slide .hero-btn { min-height: 58px; padding: 15px 32px; font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.01em; text-shadow: none; }
