@@ -113,13 +113,27 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     const seconds = Number(slider.dataset.slideSeconds);
     const holdMs = (Number.isFinite(seconds) && seconds > 0 ? seconds : 3.5) * 1000;
 
+    // On a slow connection a headline stays until its own video and the next one's are ready (up to 10 more seconds each
+    // time), so no video is skipped
+    const isVideoLoading = (index) => {
+        const clip = section.querySelector(`[data-slide-video="${index % slides.length}"]`);
+        return clip !== null && clip.preload !== 'none' && clip.readyState < HTMLMediaElement.HAVE_FUTURE_DATA && !section.hasAttribute('data-videos-blocked');
+    };
+
     let timer = null;
+    const advance = (deadline) => {
+        const isWaitingForOwn = isVideoLoading(current);
+        if ((isWaitingForOwn || isVideoLoading(current + 1)) && Date.now() < deadline) {
+            // A headline whose own video has only just arrived then gets its full time on screen
+            timer = setTimeout(() => (isWaitingForOwn && !isVideoLoading(current) ? start() : advance(deadline)), 250);
+            return;
+        }
+        show(current + 1);
+        start();
+    };
     const start = () => {
         clearTimeout(timer);
-        timer = setTimeout(() => {
-            show(current + 1);
-            start();
-        }, holdMs);
+        timer = setTimeout(() => advance(Date.now() + 10000), holdMs);
     };
 
     const step = (by) => {
@@ -200,12 +214,42 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
     const clipFor = (index) => clips.find((clip) => Number(clip.dataset.slideVideo) === index);
     let currentIndex = 0;
 
-    // Clips start with preload="none" (except the first two), so they don't all download at once and stall each other
+    // Clips start with preload="none" (except the first), so they don't all download at once and stall each other
     const fetchClip = (clip) => {
-        if (clip && clip.preload !== 'auto') {
+        const hasFailed = clip && (clip.error || clip.networkState === HTMLMediaElement.NETWORK_NO_SOURCE);
+        if (clip && (clip.preload !== 'auto' || hasFailed)) {
             clip.preload = 'auto';
             clip.load();
         }
+    };
+
+    // iPhones ignore preload and only download a video once it is told to play, so the next clip is started out of
+    // sight and paused again as soon as it is ready
+    const prepareClip = (clip) => {
+        fetchClip(clip);
+        if (!clip || clip.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA || !clip.paused) {
+            return;
+        }
+        clip.play()
+            .then(() => clipFor(currentIndex) !== clip && clip.pause())
+            .catch(() => {});
+    };
+
+    // A phone in battery-saving mode refuses to start videos by itself: show the still photo until the visitor touches the page
+    const onBlocked = (error) => {
+        if (error?.name !== 'NotAllowedError' || section.hasAttribute('data-videos-blocked')) {
+            return;
+        }
+        const still = section.querySelector('[data-hero-still]');
+        section.setAttribute('data-videos-blocked', '');
+        clips.forEach((clip) => clip.classList.remove('is-shown'));
+        still?.classList.add('is-shown');
+        const retry = () => {
+            section.removeAttribute('data-videos-blocked');
+            still?.classList.remove('is-shown');
+            showClipFor(currentIndex);
+        };
+        document.addEventListener('touchend', retry, { once: true, passive: true });
     };
 
     const showClipFor = (index) => {
@@ -229,8 +273,6 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         }
 
         fetchClip(clip);
-        // Fetch the next headline's clip in the background now, so it is ready when its headline comes up
-        fetchClip(clipFor((index + 1) % slideCount));
         applySpeed(clip);
         // The first clip may already be playing (autoplay): carry on rather than jump back to the start
         if (!clip.classList.contains('is-shown') || clip.paused) {
@@ -240,13 +282,16 @@ document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
         clip.play()
             .then(() => {
                 if (currentIndex !== index) {
+                    clip.pause();
                     return;
                 }
                 clip.classList.add('is-shown');
                 hideOthers();
                 main?.pause();
+                // Now that this clip has its share of the connection, fetch the next headline's clip in the background
+                prepareClip(clipFor((index + 1) % slideCount));
             })
-            .catch(() => {});
+            .catch(onBlocked);
     };
 
     slider.addEventListener('hero:slide', (event) => showClipFor(event.detail.index));

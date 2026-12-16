@@ -8,11 +8,11 @@
         <x-bg-video class="home-hero-video" :src="$hero['video']" :media="$hero" eager data-hero-video />
     @endif
     {{-- Headlines with their own video: each clip fades in over the main video while its headline shows (app.js).
-         The first clip starts playing as the page opens (before app.js loads) and the second downloads alongside it;
-         app.js fetches each later one ahead of time --}}
+         The first clip starts playing as the page opens (before app.js loads);
+         app.js fetches each later one ahead of time, one at a time --}}
     @foreach ($page->items('hero', 'slides') as $slide)
         @if (filled($slide['video'] ?? null))
-            <video @class(['home-hero-video home-hero-slide-video', 'is-shown' => $loop->first]) muted loop playsinline @if ($loop->first) autoplay @endif preload="{{ $loop->index < 2 ? 'auto' : 'none' }}" aria-hidden="true" data-slide-video="{{ $loop->index }}"{{ \App\Cms\Media::style($slide, 'video', 'video_position') }}{{ \App\Cms\Media::speedAttribute($slide, 'video') }}>
+            <video @class(['home-hero-video home-hero-slide-video', 'is-shown' => $loop->first]) muted loop playsinline @if ($loop->first) autoplay @endif preload="{{ $loop->first ? 'auto' : 'none' }}" aria-hidden="true" data-slide-video="{{ $loop->index }}"{{ \App\Cms\Media::style($slide, 'video', 'video_position') }}{{ \App\Cms\Media::speedAttribute($slide, 'video') }}>
                 {{ \App\Cms\Media::videoSources($slide['video']) }}
             </video>
         @endif

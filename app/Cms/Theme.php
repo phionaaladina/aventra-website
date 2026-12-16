@@ -37,7 +37,7 @@ class Theme
     /**
      * @var array<string, string>
      */
-    public const WEIGHTS = ['400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold', '800' => 'Extra bold'];
+    public const WEIGHTS = ['400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold', '800' => 'Extra bold', '900' => 'Heaviest'];
 
     /**
      * @var array<string, string>
@@ -84,11 +84,11 @@ class Theme
     ];
 
     /**
-     * Every upright thickness, as Google Fonts styles. A font without an extra-bold uses its bold instead.
+     * Every upright thickness, as Google Fonts styles. A font without the heaviest ones uses its boldest instead.
      *
      * @var list<string>
      */
-    private const UPRIGHT = ['0,400', '0,500', '0,600', '0,700', '0,800'];
+    private const UPRIGHT = ['0,400', '0,500', '0,600', '0,700', '0,800', '0,900'];
 
     /**
      * @param  array<string, mixed>  $settings  The saved "theme" section of the site-wide settings.

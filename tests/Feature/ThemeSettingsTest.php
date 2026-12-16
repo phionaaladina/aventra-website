@@ -18,7 +18,7 @@ class ThemeSettingsTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&amp;display=swap', false)
+            ->assertSee('css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&amp;display=swap', false)
             ->assertSee("--font-heading: 'Montserrat', sans-serif;", false)
             ->assertSee("--font-body: 'Montserrat', sans-serif;", false)
             ->assertSee('--heading-weight: 700;', false)
@@ -44,7 +44,7 @@ class ThemeSettingsTest extends TestCase
 
         $this->get(route('about'))
             ->assertOk()
-            ->assertSee('family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700', false)
+            ->assertSee('family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700', false)
             ->assertSee('family=Poppins:ital,wght@', false)
             ->assertSee("--font-heading: 'Playfair Display', Georgia, serif; --heading-weight: 700; --heading-style: italic; --heading-scale: 1.08; --font-body: 'Poppins', sans-serif;", false)
             ->assertSee('--body-size: 1.225rem;', false)

@@ -548,24 +548,18 @@
     /* Inner-page hero: fixed height (not vh) image banner with an ink overlay */
     .page-hero { position: relative; display: flex; align-items: center; min-height: 340px; overflow: hidden; background: var(--teal); }
     .page-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .page-hero-panel { display: inline-block; max-width: min(100%, 640px); text-shadow: 0 1px 2px #000000b3, 0 2px 6px #00000080, 0 0 1px #000000b3; }
+    .page-hero-panel { display: inline-block; max-width: min(100%, 640px); text-shadow: 0 1px 0 #10282b59, 0 2px 0 #10282b40, 0 4px 6px #10282b59; }
     .page-hero-panel h1 { margin-bottom: 6px; }
     /* Dark text for banners whose photo is light on the left (Banner → Text colour in the admin) */
     .page-hero.is-dark-text .page-hero-panel { text-shadow: 0 1px 2px #ffffffcc, 0 0 12px #ffffff99; }
-    .page-hero.is-dark-text .page-hero-panel h1, .page-hero.is-dark-text .page-hero-crumbs [aria-current] { color: var(--ink); }
-    .page-hero.is-dark-text .page-hero-crumbs, .page-hero.is-dark-text .page-hero-crumbs a { color: #1f3a3c; }
+    .page-hero.is-dark-text .page-hero-panel h1 { color: var(--ink); }
     .page-hero.is-dark-text .page-hero-tagline { color: var(--brand-orange); }
     /* The small tagline under each inner-page banner title has no shadow */
     .page-hero-panel .page-hero-tagline { text-shadow: none; }
-    .page-hero-panel .page-hero-crumbs { margin-bottom: 18px; }
     .page-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
     .page-hero-content { position: relative; z-index: 2; padding-block: 48px; }
     .page-hero-content h1 { line-height: 1.12; }
     .page-hero-tagline { color: var(--brand-orange); font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 600; }
-    .page-hero-crumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 44px; color: #e2f3f3; font-size: 0.875rem; }
-    .page-hero-crumbs a { color: #e2f3f3; text-decoration: none; }
-    .page-hero-crumbs a:hover { color: #fff; text-decoration: underline; }
-    .page-hero-crumbs [aria-current] { color: #fff; }
 
     /* Scroll animations (classes added by app.js) */
     .scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--teal), var(--gold)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
@@ -763,26 +757,25 @@
     .home-hero-slide-video.is-shown { opacity: 1; }
     .home-hero-still { display: none; }
     .home-hero-still.is-shown { display: block; }
-    /* No shade or tint over the videos: the client wants their natural colours. The text stands out by its own shadow. */
-    .home-hero-content { text-shadow: 0 1px 2px #00000080; }
+    /* No shade or tint over the videos: the client wants their natural colours. The text stands out by its size and weight. */
     .home-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
     .home-hero-content { position: relative; z-index: 2; display: flex; flex: 1; align-items: center; justify-content: flex-start; padding-block: 56px; }
 
     /* Hero text: white type straight on the shaded video holding a small slideshow (app.js): bold title
        with a gold highlighted ending, two buttons and back / forward arrows */
-    .hero-box { width: min(100%, 900px); text-align: left; color: #fff; }
+    .hero-box { width: min(100%, 960px); text-align: left; color: #fff; }
     .hero-slides { display: grid; }
     .hero-slide { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.6s; }
     .hero-slide.is-active { opacity: 1; visibility: visible; transform: none; }
     @media (prefers-reduced-motion: reduce) { .hero-slide { transform: none; } }
-    /* Headline: big, extra-bold white type with the highlighted ending in gold. A wide soft shadow plus a tight one
-       make it stand out on any part of the video, light or dark. */
-    .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 5.2vw, 4.4rem); font-weight: 800; line-height: 1.04; text-wrap: balance; text-shadow: 0 0 2px #000000b3, 0 2px 4px #000000a6, 0 3px 14px #0000008c; }
+    /* Headline: big, extra-bold white type, with the highlighted ending in gold. The client wants no
+       obvious dark shadow: a thin, sharp edge under each letter and a small shadow below make the words look raised. */
+    .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.04; text-wrap: balance; text-shadow: 0 1px 0 #10282b59, 0 2px 0 #10282b40, 0 4px 6px #10282b59; }
     /* Phones: never wider than "Connecting flights," needs, so the headline stays on three lines */
-    @media (max-width: 767px) { .hero-slide-title { font-size: min(2.5rem, calc((100vw - 108px) / 9.8)); } }
+    @media (max-width: 767px) { .hero-slide-title { font-size: min(3.6rem, calc((100vw - 40px) / 10.15)); } }
     /* Every main page title (h1) uses the heading font, always upright: the home hero slides, the page banners and the contact page */
     h1.display, .page-hero h1.display, .hero-slide-title { font-family: var(--font-heading); font-style: normal; font-weight: 800; letter-spacing: -0.02em; }
-    .hero-slide-title { letter-spacing: -0.03em; }
+    .hero-slide-title { font-weight: 800; letter-spacing: -0.01em; }
     .hero-accent { position: relative; display: inline-block; color: var(--hero-accent); font-weight: inherit; }
     .hero-accent:empty { display: none; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -819,10 +812,11 @@
     }
     @media (prefers-reduced-motion: reduce) { .hero-photo, .hero-photo.is-shown { transform: none; } }
     @media (max-width: 767px) {
-        .hero-arrow { width: 38px; height: 38px; }
-        .hero-arrow-prev { left: 8px; }
-        .hero-arrow-next { right: 8px; }
-        .home-hero-content { padding-inline: 54px; }
+        /* The arrows sit together at the bottom left, so the headline can be as wide as the screen */
+        .hero-arrow { top: auto; bottom: 24px; transform: none; width: 42px; height: 42px; }
+        .hero-arrow-prev { left: 20px; }
+        .hero-arrow-next { right: auto; left: 72px; }
+        .home-hero-content { padding-inline: 20px; padding-bottom: 88px; }
     }
     .hero-eyebrow { display: flex; align-items: center; gap: 14px; color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
     .hero-eyebrow::before { content: ''; width: 28px; height: 2px; border-radius: 2px; background: var(--gold); flex-shrink: 0; }

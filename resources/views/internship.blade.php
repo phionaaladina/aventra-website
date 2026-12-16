@@ -13,13 +13,6 @@
         <img class="page-hero-img" loading="eager" alt="{{ $programme['alt'] ?? '' }}" src="{{ asset($programme['image']) }}"{{ \App\Cms\Media::style($programme, 'image') }}>
         <div class="wrap page-hero-content">
             <div class="page-hero-panel">
-                <nav aria-label="Breadcrumb" class="page-hero-crumbs">
-                    <a href="{{ route('home') }}">Home</a>
-                    <span aria-hidden="true">/</span>
-                    <a href="{{ route('internships') }}">{{ $page->section('hero')['title'] }}</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">{{ $programme['country'] }}</span>
-                </nav>
                 <h1 class="display mb-3 text-white font-heading font-semibold text-[2.25rem] md:text-[2.75rem]">{{ $programme['country'] }}</h1>
                 <p class="page-hero-tagline">{{ $page->section('hero')['title'] }}</p>
             </div>

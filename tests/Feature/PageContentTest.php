@@ -149,7 +149,7 @@ class PageContentTest extends TestCase
 
         $this->assertNotEmpty($clips);
         foreach ($clips as [$tag, $index]) {
-            $this->assertStringContainsString((int) $index < 2 ? 'preload="auto"' : 'preload="none"', $tag);
+            $this->assertStringContainsString((int) $index === 0 ? 'preload="auto"' : 'preload="none"', $tag);
             if ($index === '0') {
                 $this->assertStringContainsString(' autoplay ', $tag);
                 $this->assertStringContainsString('is-shown', $tag);
@@ -307,5 +307,12 @@ class PageContentTest extends TestCase
             ->assertOk()
             ->assertSee('Fly with us')
             ->assertSee('href="'.route('home').'"', false);
+    }
+
+    public function test_page_banners_show_no_home_and_page_name_line(): void
+    {
+        foreach ([route('tours'), route('safaris'), route('internships'), route('internships.show', 'france'), route('contact')] as $url) {
+            $this->get($url)->assertOk()->assertDontSee('aria-label="Breadcrumb"', false);
+        }
     }
 }
