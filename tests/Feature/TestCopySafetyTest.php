@@ -37,13 +37,13 @@ class TestCopySafetyTest extends TestCase
         $this->assertSame('log', config('mail.default'));
     }
 
-    public function test_test_copy_shows_a_test_site_strip_and_the_live_site_does_not(): void
+    public function test_test_copy_looks_like_the_live_site_but_is_kept_out_of_google(): void
     {
         $this->app['env'] = 'staging';
-        $this->get(route('home'))->assertSee('TEST SITE');
+        $this->get(route('home'))->assertDontSee('TEST SITE')->assertSee('noindex, nofollow', false);
 
         $this->app['env'] = 'production';
-        $this->get(route('home'))->assertDontSee('TEST SITE');
+        $this->get(route('home'))->assertDontSee('noindex, nofollow', false);
     }
 
     /**

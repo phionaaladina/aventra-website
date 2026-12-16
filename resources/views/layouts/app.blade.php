@@ -35,7 +35,6 @@
     <style>:root { {!! $theme->cssVariables() !!} }</style>
 </head>
 <body>
-    @include('partials.test-site-banner')
     <div id="top" class="site-shell">
         @include('partials.header')
 
