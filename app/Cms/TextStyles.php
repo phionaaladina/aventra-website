@@ -23,7 +23,7 @@ class TextStyles
      */
     public const KINDS = [
         'banner_title' => [
-            'label' => 'Home video headline', 'designed' => 80, 'min' => 36, 'max' => 90, 'weight' => '800', 'heading' => true, 'phone' => 0.72,
+            'label' => 'Home video headline', 'designed' => 80, 'min' => 36, 'max' => 90, 'weight' => '800', 'heading' => true, 'phone' => 0.84,
             'rules' => ['.hero-slide-title' => 1],
             'sample' => 'Safaris in Uganda',
         ],
@@ -116,10 +116,10 @@ class TextStyles
             }
         }
 
-        // In between, the home headline keeps growing with the screen (and on phones stays narrow enough for three lines), and the menu closes up on small laptops
+        // In between, the home headline keeps growing with the screen (and on phones stays narrow enough for its longest words), and the menu closes up on small laptops
         if (($size = $this->size('banner_title')) !== null) {
             $css .= '@media (min-width: 768px) { .hero-slide-title { font-size: min('.round($size * 6 / 80, 3)."vw, {$this->rem($size)}) !important; } } ";
-            $css .= "@media (max-width: 767px) { .hero-slide-title { font-size: min({$this->rem($size * self::KINDS['banner_title']['phone'])}, calc((100vw - 40px) / 10.15)) !important; } } ";
+            $css .= "@media (max-width: 767px) { .hero-slide-title { font-size: min({$this->rem($size * self::KINDS['banner_title']['phone'])}, calc((100vw - 40px) / 8.7)) !important; } } ";
         }
 
         if (($size = $this->size('menu')) !== null) {

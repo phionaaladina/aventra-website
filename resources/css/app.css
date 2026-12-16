@@ -771,8 +771,8 @@
     /* Headline: big, extra-bold white type, with the highlighted ending in gold. The client wants no
        obvious dark shadow: a thin, sharp edge under each letter and a small shadow below make the words look raised. */
     .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.04; text-wrap: balance; text-shadow: 0 1px 0 #10282b59, 0 2px 0 #10282b40, 0 4px 6px #10282b59; }
-    /* Phones: never wider than "Connecting flights," needs, so the headline stays on three lines */
-    @media (max-width: 767px) { .hero-slide-title { font-size: min(3.6rem, calc((100vw - 40px) / 10.15)); } }
+    /* Phones: as big as "and experiences" fits on one line, so headlines take three or four lines and fill the screen */
+    @media (max-width: 767px) { .hero-slide-title { font-size: min(4.2rem, calc((100vw - 40px) / 8.7)); } }
     /* Every main page title (h1) uses the heading font, always upright: the home hero slides, the page banners and the contact page */
     h1.display, .page-hero h1.display, .hero-slide-title { font-family: var(--font-heading); font-style: normal; font-weight: 800; letter-spacing: -0.02em; }
     .hero-slide-title { font-weight: 800; letter-spacing: -0.01em; }
@@ -816,7 +816,8 @@
         .hero-arrow { top: auto; bottom: 24px; transform: none; width: 42px; height: 42px; }
         .hero-arrow-prev { left: 20px; }
         .hero-arrow-next { right: auto; left: 72px; }
-        .home-hero-content { padding-inline: 20px; padding-bottom: 88px; }
+        .home-hero-content { padding: 84px 20px; }
+        .hero-slide { justify-content: center; }
     }
     .hero-eyebrow { display: flex; align-items: center; gap: 14px; color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
     .hero-eyebrow::before { content: ''; width: 28px; height: 2px; border-radius: 2px; background: var(--gold); flex-shrink: 0; }
@@ -1022,7 +1023,8 @@
         .wide { grid-column: auto; }
         :root { --header-h: calc(80px + var(--topbar-h)); }
         .header-logo { height: 66px; }
-        .home-hero { min-height: 600px; }
+        /* About two thirds of a phone screen, so the next section shows below the video */
+        .home-hero { min-height: clamp(420px, 64svh, 560px); }
         .whatsapp-float-icon { width: 52px; height: 52px; }
         .whatsapp-float-label { display: none; }
         .site-footer { padding-bottom: 72px; }
