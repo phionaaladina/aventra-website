@@ -68,11 +68,11 @@ class Theme
      * @var array<string, string|bool>
      */
     public const DEFAULTS = [
-        'heading_font' => 'manrope',
+        'heading_font' => 'montserrat',
         'heading_weight' => '700',
         'heading_italic' => false,
         'heading_size' => '1',
-        'body_font' => 'dm-sans',
+        'body_font' => 'montserrat',
         'body_weight' => '400',
         'body_italic' => false,
         'body_size' => '1.15rem',
@@ -80,18 +80,7 @@ class Theme
         'accent_colour' => '#efc33a',
         'text_colour' => '#466267',
         'background_colour' => '#f8f7f2',
-        'hero_highlight_colour' => '#f0b545',
-    ];
-
-    /**
-     * The fonts the layout always needs (page titles, page banners, buttons), as Google Fonts weights.
-     *
-     * @var array<string, list<string>>
-     */
-    private const ALWAYS_LOADED = [
-        'Montserrat' => ['0,500', '0,600', '0,700'],
-        'Manrope' => ['0,400', '0,500', '0,600', '0,700', '0,800'],
-        'Barlow' => ['0,400', '0,500', '0,600', '0,700'],
+        'hero_highlight_colour' => '#ffc400',
     ];
 
     /**
@@ -108,18 +97,26 @@ class Theme
     }
 
     /**
-     * The Google Fonts stylesheet link for the chosen fonts and the fonts the layout always uses.
+     * The Google Fonts stylesheet link for the chosen fonts. Page titles are always upright and bold, so the heading
+     * font loads that as well as the chosen style.
      */
     public function googleFontsUrl(): string
     {
-        $families = self::ALWAYS_LOADED;
+        $families = [
+            $this->font('body_font')['family'] => ['0,400', '0,500', '0,600', '0,700', '1,400', '1,500', '1,600', '1,700'],
+        ];
 
-        $bodyFamily = $this->font('body_font')['family'];
-        $families[$bodyFamily] = [...($families[$bodyFamily] ?? []), '0,400', '0,500', '0,600', '0,700', '1,400', '1,500', '1,600', '1,700'];
+        $headingFamily = $this->font('heading_font')['family'];
+        $families[$headingFamily] = [
+            ...($families[$headingFamily] ?? []),
+            '0,600',
+            '0,700',
+            ($this->isOn('heading_italic') ? '1,' : '0,').$this->choice('heading_weight', self::WEIGHTS),
+        ];
 
-        if (! $this->usesBuiltInHeadingFont()) {
-            $headingFamily = $this->font('heading_font')['family'];
-            $families[$headingFamily] = [...($families[$headingFamily] ?? []), ($this->isOn('heading_italic') ? '1,' : '0,').$this->choice('heading_weight', self::WEIGHTS)];
+        // The extra-bold of the home banner; not every font on the list has one, and those use their bold instead
+        if (isset($families['Montserrat'])) {
+            $families['Montserrat'][] = '0,800';
         }
 
         $query = collect($families)->map(function (array $styles, string $family): string {
@@ -138,7 +135,7 @@ class Theme
     public function cssVariables(): string
     {
         $variables = [
-            '--font-heading' => $this->usesBuiltInHeadingFont() ? null : $this->fontStack('heading_font'),
+            '--font-heading' => $this->fontStack('heading_font'),
             '--heading-weight' => $this->choice('heading_weight', self::WEIGHTS),
             '--heading-style' => $this->isOn('heading_italic') ? 'italic' : 'normal',
             '--heading-scale' => $this->choice('heading_size', self::HEADING_SIZES),
@@ -159,16 +156,6 @@ class Theme
             ->filter()
             ->map(fn (string $value, string $name): string => "{$name}: {$value};")
             ->implode(' ');
-    }
-
-    /**
-     * The default Manrope is already loaded in every upright weight for the page titles, so it needs no extra
-     * font request; italic or any other font comes from Google Fonts.
-     */
-    private function usesBuiltInHeadingFont(): bool
-    {
-        return $this->choice('heading_font', self::FONTS) === 'manrope'
-            && ! $this->isOn('heading_italic');
     }
 
     private function fontStack(string $setting): string

@@ -7,7 +7,7 @@
             <article class="card">
                 <img class="card-img" loading="lazy" decoding="async" alt="Adults studying in a modern library" src="{{ asset('images/adults-studying-in-a-modern-library.jpg') }}">
                 <div class="p-7">
-                    <h3 class="display mb-3 leading-[normal] text-ink font-heading heading-size-[1.1875rem]">Study Abroad</h3>
+                    <h3 class="display mb-3 leading-[normal] text-ink font-heading heading-size-[1.5rem]">Study Abroad</h3>
                     <p class="body-copy mb-5 leading-[normal] text-muted text-body">Explore courses, admissions, scholarships and practical preparation for international study.</p>
                     <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('study-abroad') }}#study">Explore Study Abroad</a>
                 </div>
@@ -15,7 +15,7 @@
             <article class="card">
                 <img class="card-img" loading="lazy" decoding="async" alt="Passengers waiting beside aircraft at an airport terminal" src="{{ asset('images/passengers-waiting-beside-aircraft-at-an-airport-t.jpg') }}">
                 <div class="p-7">
-                    <h3 class="display mb-3 leading-[normal] text-ink font-heading heading-size-[1.1875rem]">Air Ticketing</h3>
+                    <h3 class="display mb-3 leading-[normal] text-ink font-heading heading-size-[1.5rem]">Air Ticketing</h3>
                     <p class="body-copy mb-5 leading-[normal] text-muted text-body">Ask about flights, reservations, changes and travel arrangements.</p>
                     <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ route('services') }}#air-ticketing">Explore Air Ticketing</a>
                 </div>

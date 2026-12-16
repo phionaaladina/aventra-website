@@ -42,7 +42,7 @@
         </div>
 
         <div class="card contact-form-card p-6 md:p-9">
-            <h3 class="display mb-2 text-ink font-heading heading-size-[1.25rem]">{{ $section['form_title'] }}</h3>
+            <h3 class="display mb-2 text-ink font-heading heading-size-[1.5rem]">{{ $section['form_title'] }}</h3>
             <p class="body-copy mb-6 text-body">{{ $section['form_intro'] }}</p>
             {{-- Posts to EnquiryController as a general enquiry; links from "Enquire about…" buttons pass ?interest= to label the message --}}
             <form id="contact-form" class="enquiry-form form-grid" novalidate method="post" action="{{ route('enquiries.store') }}">

@@ -37,7 +37,7 @@ return [
             ['route' => 'internships.show', 'params' => ['programme' => 'france'], 'title' => 'France'],
             ['route' => 'internships.show', 'params' => ['programme' => 'hong-kong'], 'title' => 'Hong Kong'],
             ['route' => 'internships.show', 'params' => ['programme' => 'thailand'], 'title' => 'Thailand'],
-            ['route' => 'internships.show', 'params' => ['programme' => 'other-seasonal-opportunities'], 'title' => 'Other Seasonal Opportunities'],
+            ['route' => 'internships.show', 'params' => ['programme' => 'other-seasonal-opportunities'], 'title' => 'Seasonal Opportunities'],
         ]],
         ['route' => 'about', 'label' => 'About Us'],
         ['route' => 'contact', 'label' => 'Contact'],

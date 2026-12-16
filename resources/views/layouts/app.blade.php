@@ -10,6 +10,8 @@
         <meta name="robots" content="noindex, nofollow">
     @endunless
     <title>{{ $metaTitle ?? ($page ?? $site)->metaTitle() }}</title>
+    {{-- The one address Google should show for this page --}}
+    <link rel="canonical" href="{{ url()->current() }}">
 
     {{-- Site icons: the standard Aventra icons, or the one uploaded under Site-wide settings → Logo and footer --}}
     @php($siteIcon = \App\Cms\SiteIcon::current())

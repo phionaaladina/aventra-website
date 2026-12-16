@@ -73,7 +73,7 @@
                         <img loading="lazy" alt="{{ $scholarships["{$key}_alt"] }}" src="{{ asset($scholarships["{$key}_image"]) }}"{{ \App\Cms\Media::style($scholarships, "{$key}_image") }}>
                     </div>
                     <div class="scholar-body">
-                        <h3 class="display text-ink font-heading heading-size-[1.35rem]">{{ $scholarships["{$key}_title"] }}</h3>
+                        <h3 class="display text-ink font-heading heading-size-[1.5rem]">{{ $scholarships["{$key}_title"] }}</h3>
                         @if ($facts = $page->items('scholarships', "{$key}_facts"))
                             <ul class="scholar-facts">
                                 @foreach ($facts as $fact)

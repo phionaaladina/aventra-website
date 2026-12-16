@@ -1,4 +1,4 @@
-{{-- Other Seasonal Opportunities enquiry. Expects: $prefix, $programme (country), $application (form headings) --}}
+{{-- Seasonal Opportunities enquiry. Expects: $prefix, $programme (country), $application (form headings) --}}
 <form id="{{ $prefix }}-form" class="enquiry-form application-form form-grid" novalidate method="post" action="{{ route('enquiries.store') }}">
     @csrf
     <input type="hidden" name="form_type" value="seasonal">

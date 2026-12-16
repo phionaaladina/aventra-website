@@ -2,21 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Static cuts of DM Sans (SIL OFL) used for body text; headings use Fraunces (below), the page banners Montserrat from Google Fonts */
-@font-face {
-    font-family: 'Aventra Sans';
-    src: url('../fonts/dm-sans-400.woff') format('woff');
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Aventra Sans';
-    src: url('../fonts/dm-sans-700.woff') format('woff');
-    font-weight: 700;
-    font-display: swap;
-}
-
 @layer base {
     :root {
         --ink: #168f98;
@@ -27,12 +12,12 @@
         --cream: #f8f7f2;
         --muted: #466267;
         /* Fonts, sizes and the hero highlight colour: the admin can change these under Site-wide settings → Fonts and colours */
-        --hero-accent: #f0b545;
-        --font-heading: Manrope, 'DM Sans', sans-serif;
+        --hero-accent: #ffc400;
+        --font-heading: 'Montserrat', sans-serif;
         --heading-weight: 700;
         --heading-style: normal;
         --heading-scale: 1;
-        --font-body: 'DM Sans', sans-serif;
+        --font-body: 'Montserrat', sans-serif;
         --body-size: 1.15rem;
         --topbar-h: 34px;
         --header-h: calc(96px + var(--topbar-h));
@@ -71,11 +56,11 @@
     .site-shell { width: 100%; overflow-x: clip; padding-top: var(--header-h); }
     .wrap { width: 100%; max-width: 1240px; margin: auto; padding-inline: clamp(20px, 4vw, 48px); }
     .section-pad { padding-block: clamp(64px, 7vw, 100px); }
-    /* Headings: Fraunces serif (as in the Canva design). The banners at the top of pages keep Montserrat for now */
+    /* All text is Montserrat unless the admin picks other fonts: headings use --font-heading, everything else --font-body */
     .display { font-family: var(--font-heading); font-style: var(--heading-style); font-weight: var(--heading-weight); letter-spacing: -0.02em; line-height: 1.2; }
-    .page-hero .display { font-family: Montserrat, 'DM Sans', sans-serif; font-style: normal; font-weight: 600; letter-spacing: -0.02em; }
+    .page-hero .display { font-family: var(--font-heading); font-style: normal; font-weight: 600; letter-spacing: -0.02em; }
     .eyebrow { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
-    /* Paragraphs match the home service cards: DM Sans, soft grey, 1.15rem */
+    /* Paragraphs match the home service cards: soft grey, 1.15rem */
     .body-copy { font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6; color: var(--muted); }
 
     .btn {
@@ -121,6 +106,14 @@
     /* Fixed header with a constant height; only the shadow changes on scroll (see .is-scrolled in app.js) */
     .site-header { position: fixed; inset: 0 0 auto; height: var(--header-h); background: #fff; border-bottom: 1px solid #e3eae5; transition: box-shadow 0.25s, background-color 0.25s, border-color 0.25s; }
     .site-header .header-bar { height: calc(var(--header-h) - var(--topbar-h)); }
+    /* The full menu needs more room than the page content, so the bar is wider; on small laptops the links sit closer */
+    @media (min-width: 1280px) { .site-header .header-bar { max-width: 1400px; } }
+    @media (min-width: 1280px) and (max-width: 1439px) {
+        .site-header .header-bar { padding-inline: 28px; }
+        .site-header .nav-link { padding-inline: 9px; font-size: 14px; }
+        .site-header .nav-link::after { left: 9px; right: 9px; }
+        .site-header .dropdown-toggle { padding-inline: 2px 4px; }
+    }
     /* Top contact strip: contact details glide from left to right in a seamless loop, pausing on hover */
     .topbar { height: var(--topbar-h); overflow: hidden; background: var(--teal); color: #cfe8e6; font-size: 0.85rem; font-weight: 600; }
     .topbar-track { display: flex; width: max-content; height: 100%; animation: topbar-scroll 60s linear infinite; }
@@ -232,7 +225,7 @@
     .payment-tile-cards { grid-column: 1 / -1; flex-direction: row; gap: 26px; height: 88px; background: #fff; }
     .payment-tile-cards img[alt="Visa"] { height: 30px; width: auto; }
     .payment-tile-cards img[alt="Mastercard"] { height: 56px; width: auto; }
-    .payment-tile-name { font-family: Montserrat, "Aventra Sans", sans-serif; font-size: 1.15rem; font-weight: 800; line-height: 1; }
+    .payment-tile-name { font-family: var(--font-body); font-size: 1.15rem; font-weight: 800; line-height: 1; }
     /* Keep "Back to top" clear of the floating WhatsApp button */
     @media (min-width: 640px) { .footer-bottom-inner { padding-right: 96px; } }
     .footer-heading { margin-bottom: 22px; color: #fff; font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.1rem * var(--heading-scale)); font-weight: var(--heading-weight); letter-spacing: 0.02em; }
@@ -325,7 +318,7 @@
     .package-row .spotlight-collage { padding-bottom: 40px; }
     .package-row .spotlight-main { width: 92%; }
     .package-row .spotlight-inset { width: 38%; }
-    .package-number { display: block; margin-bottom: 10px; font-family: Montserrat, sans-serif; font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1; color: var(--teal); opacity: 0.3; }
+    .package-number { display: block; margin-bottom: 10px; font-family: var(--font-heading); font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1; color: var(--teal); opacity: 0.3; }
     .package-location { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; color: var(--teal); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 
     /* Dark destination cards with a large gold name */
@@ -447,15 +440,23 @@
     @media (prefers-reduced-motion: reduce) { .explore-banner-globe { animation: none; } }
 
     /* Home travel services: all six services at once as photo tiles (tile styles are shared with Popular Trips below) */
-    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(420px, 34vw, 500px); gap: 22px; }
-    @media (max-width: 1023px) { .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 400px; } }
-    @media (max-width: 639px) { .service-grid { grid-template-columns: 1fr; grid-auto-rows: 400px; gap: 16px; } }
-    /* The white fade starts low, only behind the words, so most of the photo shows; headings in Manrope */
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 320px; gap: 18px; }
+    @media (max-width: 1023px) { .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 280px; } }
+    @media (max-width: 639px) { .service-grid { grid-template-columns: 1fr; grid-auto-rows: 270px; gap: 14px; } }
+    /* The white fade starts low, only behind the words, so most of the photo shows */
     /* Tour and safari destination tiles share the Travel Services tile look */
-    .trip-tile.is-destination { min-height: clamp(420px, 34vw, 500px); }
-    @media (max-width: 1023px) { .trip-tile.is-destination { min-height: 400px; } }
-    .service-grid .trip-tile::after, .trip-tile.is-destination::after { background: linear-gradient(180deg, #fff0 48%, #ffffffbf 66%, #fffffff2 82%, #fff 100%); }
-    .service-grid .trip-tile-title, .is-destination .trip-tile-title { font-family: Manrope, 'DM Sans', sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.02em; }
+    .trip-tile.is-destination { min-height: 320px; }
+    @media (max-width: 1023px) { .trip-tile.is-destination { min-height: 280px; } }
+    @media (max-width: 639px) { .trip-tile.is-destination { min-height: 270px; } }
+    /* The fade belongs to the text block, so it always reaches as high as the words, however long the description is */
+    .service-grid .trip-tile::after, .trip-mosaic .trip-tile::after, .trip-tile.is-destination::after { display: none; }
+    .service-grid .trip-tile .trip-tile-body, .trip-mosaic .trip-tile .trip-tile-body, .trip-tile.is-destination .trip-tile-body { width: 100%; padding-top: 64px; background: linear-gradient(180deg, #fff0 0, #ffffffd1 56px, #fffffff0 100px, #fff 150px); }
+    .service-grid .trip-tile-title, .is-destination .trip-tile-title { font-family: var(--font-heading); font-style: normal; font-weight: var(--heading-weight); letter-spacing: -0.02em; font-size: calc(1.5rem * var(--heading-scale)); line-height: 1.15; }
+    .service-grid .trip-tile-text, .is-destination .trip-tile-text { font-size: calc(var(--body-size) * 0.87); }
+    @media (max-width: 639px) {
+        .service-grid .trip-tile-title, .is-destination .trip-tile-title { font-size: calc(1.65rem * var(--heading-scale)); }
+        .trip-tile .trip-tile-text { font-size: calc(var(--body-size) * 0.95); }
+    }
 
     /* Home Popular Trips: photo mosaic (one large tile on the left, a wide tile and two small tiles on the right) with
        the words over a white fade, and an enquiry pill that appears on hover */
@@ -470,22 +471,18 @@
     .trip-tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #fff0 22%, #ffffffcc 45%, #fffffff5 62%, #fff 78%); transition: opacity 0.35s; }
     .trip-tile-tag { position: absolute; top: 16px; left: 16px; color: #fff; padding: 6px 12px; border: 1px solid #ffffff4d; border-radius: 999px; background: #ffffff26; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
     .trip-tile-body { display: flex; flex-direction: column; gap: 6px; padding: 22px; }
-    .trip-tile-title { font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.25rem * var(--heading-scale)); font-weight: var(--heading-weight); line-height: 1.25; }
-    .trip-tile.is-feature .trip-tile-title { font-size: calc(clamp(1.5rem, 2.4vw, 2rem) * var(--heading-scale)); }
-    .trip-tile-text { max-width: 420px; color: var(--muted); font-size: var(--body-size); line-height: 1.5; }
+    .trip-tile-title { font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.5rem * var(--heading-scale)); font-weight: var(--heading-weight); line-height: 1.25; }
+    .trip-tile.is-feature .trip-tile-title { font-size: calc(clamp(1.75rem, 2.4vw, 2rem) * var(--heading-scale)); }
+    .trip-tile-text { max-width: 420px; color: var(--muted); font-size: calc(var(--body-size) * 0.87); line-height: 1.5; }
     .trip-tile-cta { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; max-height: 0; margin-top: 0; padding: 0 16px; overflow: hidden; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 0.88rem; font-weight: 700; opacity: 0; transition: max-height 0.35s, margin-top 0.35s, padding 0.35s, opacity 0.35s; }
     .trip-tile:hover .trip-tile-cta, .trip-tile:focus-visible .trip-tile-cta { max-height: 44px; margin-top: 8px; padding: 9px 16px; opacity: 1; }
     @media (hover: none) { .trip-tile-cta { max-height: 44px; margin-top: 8px; padding: 9px 16px; opacity: 1; } }
-    /* Popular Trips: only the place name shows over a light fade; on hover the description and button slide in and
-       a deeper fade (::before) appears behind them. Touch screens have no hover, so they keep name + button only. */
+    /* Popular Trips: only the place name shows over a light fade; on hover the description and button slide in
+       and the fade grows with them. Touch screens have no hover, so they keep name + button only. */
     .trip-mosaic .trip-tile-body { gap: 0; }
-    .trip-mosaic .trip-tile::after { background: linear-gradient(180deg, #fff0 58%, #ffffffd1 80%, #fffffff7 100%); transition: opacity 0.35s; }
-    /* A deeper shade of the brand teal and a soft white glow keep the place name crisp over any photo */
-    .trip-mosaic .trip-tile-title { color: #0c5d64; text-shadow: 0 0 12px #fff, 0 0 4px #fff, 0 1px 1px #ffffffe6; }
-    .trip-mosaic .trip-tile:hover::after, .trip-mosaic .trip-tile:focus-visible::after { opacity: 0; }
-    .trip-mosaic .trip-tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #fff0 22%, #ffffffcc 45%, #fffffff5 62%, #fff 78%); opacity: 0; transition: opacity 0.35s; }
+    /* The brand teal over the white fade so the place name is clear on any photo */
+    .trip-mosaic .trip-tile-title { color: var(--teal); font-weight: var(--heading-weight); letter-spacing: -0.02em; line-height: 1.15; }
     .trip-mosaic .trip-tile-text { max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; transition: max-height 0.35s, margin-top 0.35s, opacity 0.35s; }
-    .trip-mosaic .trip-tile:hover::before, .trip-mosaic .trip-tile:focus-visible::before { opacity: 1; }
     .trip-mosaic .trip-tile:hover .trip-tile-text, .trip-mosaic .trip-tile:focus-visible .trip-tile-text { max-height: 120px; margin-top: 6px; opacity: 1; }
     @media (max-width: 1023px) {
         .trip-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 260px; }
@@ -509,9 +506,9 @@
     .offer-links a::after { content: '→'; flex-shrink: 0; transition: transform 0.2s; }
     .offer-links a:hover { transform: translateY(-2px); }
     .offer-links a:hover::after { transform: translateX(4px); }
-    .offer-panel-dark .offer-links a { background: #ffffff14; color: #e4efed; }
-    .offer-panel-dark .offer-links a::after { color: var(--gold); }
-    .offer-panel-dark .offer-links a:hover { background: #ffffff26; color: #fff; }
+    .offer-panel-dark .offer-links a { background: #fff; color: var(--ink); }
+    .offer-panel-dark .offer-links a::after { color: var(--teal); }
+    .offer-panel-dark .offer-links a:hover { background: #fff7dc; color: var(--teal); }
     .offer-panel-sand .offer-links a { background: #ffffffa6; color: var(--ink); }
     .offer-panel-sand .offer-links a::after { color: var(--teal); }
     .offer-panel-sand .offer-links a:hover { background: #fff; color: var(--teal); }
@@ -522,7 +519,7 @@
     .programme-tile:hover { transform: translateY(-3px); border-color: #b9d3cf; box-shadow: 0 14px 30px #168f9814; }
     .programme-tile-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: #d8ece9; color: var(--teal); transition: background-color 0.25s, color 0.25s; }
     .programme-tile:hover .programme-tile-icon { background: var(--teal); color: #fff; }
-    .programme-tile-title { display: block; color: var(--ink); font-family: Manrope, 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; }
+    .programme-tile-title { display: block; color: var(--ink); font-family: var(--font-heading); font-size: 1rem; font-weight: 700; }
     .spotlight-list svg { flex-shrink: 0; margin-top: 2px; padding: 3px; border-radius: 50%; background: #d8ece9; color: var(--teal); box-sizing: content-box; width: 14px; height: 14px; }
     @media (max-width: 639px) {
         .spotlight-badge { left: 8px; bottom: 72px; }
@@ -598,17 +595,13 @@
     .testimonial-quote { flex: 1; margin: 0; color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
     .testimonial-person { display: flex; align-items: center; gap: 12px; }
     .testimonial-photo, .testimonial-initial { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-    .testimonial-initial { display: inline-flex; align-items: center; justify-content: center; background: var(--teal); color: #fff; font-family: Montserrat, sans-serif; font-weight: 700; }
+    .testimonial-initial { display: inline-flex; align-items: center; justify-content: center; background: var(--teal); color: #fff; font-family: var(--font-body); font-weight: 700; }
     .testimonial-name { display: block; color: var(--ink); font-weight: 700; }
     .testimonial-detail { display: block; color: var(--muted); font-size: 0.88rem; }
     .testimonial-invite { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 760px; margin-inline: auto; padding: clamp(28px, 4vw, 44px); border: 1px solid #e2ecee; border-radius: 26px; background: #fff; box-shadow: 0 18px 40px #168f9814; text-align: center; }
     .testimonial-invite-text { color: var(--muted); font-size: var(--body-size); line-height: 1.6; }
 
     /* Paid Hospitality Internships: programme tiles (two per row), and each programme page's details, key facts and form */
-    .internship-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 340px; gap: 18px; }
-    .internship-grid.is-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 260px; }
-    @media (max-width: 1023px) { .internship-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 639px) { .internship-grid, .internship-grid.is-compact { grid-template-columns: 1fr; grid-auto-rows: 270px; gap: 14px; } }
 
     /* TRYING OUT: destination cards and photo tiles in the home service card style (photo on top, white panel below,
        serif title, grey text, teal button) instead of text over a white fade. Delete this block to go back. */
@@ -628,11 +621,21 @@
     .is-card .trip-tile-tag { z-index: 1; }
     .is-card .trip-tile-body { flex: 1; gap: 0; padding: 32px; }
     .trip-tile.is-card:hover .trip-tile-img { transform: none; }
-    .internship-grid, .internship-grid.is-compact { grid-auto-rows: auto; }
+    /* Internship programmes: the same photo-overlay tiles as tours and safaris, four in a row (three on a programme's own page) */
+    .internship-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .internship-grid.is-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* Slightly smaller text only where four fit in a row; on tablets and phones the tiles match the tour cards exactly */
+    @media (min-width: 1280px) {
+        .internship-grid .trip-tile-body { padding-inline: 18px; padding-bottom: 18px; }
+        .internship-grid .trip-tile-title { font-size: calc(1.2rem * var(--heading-scale)); }
+        .internship-grid .trip-tile-text { font-size: calc(var(--body-size) * 0.8); }
+    }
+    @media (max-width: 1279px) { .internship-grid, .internship-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 639px) { .internship-grid, .internship-grid.is-compact { grid-template-columns: 1fr; gap: 14px; } }
     .programme-layout { display: grid; gap: 40px; align-items: start; }
     @media (min-width: 1024px) { .programme-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; } }
     .programme-facts { padding: 28px; border-radius: 24px; background: var(--teal); color: #fff; box-shadow: 0 24px 56px #168f9833; }
-    .programme-facts-title { margin-bottom: 18px; font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.25rem * var(--heading-scale)); font-weight: var(--heading-weight); }
+    .programme-facts-title { margin-bottom: 18px; font-family: var(--font-heading); font-style: var(--heading-style); font-size: calc(1.5rem * var(--heading-scale)); font-weight: var(--heading-weight); }
     .programme-facts dl { display: grid; gap: 0; margin: 0; }
     .programme-fact { padding-block: 14px; border-top: 1px solid #ffffff40; }
     .programme-fact:first-child { border-top: 0; padding-top: 0; }
@@ -737,7 +740,7 @@
     .welcome-points { display: grid; gap: 10px; }
     .welcome-points li { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; }
     .welcome-point-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; box-shadow: 0 8px 20px #168f981a; color: var(--teal); }
-    .welcome-signoff { display: inline-block; padding-top: 12px; border-top: 3px solid var(--gold); color: var(--teal); font-family: Montserrat, 'Aventra Sans', sans-serif; font-size: 1.15rem; font-style: italic; font-weight: 600; }
+    .welcome-signoff { display: inline-block; padding-top: 12px; border-top: 3px solid var(--gold); color: var(--teal); font-family: var(--font-body); font-size: 1.15rem; font-style: italic; font-weight: 600; }
     @media (min-width: 900px) {
         .welcome-hero { display: flex; align-items: center; min-height: 580px; }
         .welcome-hero-img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: right center; }
@@ -745,7 +748,7 @@
         .welcome-hero-text { max-width: min(520px, 46%); padding: 34px; border-radius: 24px; background: #fff; box-shadow: 0 20px 48px #168f981f; }
     }
     .values-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
-    .value-pill { padding: 14px 26px; border: 1.5px solid #a9c9c4; border-radius: 999px; background: #fff; color: var(--ink); font-family: Montserrat, 'DM Sans', sans-serif; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); font-weight: 600; transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s; }
+    .value-pill { padding: 14px 26px; border: 1.5px solid #a9c9c4; border-radius: 999px; background: #fff; color: var(--ink); font-family: var(--font-body); font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); font-weight: 600; transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s; }
     .value-pill:hover { background: var(--teal); border-color: var(--teal); color: #fff; transform: translateY(-2px); }
 
     /* Home hero: full-width background video with an ink overlay */
@@ -758,7 +761,7 @@
     .home-hero-slide-video.is-shown { opacity: 1; }
     .home-hero-still { display: none; }
     .home-hero-still.is-shown { display: block; }
-    /* Neutral (no colour tint) shade only behind the text on the left, so the videos keep their natural colours */
+    /* No shade or tint over the videos: the client wants their natural colours. The text stands out by its own shadow. */
     .home-hero-content { text-shadow: 0 1px 2px #00000080; }
     .home-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
     .home-hero-content { position: relative; z-index: 2; display: flex; flex: 1; align-items: center; justify-content: flex-start; padding-block: 56px; }
@@ -772,14 +775,14 @@
     @media (prefers-reduced-motion: reduce) { .hero-slide { transform: none; } }
     /* Headline: big, extra-bold white type with the highlighted ending in gold. A wide soft shadow plus a tight one
        make it stand out on any part of the video, light or dark. */
-    .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 5.2vw, 4.4rem); font-weight: 800; line-height: 1.04; text-wrap: balance; text-shadow: 0 4px 24px #00000073, 0 2px 4px #00000080; }
-    /* Every main page title (h1) is in Manrope: the home hero slides, the page banners and the contact page */
-    h1.display, .page-hero h1.display, .hero-slide-title { font-family: Manrope, 'DM Sans', sans-serif; font-style: normal; letter-spacing: -0.02em; }
+    .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 5.2vw, 4.4rem); font-weight: 800; line-height: 1.04; text-wrap: balance; text-shadow: 0 0 2px #000000b3, 0 2px 4px #000000a6, 0 3px 14px #0000008c; }
+    /* Every main page title (h1) uses the heading font, always upright: the home hero slides, the page banners and the contact page */
+    h1.display, .page-hero h1.display, .hero-slide-title { font-family: var(--font-heading); font-style: normal; font-weight: 800; letter-spacing: -0.02em; }
     .hero-slide-title { letter-spacing: -0.03em; }
     .hero-accent { position: relative; display: inline-block; color: var(--hero-accent); font-weight: inherit; }
     .hero-accent:empty { display: none; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-slide .hero-btn { min-height: 58px; padding: 15px 32px; font-family: Barlow, 'DM Sans', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.01em; text-shadow: none; }
+    .hero-slide .hero-btn { min-height: 58px; padding: 15px 32px; font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.01em; text-shadow: none; }
     .hero-btn-primary { background: var(--teal); color: #fff; box-shadow: 0 10px 28px #168f9859; transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s; }
     .hero-btn-primary:hover { transform: translateY(-2px); background: var(--teal); box-shadow: 0 14px 32px #168f9873; opacity: 1; }
     /* Arrows at the far left and right edges, halfway down the banner; the text is padded clear of them */

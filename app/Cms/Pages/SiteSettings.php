@@ -95,8 +95,8 @@ class SiteSettings extends PageBlueprint
                 Fields::text('footer_tagline', 'Footer tagline', 'The short sentence under the logo in the footer.'),
                 Fields::text('copyright', 'Copyright name', 'Shown as "© [year] [name]. All rights reserved."', required: true),
             ]),
-            $this->section('theme', 'Fonts and colours', 'The fonts, text sizes and brand colours used across the website. The banners at the top of each page keep their own font. Changes show on the website as soon as you save.', [
-                Fieldset::make('Headings')
+            $this->section('theme', 'Fonts and colours', 'The fonts, text sizes and brand colours used across the website. Changes show on the website as soon as you save.', [
+                Fieldset::make('Headings and page titles')
                     ->schema([
                         Select::make('heading_font')->label('Font')->options(Theme::fontOptions())->required()->native(false)->searchable(),
                         Select::make('heading_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->native(false),
@@ -104,7 +104,7 @@ class SiteSettings extends PageBlueprint
                         Toggle::make('heading_italic')->label('Italic')->inline(false),
                     ])
                     ->columns(2),
-                Fieldset::make('Paragraphs')
+                Fieldset::make('Paragraphs, buttons and all other text')
                     ->schema([
                         Select::make('body_font')->label('Font')->options(Theme::fontOptions())->required()->native(false)->searchable(),
                         Select::make('body_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->native(false),

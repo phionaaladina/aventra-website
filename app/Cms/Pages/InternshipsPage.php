@@ -140,7 +140,7 @@ class InternshipsPage extends PageBlueprint
                         'form' => 'application', 'button' => 'Apply Now',
                     ],
                     [
-                        'slug' => 'other-seasonal-opportunities', 'country' => 'Other Seasonal Opportunities',
+                        'slug' => 'other-seasonal-opportunities', 'country' => 'Seasonal Opportunities',
                         'summary' => 'Seasonal programmes in hospitality, agriculture and other fields.',
                         'text' => "Explore a variety of international seasonal programmes across different countries and industries. Opportunities may include hospitality, agriculture and other fields, depending on available programmes.\n\nEach opportunity comes with its own programme details, eligibility requirements and duration, giving applicants the chance to gain international exposure, develop practical skills and experience new destinations.",
                         'facts' => [],

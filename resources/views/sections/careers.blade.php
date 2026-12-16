@@ -21,7 +21,7 @@
                     @endif
                 </div>
                 <div class="intern-panel">
-                    <h3 class="display mb-2 text-ink font-heading heading-size-[1.35rem]">{{ $internships['hospitality_title'] }}</h3>
+                    <h3 class="display mb-2 text-ink font-heading heading-size-[1.5rem]">{{ $internships['hospitality_title'] }}</h3>
                     <p class="body-copy mb-5 text-body">{{ $internships['hospitality_text'] }}</p>
                     <a class="btn bg-teal leading-[normal] text-white font-normal text-[0.95rem]" href="{{ route('internships') }}">{{ $internships['hospitality_button'] }}</a>
                 </div>

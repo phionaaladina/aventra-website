@@ -26,7 +26,7 @@ class InternshipProgrammesTest extends TestCase
         foreach (['france', 'hong-kong', 'thailand', 'other-seasonal-opportunities'] as $slug) {
             $page->assertSee(route('internships.show', $slug), false);
         }
-        $page->assertSeeInOrder(['France', 'Hong Kong', 'Thailand', 'Other Seasonal Opportunities']);
+        $page->assertSeeInOrder(['France', 'Hong Kong', 'Thailand', 'Seasonal Opportunities']);
     }
 
     public function test_main_menu_shows_paid_hospitality_internships_with_each_programme(): void
@@ -108,7 +108,7 @@ class InternshipProgrammesTest extends TestCase
     {
         $fields = [
             'form_type' => 'seasonal',
-            'interest' => 'Other Seasonal Opportunities',
+            'interest' => 'Seasonal Opportunities',
             'full_name' => 'Sam Seasonal',
             'nationality' => 'Kenya',
             'phone' => '+254 700 000 000',
