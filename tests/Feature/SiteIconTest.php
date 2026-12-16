@@ -28,16 +28,16 @@ class SiteIconTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('favicon.ico?v=2', false)
-            ->assertSee('favicon-48x48.png?v=2', false)
-            ->assertSee('apple-touch-icon.png?v=2', false)
+            ->assertSee('favicon.ico?v=3', false)
+            ->assertSee('favicon-48x48.png?v=3', false)
+            ->assertSee('apple-touch-icon.png?v=3', false)
             ->assertSee(route('manifest'), false);
 
         $this->get(route('manifest'))
             ->assertOk()
             ->assertHeader('Content-Type', 'application/manifest+json')
             ->assertJsonPath('icons.0.sizes', '192x192')
-            ->assertJsonPath('icons.1.src', asset('android-chrome-512x512.png').'?v=2');
+            ->assertJsonPath('icons.1.src', asset('android-chrome-512x512.png').'?v=3');
     }
 
     public function test_an_uploaded_icon_is_resized_into_square_icons_and_used_everywhere(): void
