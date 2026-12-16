@@ -770,7 +770,7 @@
 
     /* Hero text: white type straight on the shaded video holding a small slideshow (app.js): bold title
        with a gold highlighted ending, two buttons and back / forward arrows */
-    .hero-box { width: min(100%, 640px); text-align: left; color: #fff; }
+    .hero-box { width: min(100%, 900px); text-align: left; color: #fff; }
     .hero-slides { display: grid; }
     .hero-slide { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.6s; }
     .hero-slide.is-active { opacity: 1; visibility: visible; transform: none; }
@@ -778,6 +778,8 @@
     /* Headline: big, extra-bold white type with the highlighted ending in gold. A wide soft shadow plus a tight one
        make it stand out on any part of the video, light or dark. */
     .hero-slide-title { margin-bottom: 30px; max-width: 12em; color: #fff; font-size: clamp(2.5rem, 5.2vw, 4.4rem); font-weight: 800; line-height: 1.04; text-wrap: balance; text-shadow: 0 0 2px #000000b3, 0 2px 4px #000000a6, 0 3px 14px #0000008c; }
+    /* Phones: never wider than "Connecting flights," needs, so the headline stays on three lines */
+    @media (max-width: 767px) { .hero-slide-title { font-size: min(2.5rem, calc((100vw - 108px) / 9.8)); } }
     /* Every main page title (h1) uses the heading font, always upright: the home hero slides, the page banners and the contact page */
     h1.display, .page-hero h1.display, .hero-slide-title { font-family: var(--font-heading); font-style: normal; font-weight: 800; letter-spacing: -0.02em; }
     .hero-slide-title { letter-spacing: -0.03em; }
@@ -807,6 +809,7 @@
     /* Right of the banner: on wide screens a photo card (e.g. the mother and baby gorilla) while its headline shows */
     .hero-side { position: relative; display: grid; align-items: center; width: min(100%, 360px); animation-delay: 0.2s; }
     .hero-side > * { grid-area: 1 / 1; }
+    .hero-side:not(:has(.hero-photo)) { display: none; }
     .hero-photo { display: none; }
     @media (max-width: 1023px) { .hero-side { width: 100%; max-width: 480px; } }
     @media (min-width: 1024px) {

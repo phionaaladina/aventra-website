@@ -116,9 +116,10 @@ class TextStyles
             }
         }
 
-        // In between, the home headline keeps growing with the screen, and the menu closes up on small laptops
+        // In between, the home headline keeps growing with the screen (and on phones stays narrow enough for three lines), and the menu closes up on small laptops
         if (($size = $this->size('banner_title')) !== null) {
             $css .= '@media (min-width: 768px) { .hero-slide-title { font-size: min('.round($size * 5.2 / 70, 3)."vw, {$this->rem($size)}) !important; } } ";
+            $css .= "@media (max-width: 767px) { .hero-slide-title { font-size: min({$this->rem($size * self::KINDS['banner_title']['phone'])}, calc((100vw - 108px) / 9.8)) !important; } } ";
         }
 
         if (($size = $this->size('menu')) !== null) {
