@@ -453,6 +453,12 @@
     .service-grid .trip-tile .trip-tile-body, .trip-mosaic .trip-tile .trip-tile-body, .trip-tile.is-destination .trip-tile-body { width: 100%; padding-top: 64px; background: linear-gradient(180deg, #fff0 0, #ffffffd1 56px, #fffffff0 100px, #fff 150px); }
     .service-grid .trip-tile-title, .is-destination .trip-tile-title { font-family: var(--font-heading); font-style: normal; font-weight: var(--heading-weight); letter-spacing: -0.02em; font-size: calc(1.5rem * var(--heading-scale)); line-height: 1.15; }
     .service-grid .trip-tile-text, .is-destination .trip-tile-text { font-size: calc(var(--body-size) * 0.87); }
+    /* With a mouse, long descriptions show two lines so the photo stays visible, and open in full on hover; touch screens always show all */
+    @media (hover: hover) {
+        .is-destination .trip-tile-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+        .internship-grid .is-destination .trip-tile-text { -webkit-line-clamp: 3; }
+        .is-destination.is-destination:hover .trip-tile-text, .is-destination.is-destination:focus-visible .trip-tile-text { -webkit-line-clamp: none; }
+    }
     @media (max-width: 639px) {
         .service-grid .trip-tile-title, .is-destination .trip-tile-title { font-size: calc(1.65rem * var(--heading-scale)); }
         .trip-tile .trip-tile-text { font-size: calc(var(--body-size) * 0.95); }
