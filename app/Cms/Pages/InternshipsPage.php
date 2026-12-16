@@ -54,16 +54,17 @@ class InternshipsPage extends PageBlueprint
     {
         return [
             $this->section('hero', '1. Top banner', 'The photo banner with the page title.', Fields::pageHero()),
-            $this->section('intro', '2. Introduction', 'The heading and text above the programme cards.', Fields::heading(intro: true)),
-            $this->section('programmes', '3. Programmes', 'One card per programme on the overview page. Each programme also has its own page with its details and application form.', [
+            $this->section('intro', '2. Introduction', 'The heading and text above the programmes.', Fields::heading(intro: true)),
+            $this->section('programmes', '3. Programmes', 'One row per programme on the overview page. Each programme also has its own page with its details and application form.', [
                 Fields::cards('items', 'Programmes', 'Programme', [
                     Fields::keep('slug'),
                     Fields::text('country', 'Country or programme name', 'Also used in the web address of its page, e.g. /paid-hospitality-internships/france.', required: true),
-                    Fields::text('summary', 'Short text on the overview card', required: true),
+                    Fields::text('summary', 'Short text on the overview page', required: true),
                     Fields::paragraph('text', 'Programme description', 'Shown on the programme’s own page. Leave an empty line between paragraphs.', rows: 6, required: true),
                     Fields::lines('facts', 'Key facts', 'Fact', 'Write each as "Label: value", e.g. "Age: 18–29 years".'),
                     Fields::lines('placements', 'Placements (choices on the application form)', 'Placement'),
                     Fields::photo('image', 'alt', 'Photo'),
+                    Fields::photo('inset', 'inset_alt', 'Small round photo (optional)', required: false),
                     Select::make('form')
                         ->label('Application form')
                         ->options([
@@ -101,7 +102,7 @@ class InternshipsPage extends PageBlueprint
             'intro' => [
                 'eyebrow' => '',
                 'title' => 'Choose your internship programme',
-                'intro' => 'Explore paid hospitality internships in France, Hong Kong and Thailand, as well as other seasonal opportunities. Open a programme to see its details and apply online.',
+                'intro' => 'Gain paid work experience in France, Hong Kong, Thailand and beyond. Choose a programme to see its requirements and apply.',
             ],
             'programmes' => [
                 'items' => [

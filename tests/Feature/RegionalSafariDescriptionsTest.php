@@ -26,4 +26,19 @@ class RegionalSafariDescriptionsTest extends TestCase
             'Golden plains, lions, elephants and the Great Wildebeest Migration.',
         ], array_column($page->refresh()->content['regional']['items'], 'text'));
     }
+
+    public function test_update_shortens_the_serengeti_heading_and_names_the_country_in_the_description(): void
+    {
+        $page = Page::factory()->slug('safaris')->create(['content' => ['regional' => ['items' => [
+            ['name' => 'Tanzania', 'subtitle' => 'Serengeti National Park, Tanzania.', 'text' => 'Golden plains, lions, elephants and the Great Wildebeest Migration.'],
+            ['name' => 'Tanzania', 'subtitle' => 'Ngorongoro Crater', 'text' => 'Written by the client.'],
+        ]]]]);
+
+        (require database_path('migrations/2026_12_16_150000_shorten_serengeti_heading.php'))->up();
+
+        $this->assertSame([
+            ['name' => 'Serengeti National Park', 'subtitle' => null, 'text' => 'Tanzania’s golden plains, lions and the Great Wildebeest Migration.'],
+            ['name' => 'Tanzania', 'subtitle' => 'Ngorongoro Crater', 'text' => 'Written by the client.'],
+        ], $page->refresh()->content['regional']['items']);
+    }
 }

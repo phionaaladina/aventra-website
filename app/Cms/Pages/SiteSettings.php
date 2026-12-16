@@ -6,12 +6,17 @@ use App\Cms\EnquiryEmails;
 use App\Cms\Fields;
 use App\Cms\PageBlueprint;
 use App\Cms\Socials;
+use App\Cms\TextStyles;
 use App\Cms\Theme;
 use Closure;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\ViewField;
 use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Components\Group;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Support\Icons\Heroicon;
 
 /**
@@ -95,30 +100,59 @@ class SiteSettings extends PageBlueprint
                 Fields::text('footer_tagline', 'Footer tagline', 'The short sentence under the logo in the footer.'),
                 Fields::text('copyright', 'Copyright name', 'Shown as "© [year] [name]. All rights reserved."', required: true),
             ]),
-            $this->section('theme', 'Fonts and colours', 'The fonts, text sizes and brand colours used across the website. Changes show on the website as soon as you save.', [
+            $this->section('theme', 'Fonts and colours', 'The fonts, text sizes and brand colours used across the website. The preview changes as you choose; the website changes when you save.', [
                 Fieldset::make('Headings and page titles')
                     ->schema([
-                        Select::make('heading_font')->label('Font')->options(Theme::fontOptions())->required()->native(false)->searchable(),
-                        Select::make('heading_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->native(false),
-                        Select::make('heading_size')->label('Size')->options(Theme::HEADING_SIZES)->required()->native(false),
-                        Toggle::make('heading_italic')->label('Italic')->inline(false),
+                        Select::make('heading_font')->label('Font')->options(Theme::fontOptions())->required()->live()->native(false)->searchable(),
+                        Select::make('heading_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->live()->native(false),
+                        Select::make('heading_size')->label('Overall size')->options(Theme::HEADING_SIZES)->required()->live()->native(false),
+                        Toggle::make('heading_italic')->label('Italic')->inline(false)->live(),
                     ])
                     ->columns(2),
                 Fieldset::make('Paragraphs, buttons and all other text')
                     ->schema([
-                        Select::make('body_font')->label('Font')->options(Theme::fontOptions())->required()->native(false)->searchable(),
-                        Select::make('body_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->native(false),
-                        Select::make('body_size')->label('Size')->options(Theme::BODY_SIZES)->required()->native(false),
-                        Toggle::make('body_italic')->label('Italic')->inline(false),
+                        Select::make('body_font')->label('Font')->options(Theme::fontOptions())->required()->live()->native(false)->searchable(),
+                        Select::make('body_weight')->label('Thickness')->options(Theme::WEIGHTS)->required()->live()->native(false),
+                        Select::make('body_size')->label('Overall size')->options(Theme::BODY_SIZES)->required()->live()->native(false),
+                        Toggle::make('body_italic')->label('Italic')->inline(false)->live(),
                     ])
                     ->columns(2),
+                Fieldset::make('Size and thickness of each kind of text')
+                    ->schema([
+                        Group::make(
+                            collect(TextStyles::KINDS)->flatMap(fn (array $kind, string $key): array => [
+                                TextInput::make("{$key}_size")
+                                    ->label("{$kind['label']}: size")
+                                    ->helperText("From {$kind['min']} to {$kind['max']}. Empty = standard, about {$kind['designed']}.")
+                                    ->placeholder((string) $kind['designed'])
+                                    ->suffix('px')
+                                    ->integer()
+                                    ->minValue($kind['min'])
+                                    ->maxValue($kind['max'])
+                                    ->live(debounce: 400),
+                                Select::make("{$key}_weight")
+                                    ->label('Thickness')
+                                    ->placeholder('Standard')
+                                    ->options(TextStyles::weights($key))
+                                    ->native(false)
+                                    ->live(),
+                            ])->all(),
+                        )->columns(2),
+                        ViewField::make('text_preview')
+                            ->hiddenLabel()
+                            ->view('filament.fields.text-preview')
+                            ->viewData(fn (Get $get): array => ['settings' => collect([...Theme::DEFAULTS, ...TextStyles::defaults()])->map(fn (mixed $default, string $key): mixed => $get($key))->all()])
+                            ->dehydrated(false),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
                 Fieldset::make('Brand colours')
                     ->schema([
-                        ColorPicker::make('brand_colour')->label('Main brand colour')->helperText('Headings, buttons and the teal panels.')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
-                        ColorPicker::make('accent_colour')->label('Accent colour')->helperText('The gold lines, badges and highlights.')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
-                        ColorPicker::make('text_colour')->label('Paragraph text colour')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
-                        ColorPicker::make('background_colour')->label('Page background colour')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
-                        ColorPicker::make('hero_highlight_colour')->label('Home banner highlight colour')->helperText('The coloured ending of the big headline on the Home page.')->required()->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('brand_colour')->label('Main brand colour')->helperText('Headings, buttons and the teal panels.')->required()->live(debounce: 400)->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('accent_colour')->label('Accent colour')->helperText('The gold lines, badges and highlights.')->required()->live(debounce: 400)->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('text_colour')->label('Paragraph text colour')->required()->live(debounce: 400)->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('background_colour')->label('Page background colour')->required()->live(debounce: 400)->regex('/^#[0-9a-fA-F]{6}$/'),
+                        ColorPicker::make('hero_highlight_colour')->label('Home banner highlight colour')->helperText('The coloured ending of the big headline on the Home page.')->required()->live(debounce: 400)->regex('/^#[0-9a-fA-F]{6}$/'),
                     ])
                     ->columns(2),
             ]),
@@ -206,7 +240,7 @@ class SiteSettings extends PageBlueprint
                 'footer_tagline' => 'Connecting flights, destinations and experiences.',
                 'copyright' => 'Aventra International Agency Ltd',
             ],
-            'theme' => Theme::DEFAULTS,
+            'theme' => [...Theme::DEFAULTS, ...TextStyles::defaults()],
             'airlines' => [
                 'eyebrow' => 'Flights to wherever you are going',
                 'title' => 'Some of Our Airline Networks',

@@ -32,7 +32,7 @@
     <link href="{{ $theme->googleFontsUrl() }}" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>:root { {!! $theme->cssVariables() !!} }</style>
+    <style>:root { {!! $theme->cssVariables() !!} } {!! (new \App\Cms\TextStyles($site->section('theme')))->css() !!}</style>
 </head>
 <body>
     <div id="top" class="site-shell">

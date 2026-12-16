@@ -315,7 +315,9 @@
     /* Tours and safaris: wide numbered trip rows separated by dashed dividers */
     .package-row { padding-block: clamp(40px, 5vw, 64px); }
     .package-row + .package-row { border-top: 1px dashed #c9dad4; }
+    #programmes .package-row:first-of-type { padding-top: 0; }
     .package-row .spotlight-collage { padding-bottom: 40px; }
+    .package-row .spotlight-collage:not(:has(.spotlight-inset)) { padding-bottom: 0; }
     .package-row .spotlight-main { width: 92%; }
     .package-row .spotlight-inset { width: 38%; }
     .package-number { display: block; margin-bottom: 10px; font-family: var(--font-heading); font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1; color: var(--teal); opacity: 0.3; }
@@ -453,10 +455,11 @@
     .service-grid .trip-tile .trip-tile-body, .trip-mosaic .trip-tile .trip-tile-body, .trip-tile.is-destination .trip-tile-body { width: 100%; padding-top: 64px; background: linear-gradient(180deg, #fff0 0, #ffffffd1 56px, #fffffff0 100px, #fff 150px); }
     .service-grid .trip-tile-title, .is-destination .trip-tile-title { font-family: var(--font-heading); font-style: normal; font-weight: var(--heading-weight); letter-spacing: -0.02em; font-size: calc(1.5rem * var(--heading-scale)); line-height: 1.15; }
     .service-grid .trip-tile-text, .is-destination .trip-tile-text { font-size: calc(var(--body-size) * 0.87); }
+    /* Small laptops: three narrow cards, so park names still fit on one line */
+    @media (min-width: 1024px) and (max-width: 1279px) { #regional-safaris .trip-tile-title { font-size: calc(1.2rem * var(--heading-scale)); } }
     /* With a mouse, long descriptions show two lines so the photo stays visible, and open in full on hover; touch screens always show all */
     @media (hover: hover) {
         .is-destination .trip-tile-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-        .internship-grid .is-destination .trip-tile-text { -webkit-line-clamp: 3; }
         .is-destination.is-destination:hover .trip-tile-text, .is-destination.is-destination:focus-visible .trip-tile-text { -webkit-line-clamp: none; }
     }
     @media (max-width: 639px) {
@@ -627,17 +630,10 @@
     .is-card .trip-tile-tag { z-index: 1; }
     .is-card .trip-tile-body { flex: 1; gap: 0; padding: 32px; }
     .trip-tile.is-card:hover .trip-tile-img { transform: none; }
-    /* Internship programmes: the same photo-overlay tiles as tours and safaris, four in a row (three on a programme's own page) */
-    .internship-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .internship-grid.is-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    /* Slightly smaller text only where four fit in a row; on tablets and phones the tiles match the tour cards exactly */
-    @media (min-width: 1280px) {
-        .internship-grid .trip-tile-body { padding-inline: 18px; padding-bottom: 18px; }
-        .internship-grid .trip-tile-title { font-size: calc(1.2rem * var(--heading-scale)); }
-        .internship-grid .trip-tile-text { font-size: calc(var(--body-size) * 0.8); }
-    }
-    @media (max-width: 1279px) { .internship-grid, .internship-grid.is-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 639px) { .internship-grid, .internship-grid.is-compact { grid-template-columns: 1fr; gap: 14px; } }
+    /* The other programmes at the bottom of an internship page: the same photo-overlay tiles as tours and safaris */
+    .internship-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    @media (max-width: 1023px) { .internship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 639px) { .internship-grid { grid-template-columns: 1fr; } }
     .programme-layout { display: grid; gap: 40px; align-items: start; }
     @media (min-width: 1024px) { .programme-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; } }
     .programme-facts { padding: 28px; border-radius: 24px; background: var(--teal); color: #fff; box-shadow: 0 24px 56px #168f9833; }

@@ -37,7 +37,7 @@ class Theme
     /**
      * @var array<string, string>
      */
-    public const WEIGHTS = ['400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold'];
+    public const WEIGHTS = ['400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold', '800' => 'Extra bold'];
 
     /**
      * @var array<string, string>
@@ -84,6 +84,13 @@ class Theme
     ];
 
     /**
+     * Every upright thickness, as Google Fonts styles. A font without an extra-bold uses its bold instead.
+     *
+     * @var list<string>
+     */
+    private const UPRIGHT = ['0,400', '0,500', '0,600', '0,700', '0,800'];
+
+    /**
      * @param  array<string, mixed>  $settings  The saved "theme" section of the site-wide settings.
      */
     public function __construct(private array $settings) {}
@@ -97,27 +104,21 @@ class Theme
     }
 
     /**
-     * The Google Fonts stylesheet link for the chosen fonts. Page titles are always upright and bold, so the heading
-     * font loads that as well as the chosen style.
+     * The Google Fonts stylesheet link for the chosen fonts. Every upright thickness is listed, because each kind
+     * of text can have its own (see TextStyles); browsers only download the ones a page uses.
      */
     public function googleFontsUrl(): string
     {
         $families = [
-            $this->font('body_font')['family'] => ['0,400', '0,500', '0,600', '0,700', '1,400', '1,500', '1,600', '1,700'],
+            $this->font('body_font')['family'] => [...self::UPRIGHT, '1,400', '1,500', '1,600', '1,700'],
         ];
 
         $headingFamily = $this->font('heading_font')['family'];
         $families[$headingFamily] = [
             ...($families[$headingFamily] ?? []),
-            '0,600',
-            '0,700',
+            ...self::UPRIGHT,
             ($this->isOn('heading_italic') ? '1,' : '0,').$this->choice('heading_weight', self::WEIGHTS),
         ];
-
-        // The extra-bold of the home banner; not every font on the list has one, and those use their bold instead
-        if (isset($families['Montserrat'])) {
-            $families['Montserrat'][] = '0,800';
-        }
 
         $query = collect($families)->map(function (array $styles, string $family): string {
             $styles = array_unique($styles);
@@ -156,6 +157,19 @@ class Theme
             ->filter()
             ->map(fn (string $value, string $name): string => "{$name}: {$value};")
             ->implode(' ');
+    }
+
+    /**
+     * The font family of a kind of text, for the dashboard preview.
+     */
+    public function sampleFont(bool $isHeading): string
+    {
+        return 'font-family: '.$this->fontStack($isHeading ? 'heading_font' : 'body_font').';';
+    }
+
+    public function colourOf(string $setting): string
+    {
+        return $this->colour($setting);
     }
 
     private function fontStack(string $setting): string

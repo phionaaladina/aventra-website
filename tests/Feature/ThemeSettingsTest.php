@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Cms\TextStyles;
 use App\Filament\Pages\EditSection;
 use App\Models\Page;
 use App\Models\User;
@@ -43,7 +44,7 @@ class ThemeSettingsTest extends TestCase
 
         $this->get(route('about'))
             ->assertOk()
-            ->assertSee('family=Playfair+Display:ital,wght@0,600;0,700;1,700', false)
+            ->assertSee('family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700', false)
             ->assertSee('family=Poppins:ital,wght@', false)
             ->assertSee("--font-heading: 'Playfair Display', Georgia, serif; --heading-weight: 700; --heading-style: italic; --heading-scale: 1.08; --font-body: 'Poppins', sans-serif;", false)
             ->assertSee('--body-size: 1.225rem;', false)
@@ -83,5 +84,38 @@ class ThemeSettingsTest extends TestCase
         $migration->up();
 
         $this->assertSame('#123456', $site->refresh()->content['theme']['hero_highlight_colour']);
+    }
+
+    public function test_sizes_and_thicknesses_picked_by_number_restyle_only_that_kind_of_text(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $this->get(route('home'))->assertDontSee('!important', false);
+
+        Livewire::test(EditSection::class, ['page' => Page::SITE, 'section' => 'theme'])
+            ->fillForm([
+                'content.theme.card_heading_size' => 28,
+                'content.theme.card_heading_weight' => '800',
+            ])
+            ->assertSeeHtml('font-size: 28px; font-weight: 800;')
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get(route('home'))
+            ->assertSee('.service-card-title, .destination-card-name { font-size: 1.75rem !important; }', false)
+            ->assertSee('font-weight: 800 !important;', false)
+            ->assertDontSee('main h2.display { font-size', false);
+    }
+
+    public function test_a_size_outside_the_allowed_range_cannot_be_saved(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test(EditSection::class, ['page' => Page::SITE, 'section' => 'theme'])
+            ->fillForm(['content.theme.menu_size' => 40])
+            ->call('save')
+            ->assertHasFormErrors(['content.theme.menu_size']);
+
+        $this->assertNull((new TextStyles(['menu_size' => '1; } body { display: none', 'menu_weight' => '900']))->size('menu'));
+        $this->assertSame('', (new TextStyles(['menu_size' => 'x', 'menu_weight' => '900']))->css());
     }
 }
