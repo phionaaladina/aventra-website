@@ -1,5 +1,5 @@
 {{-- Airport transfers. Expects: $prefix --}}
-<x-form.enquiry type="transfer" :prefix="$prefix" submit="Send Transfer Enquiry" message-label="Flight number, luggage or other requests">
+<x-form.enquiry type="transfer" :prefix="$prefix" message-label="Flight number, luggage or other requests">
     <x-form.chips class="wide" name="transfer_type" label="Transfer type" :options="['Airport pick-up', 'Airport drop-off', 'Both ways']" checked="Airport pick-up" />
     <x-form.place :id="$prefix.'-airport'" name="airport" label="Airport" source="airports" placeholder="e.g. Entebbe (EBB)" required />
     <div>

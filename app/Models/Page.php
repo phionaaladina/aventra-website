@@ -37,6 +37,8 @@ class Page extends Model
     protected static function booted(): void
     {
         static::saved(fn () => Once::flush());
+        // Keeping a copy of what was there before must never stop the change itself from being saved
+        static::saved(fn (self $page) => rescue(fn () => PageVersion::recordChanges($page)));
     }
 
     /**

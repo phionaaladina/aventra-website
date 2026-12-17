@@ -6,7 +6,7 @@
         <div class="grid md:grid-cols-3 gap-5">
             @foreach ($page->items('how', 'steps') as $step)
                 <article class="card p-7">
-                    <h3 class="display mb-3 leading-[normal] text-teal font-heading heading-size-[1.4375rem]">{{ $step['title'] }}</h3>
+                    <h3 class="display mb-3 leading-[normal] text-teal font-heading heading-size-[1.5rem]">{{ $step['title'] }}</h3>
                     <p class="body-copy leading-[normal] text-muted text-body">{{ $step['text'] ?? '' }}</p>
                 </article>
             @endforeach

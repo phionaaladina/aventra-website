@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-UG">
 <head>
+    @include('partials.google-analytics')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -10,6 +11,8 @@
         <meta name="robots" content="noindex, nofollow">
     @endunless
     <title>{{ $metaTitle ?? ($page ?? $site)->metaTitle() }}</title>
+    {{-- The one address Google should show for this page --}}
+    <link rel="canonical" href="{{ url()->current() }}">
 
     {{-- Site icons: the standard Aventra icons, or the one uploaded under Site-wide settings → Logo and footer --}}
     @php($siteIcon = \App\Cms\SiteIcon::current())
@@ -30,10 +33,9 @@
     <link href="{{ $theme->googleFontsUrl() }}" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>:root { {!! $theme->cssVariables() !!} }</style>
+    <style>:root { {!! $theme->cssVariables() !!} } {!! (new \App\Cms\TextStyles($site->section('theme')))->css() !!}</style>
 </head>
 <body>
-    @include('partials.test-site-banner')
     <div id="top" class="site-shell">
         @include('partials.header')
 

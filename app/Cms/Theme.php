@@ -37,7 +37,7 @@ class Theme
     /**
      * @var array<string, string>
      */
-    public const WEIGHTS = ['400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold'];
+    public const WEIGHTS = ['400' => 'Regular', '500' => 'Medium', '600' => 'Semi-bold', '700' => 'Bold', '800' => 'Extra bold', '900' => 'Heaviest'];
 
     /**
      * @var array<string, string>
@@ -68,11 +68,11 @@ class Theme
      * @var array<string, string|bool>
      */
     public const DEFAULTS = [
-        'heading_font' => 'manrope',
+        'heading_font' => 'montserrat',
         'heading_weight' => '700',
         'heading_italic' => false,
         'heading_size' => '1',
-        'body_font' => 'dm-sans',
+        'body_font' => 'montserrat',
         'body_weight' => '400',
         'body_italic' => false,
         'body_size' => '1.15rem',
@@ -80,19 +80,15 @@ class Theme
         'accent_colour' => '#efc33a',
         'text_colour' => '#466267',
         'background_colour' => '#f8f7f2',
-        'hero_highlight_colour' => '#f0b545',
+        'hero_highlight_colour' => '#ffc400',
     ];
 
     /**
-     * The fonts the layout always needs (page titles, page banners, buttons), as Google Fonts weights.
+     * Every upright thickness, as Google Fonts styles. A font without the heaviest ones uses its boldest instead.
      *
-     * @var array<string, list<string>>
+     * @var list<string>
      */
-    private const ALWAYS_LOADED = [
-        'Montserrat' => ['0,500', '0,600', '0,700'],
-        'Manrope' => ['0,400', '0,500', '0,600', '0,700', '0,800'],
-        'Barlow' => ['0,400', '0,500', '0,600', '0,700'],
-    ];
+    private const UPRIGHT = ['0,400', '0,500', '0,600', '0,700', '0,800', '0,900'];
 
     /**
      * @param  array<string, mixed>  $settings  The saved "theme" section of the site-wide settings.
@@ -108,19 +104,21 @@ class Theme
     }
 
     /**
-     * The Google Fonts stylesheet link for the chosen fonts and the fonts the layout always uses.
+     * The Google Fonts stylesheet link for the chosen fonts. Every upright thickness is listed, because each kind
+     * of text can have its own (see TextStyles); browsers only download the ones a page uses.
      */
     public function googleFontsUrl(): string
     {
-        $families = self::ALWAYS_LOADED;
+        $families = [
+            $this->font('body_font')['family'] => [...self::UPRIGHT, '1,400', '1,500', '1,600', '1,700'],
+        ];
 
-        $bodyFamily = $this->font('body_font')['family'];
-        $families[$bodyFamily] = [...($families[$bodyFamily] ?? []), '0,400', '0,500', '0,600', '0,700', '1,400', '1,500', '1,600', '1,700'];
-
-        if (! $this->usesBuiltInHeadingFont()) {
-            $headingFamily = $this->font('heading_font')['family'];
-            $families[$headingFamily] = [...($families[$headingFamily] ?? []), ($this->isOn('heading_italic') ? '1,' : '0,').$this->choice('heading_weight', self::WEIGHTS)];
-        }
+        $headingFamily = $this->font('heading_font')['family'];
+        $families[$headingFamily] = [
+            ...($families[$headingFamily] ?? []),
+            ...self::UPRIGHT,
+            ($this->isOn('heading_italic') ? '1,' : '0,').$this->choice('heading_weight', self::WEIGHTS),
+        ];
 
         $query = collect($families)->map(function (array $styles, string $family): string {
             $styles = array_unique($styles);
@@ -138,7 +136,7 @@ class Theme
     public function cssVariables(): string
     {
         $variables = [
-            '--font-heading' => $this->usesBuiltInHeadingFont() ? null : $this->fontStack('heading_font'),
+            '--font-heading' => $this->fontStack('heading_font'),
             '--heading-weight' => $this->choice('heading_weight', self::WEIGHTS),
             '--heading-style' => $this->isOn('heading_italic') ? 'italic' : 'normal',
             '--heading-scale' => $this->choice('heading_size', self::HEADING_SIZES),
@@ -162,13 +160,16 @@ class Theme
     }
 
     /**
-     * The default Manrope is already loaded in every upright weight for the page titles, so it needs no extra
-     * font request; italic or any other font comes from Google Fonts.
+     * The font family of a kind of text, for the dashboard preview.
      */
-    private function usesBuiltInHeadingFont(): bool
+    public function sampleFont(bool $isHeading): string
     {
-        return $this->choice('heading_font', self::FONTS) === 'manrope'
-            && ! $this->isOn('heading_italic');
+        return 'font-family: '.$this->fontStack($isHeading ? 'heading_font' : 'body_font').';';
+    }
+
+    public function colourOf(string $setting): string
+    {
+        return $this->colour($setting);
     }
 
     private function fontStack(string $setting): string

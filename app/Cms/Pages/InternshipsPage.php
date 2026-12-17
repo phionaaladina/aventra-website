@@ -54,16 +54,17 @@ class InternshipsPage extends PageBlueprint
     {
         return [
             $this->section('hero', '1. Top banner', 'The photo banner with the page title.', Fields::pageHero()),
-            $this->section('intro', '2. Introduction', 'The heading and text above the programme cards.', Fields::heading(intro: true)),
-            $this->section('programmes', '3. Programmes', 'One card per programme on the overview page. Each programme also has its own page with its details and application form.', [
+            $this->section('intro', '2. Introduction', 'The heading and text above the programmes.', Fields::heading(intro: true)),
+            $this->section('programmes', '3. Programmes', 'One row per programme on the overview page. Each programme also has its own page with its details and application form.', [
                 Fields::cards('items', 'Programmes', 'Programme', [
                     Fields::keep('slug'),
                     Fields::text('country', 'Country or programme name', 'Also used in the web address of its page, e.g. /paid-hospitality-internships/france.', required: true),
-                    Fields::text('summary', 'Short text on the overview card', required: true),
+                    Fields::text('summary', 'Short text on the overview page', required: true),
                     Fields::paragraph('text', 'Programme description', 'Shown on the programme’s own page. Leave an empty line between paragraphs.', rows: 6, required: true),
                     Fields::lines('facts', 'Key facts', 'Fact', 'Write each as "Label: value", e.g. "Age: 18–29 years".'),
                     Fields::lines('placements', 'Placements (choices on the application form)', 'Placement'),
                     Fields::photo('image', 'alt', 'Photo'),
+                    Fields::photo('inset', 'inset_alt', 'Small round photo (optional)', required: false),
                     Select::make('form')
                         ->label('Application form')
                         ->options([
@@ -85,6 +86,13 @@ class InternshipsPage extends PageBlueprint
             $this->section('note', '5. Small print', 'The note at the bottom of the overview and programme pages.', [
                 Fields::paragraph('text', 'Small print', rows: 2),
             ]),
+            $this->section('labels', '6. Small headings and buttons', 'The short headings and button words around the programmes.', [
+                Fields::text('programme_button', 'Button on each programme', required: true),
+                Fields::text('facts_title', 'Heading above the key facts', required: true),
+                Fields::text('others_eyebrow', 'Small line above the other programmes'),
+                Fields::text('others_title', 'Heading above the other programmes', required: true),
+                Fields::text('others_button', 'Link to all programmes', required: true),
+            ]),
         ];
     }
 
@@ -101,7 +109,7 @@ class InternshipsPage extends PageBlueprint
             'intro' => [
                 'eyebrow' => '',
                 'title' => 'Choose your internship programme',
-                'intro' => 'Explore paid hospitality internships in France, Hong Kong and Thailand, as well as other seasonal opportunities. Open a programme to see its details and apply online.',
+                'intro' => 'Gain paid work experience in France, Hong Kong, Thailand and beyond. Choose a programme to see its requirements and apply.',
             ],
             'programmes' => [
                 'items' => [
@@ -140,7 +148,7 @@ class InternshipsPage extends PageBlueprint
                         'form' => 'application', 'button' => 'Apply Now',
                     ],
                     [
-                        'slug' => 'other-seasonal-opportunities', 'country' => 'Other Seasonal Opportunities',
+                        'slug' => 'other-seasonal-opportunities', 'country' => 'Seasonal Opportunities',
                         'summary' => 'Seasonal programmes in hospitality, agriculture and other fields.',
                         'text' => "Explore a variety of international seasonal programmes across different countries and industries. Opportunities may include hospitality, agriculture and other fields, depending on available programmes.\n\nEach opportunity comes with its own programme details, eligibility requirements and duration, giving applicants the chance to gain international exposure, develop practical skills and experience new destinations.",
                         'facts' => [],
@@ -160,6 +168,13 @@ class InternshipsPage extends PageBlueprint
             ],
             'note' => [
                 'text' => 'Placements, contract terms and requirements are confirmed for each actual opening. Placement and visa outcomes are not guaranteed.',
+            ],
+            'labels' => [
+                'programme_button' => 'View Programme',
+                'facts_title' => 'Programme at a glance',
+                'others_eyebrow' => 'More programmes',
+                'others_title' => 'Other paid hospitality internships',
+                'others_button' => 'View all programmes',
             ],
         ];
     }

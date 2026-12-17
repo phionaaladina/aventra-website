@@ -1,5 +1,5 @@
 {{-- Air ticketing pop-up (opened by the flight bar at the top of the home and Services pages, sections/flight-quote). Expects: $prefix --}}
-<x-form.enquiry type="flight" :prefix="$prefix" submit="Send Flight Enquiry" interest="Air Ticketing">
+<x-form.enquiry type="flight" :prefix="$prefix" interest="Air Ticketing">
     <x-form.chips class="wide" name="trip_type" label="Trip type" :options="['Return', 'One way', 'Multi-city']" checked="Return" />
     <x-form.place :id="$prefix.'-origin'" name="origin" label="Flying from" source="airports" placeholder="City or airport" required />
     <x-form.place :id="$prefix.'-destination'" name="destination" label="Flying to" source="airports" placeholder="City or airport" required />
@@ -16,5 +16,5 @@
         <x-form.stepper :id="$prefix.'-children'" name="children" label="Children" hint="2–11 years" :max="8" />
         <x-form.stepper :id="$prefix.'-infants'" name="infants" label="Infants" hint="Under 2" :max="4" />
     </div>
-    <x-form.chips class="wide" name="travel_class" label="Travel class" :options="['Economy', 'Premium Economy', 'Business', 'First']" checked="Economy" />
+    <x-form.chips class="wide" name="travel_class" label="Travel class" :options="\App\Cms\FormChoices::options('travel_class')" :checked="\App\Cms\FormChoices::start('travel_class')" />
 </x-form.enquiry>

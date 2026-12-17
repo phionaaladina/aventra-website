@@ -40,18 +40,14 @@
         <label class="field-label" for="{{ $prefix }}-education">Level of education</label>
         <select id="{{ $prefix }}-education" name="education_level" class="field" required>
             <option value="">Select your level of education</option>
-            <option>Secondary school (O-Level)</option>
-            <option>Secondary school (A-Level)</option>
-            <option>Certificate</option>
-            <option>Diploma</option>
-            <option>Bachelor’s degree</option>
-            <option>Master’s degree</option>
-            <option>Other</option>
+            @foreach (\App\Cms\FormChoices::options('education_level') as $choice)
+                <option>{{ $choice }}</option>
+            @endforeach
         </select>
     </div>
     <div class="wide">
         <button class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" type="submit">{{ $application['application_button'] }}</button>
-        <p class="body-copy mt-3 text-[0.9rem]">Your application goes directly to Aventra for review. Do not send passport scans or other identity documents in this form.</p>
+        <p class="body-copy mt-3 text-[0.9rem]">{{ $site->section('form_messages')['application_note'] }}</p>
         <p class="form-status mt-3 text-sm" role="status" aria-live="polite"></p>
     </div>
 </form>

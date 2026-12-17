@@ -37,7 +37,7 @@
             <p class="eyebrow mb-3">{{ $regional['eyebrow'] }}</p>
             <h2 class="display mb-4 text-ink font-heading heading-size-[1.75rem] md:heading-size-[2rem]">{{ $regional['title'] }}</h2>
         </div>
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($page->items('regional', 'items') as $safari)
                 <x-destination-card :name="$safari['name']" :subtitle="$safari['subtitle'] ?? null" :text="$safari['text'] ?? ''" :image="$safari['image']" :frame="\App\Cms\Media::style($safari, 'image')" :alt="$safari['alt'] ?? ''" kind="Wildlife safari" interest="Safaris" :button="$safari['button']" />
             @endforeach

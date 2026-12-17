@@ -15,13 +15,13 @@
             @php($hasSwap = filled($internships['hospitality_swap']))
             <article id="hospitality" class="intern-row">
                 <div class="intern-media" @if ($hasSwap) data-img-swap @endif>
-                    <img loading="lazy" alt="{{ $internships['hospitality_alt'] }}" src="{{ asset($internships['hospitality_image']) }}"{{ \App\Cms\Media::style($internships, 'hospitality_image') }}>
+                    <img loading="lazy" alt="{{ $internships['hospitality_alt'] }}" {{ \App\Cms\WebPhoto::attributes($internships['hospitality_image']) }}{{ \App\Cms\Media::style($internships, 'hospitality_image') }}>
                     @if ($hasSwap)
-                        <img class="img-swap-alt" loading="lazy" alt="{{ $internships['hospitality_swap_alt'] }}" src="{{ asset($internships['hospitality_swap']) }}"{{ \App\Cms\Media::style($internships, 'hospitality_swap') }}>
+                        <img class="img-swap-alt" loading="lazy" alt="{{ $internships['hospitality_swap_alt'] }}" {{ \App\Cms\WebPhoto::attributes($internships['hospitality_swap']) }}{{ \App\Cms\Media::style($internships, 'hospitality_swap') }}>
                     @endif
                 </div>
                 <div class="intern-panel">
-                    <h3 class="display mb-2 text-ink font-heading heading-size-[1.35rem]">{{ $internships['hospitality_title'] }}</h3>
+                    <h3 class="display mb-2 text-ink font-heading heading-size-[1.5rem]">{{ $internships['hospitality_title'] }}</h3>
                     <p class="body-copy mb-5 text-body">{{ $internships['hospitality_text'] }}</p>
                     <a class="btn bg-teal leading-[normal] text-white font-normal text-[0.95rem]" href="{{ route('internships') }}">{{ $internships['hospitality_button'] }}</a>
                 </div>

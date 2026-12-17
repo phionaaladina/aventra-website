@@ -24,14 +24,14 @@
                     @if (filled($service['video'] ?? null))
                         <x-bg-video class="spotlight-main" :src="$service['video']" :poster="$service['image']" :media="$service" />
                     @else
-                        <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}"{{ \App\Cms\Media::style($service, 'image') }}>
+                        <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $service['alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($service['image']) }}{{ \App\Cms\Media::style($service, 'image') }}>
                     @endif
                     {{-- Optional extra photos (second photo, then slideshow photos), crossfaded in turn by app.js on hover and every few seconds --}}
                     @foreach ($swapPhotos as $photo)
-                        <img class="spotlight-main img-swap-alt" loading="lazy" decoding="async" alt="{{ $photo['alt'] ?? '' }}" src="{{ asset($photo['image']) }}"{{ \App\Cms\Media::style($photo, 'image') }}>
+                        <img class="spotlight-main img-swap-alt" loading="lazy" decoding="async" alt="{{ $photo['alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($photo['image']) }}{{ \App\Cms\Media::style($photo, 'image') }}>
                     @endforeach
                     @if (filled($service['inset'] ?? null))
-                        <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $service['inset_alt'] ?? '' }}" src="{{ asset($service['inset']) }}"{{ \App\Cms\Media::style($service, 'inset') }}>
+                        <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $service['inset_alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($service['inset'], 'small') }}{{ \App\Cms\Media::style($service, 'inset') }}>
                     @endif
                 </div>
                 <div @class(['package-text', 'md:order-1' => $loop->even])>

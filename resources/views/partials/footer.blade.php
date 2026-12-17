@@ -1,13 +1,8 @@
 @php
-    // Main pages only; the full detail lives on each page
-    $footerLinks = [
-        ['Our Services', route('services')],
-        ['Safaris', route('safaris')],
-        ['Tour Packages', route('tours')],
-        ['Study Abroad', route('study-abroad')],
-        ['About Us', route('about')],
-        ['Contact Us', route('contact')],
-    ];
+    // Edited in the admin under Site-wide settings → Footer
+    $footer = $site->section('footer');
+    $extraPayments = array_filter($site->items('footer', 'extra_payments'), fn (array $payment): bool => filled($payment['logo'] ?? null));
+    $hasPayments = $footer['show_airtel'] || $footer['show_mtn'] || $footer['show_cards'] || $extraPayments !== [];
     $brand = $site->section('brand');
     $contact = $site->section('contact');
 @endphp
@@ -15,24 +10,24 @@
     <div class="wrap footer-grid">
         <div class="footer-brand">
             <a href="{{ route('home') }}" aria-label="Aventra home" class="inline-block">
-                <img class="footer-logo" width="698" height="428" loading="lazy" alt="{{ $brand['logo_alt'] }}" src="{{ asset($brand['logo']) }}">
+                <img class="footer-logo" width="698" height="428" loading="lazy" alt="{{ $brand['logo_alt'] }}" {{ \App\Cms\WebPhoto::attributes($brand['logo'], 'logo') }}>
             </a>
             @if (filled($brand['footer_tagline']))
                 <p class="body-copy mt-6 max-w-[260px] text-body leading-[1.7]">{{ $brand['footer_tagline'] }}</p>
             @endif
         </div>
 
-        <nav aria-label="Quick links">
-            <p class="footer-heading">Quick links</p>
+        <nav aria-label="{{ $footer['links_heading'] }}">
+            <p class="footer-heading">{{ $footer['links_heading'] }}</p>
             <ul class="footer-list">
-                @foreach ($footerLinks as [$label, $url])
-                    <li><a class="footer-nav-link" href="{{ $url }}">{{ $label }}</a></li>
+                @foreach ($site->items('footer', 'links') as $link)
+                    <li><a class="footer-nav-link" href="{{ \App\Cms\Links::url($link['link'] ?? null) }}">{{ $link['label'] ?? '' }}</a></li>
                 @endforeach
             </ul>
         </nav>
 
         <div>
-            <p class="footer-heading">Get in touch</p>
+            <p class="footer-heading">{{ $footer['contact_heading'] }}</p>
             <address class="footer-contacts not-italic">
                 <p class="footer-contact-row">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
@@ -52,31 +47,44 @@
         </div>
 
         {{-- Accepted payment methods: square brand tiles with a wide Visa + Mastercard tile under them (logos in public/images/payments) --}}
+        @if ($hasPayments)
         <div>
-            <p class="footer-heading">Payment methods</p>
+            <p class="footer-heading">{{ $footer['payments_heading'] }}</p>
             <ul class="payment-tiles" aria-label="Accepted payment methods">
+                @if ($footer['show_airtel'])
                 <li class="payment-tile payment-tile-airtel">
                     <img src="{{ asset('images/payments/airtel.svg') }}" alt="Airtel" width="39" height="40">
                     <span class="payment-tile-name">money</span>
                 </li>
+                @endif
+                @if ($footer['show_mtn'])
                 <li class="payment-tile payment-tile-mtn">
                     <img src="{{ asset('images/payments/mtn.svg') }}" alt="MTN" width="60" height="30">
                     <span class="payment-tile-name">MoMo</span>
                 </li>
+                @endif
+                @if ($footer['show_cards'])
                 <li class="payment-tile payment-tile-cards">
                     <img src="{{ asset('images/payments/visa.svg') }}" alt="Visa" width="68" height="22">
                     <img src="{{ asset('images/payments/mastercard.svg') }}" alt="Mastercard" width="60" height="38">
                 </li>
+                @endif
+                @foreach ($extraPayments as $payment)
+                    <li class="payment-tile payment-tile-extra">
+                        <img loading="lazy" alt="{{ $payment['name'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($payment['logo'], 'logo') }}>
+                    </li>
+                @endforeach
             </ul>
         </div>
+        @endif
     </div>
 
     <div class="footer-bottom">
         <div class="wrap footer-bottom-inner flex flex-col lg:flex-row items-center justify-between gap-4 py-6 text-[0.875rem]">
-            <p class="text-center lg:text-left">&copy; {{ date('Y') }} {{ $brand['copyright'] }}. All rights reserved.</p>
+            <p class="text-center lg:text-left">&copy; {{ date('Y') }} {{ $brand['copyright'] }}. {{ $footer['rights_text'] }}</p>
             @include('partials.socials', ['class' => 'footer-socials justify-center'])
             <a class="footer-top-link" href="#top">
-                Back to top
+                {{ $footer['top_label'] }}
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
             </a>
         </div>

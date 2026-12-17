@@ -28,5 +28,8 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /public/images/uploads
-/public/videos/uploads
+/public/images/fast
+/public/videos/uploads/*
+!/public/videos/uploads/*.mobile.mp4
+!/public/videos/uploads/*.web.mp4
 /.claude/skills

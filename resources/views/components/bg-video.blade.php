@@ -6,6 +6,6 @@
     $media / $mediaKey: the section data and field name whose admin "Adjust" settings (position, zoom, speed) apply.
 --}}
 @props(['src', 'poster' => null, 'eager' => false, 'media' => [], 'mediaKey' => 'video', 'legacyPosition' => null])
-<video {{ $attributes }} muted loop playsinline @if ($eager) autoplay preload="auto" @else preload="none" @endif @if (filled($poster)) poster="{{ asset($poster) }}" @endif aria-hidden="true" data-bg-video{{ \App\Cms\Media::style($media, $mediaKey, $legacyPosition) }}{{ \App\Cms\Media::speedAttribute($media, $mediaKey) }}>
+<video {{ $attributes }} muted loop playsinline @if ($eager) autoplay preload="auto" @else preload="none" @endif @if (filled($poster)) poster="{{ \App\Cms\WebPhoto::url($poster) }}" @endif aria-hidden="true" data-bg-video{{ \App\Cms\Media::style($media, $mediaKey, $legacyPosition) }}{{ \App\Cms\Media::speedAttribute($media, $mediaKey) }}>
     {{ \App\Cms\Media::videoSources($src) }}
 </video>

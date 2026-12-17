@@ -13,7 +13,8 @@
     $isLightCard = $style === 'photo';
     $isCover = $style === 'cover';
     $ctaHref = filled($cta['interest'] ?? null) ? route('contact', ['interest' => $cta['interest']]) : route('contact');
-    $showFaqLink = $cta['show_faq_link'] ?? true;
+    $labels = $site->section('labels');
+    $showFaqLink = ($cta['show_faq_link'] ?? true) && filled($labels['faq_link']);
 @endphp
 <section class="pb-16 lg:pb-24">
     <div class="wrap">
@@ -24,19 +25,19 @@
             'cta-band-cover' => $isCover,
         ])>
             @if ($isCover)
-                <img class="cta-band-cover-img" loading="lazy" alt="" src="{{ asset($cta['image']) }}"{{ \App\Cms\Media::style($cta, 'image', 'position') }}>
+                <img class="cta-band-cover-img" loading="lazy" alt="" {{ \App\Cms\WebPhoto::attributes($cta['image'], 'full') }}{{ \App\Cms\Media::style($cta, 'image', 'position') }}>
                 @if (filled($cta['credit'] ?? null))
                     <small class="cta-band-credit">{{ $cta['credit'] }}</small>
                 @endif
             @elseif ($isLightCard)
-                <img class="cta-band-img" loading="lazy" alt="" src="{{ asset($cta['image']) }}"{{ \App\Cms\Media::style($cta, 'image', 'position') }}>
+                <img class="cta-band-img" loading="lazy" alt="" {{ \App\Cms\WebPhoto::attributes($cta['image']) }}{{ \App\Cms\Media::style($cta, 'image', 'position') }}>
             @endif
             <div class="cta-band-text">
                 <h2 @class(['display mb-3 leading-[normal] font-heading heading-size-[1.6875rem]', 'text-white' => ! $isLightCard, 'text-ink' => $isLightCard, 'md:heading-size-[2rem]' => $isCover])>{{ $cta['title'] }}</h2>
                 <p @class(['leading-[1.6] text-body max-w-xl', 'text-[#cfe1de]' => $isPlain, 'text-muted' => $isLightCard, 'text-white' => $isCover])>
                     {{ $cta['text'] }}
                     @if ($showFaqLink)
-                        You can also <a @class(['underline', 'text-white' => ! $isLightCard, 'text-teal font-semibold' => $isLightCard]) href="{{ route('faqs') }}">read our FAQs</a>.
+                        {{ $labels['faq_text'] }} <a @class(['underline', 'text-white' => ! $isLightCard, 'text-teal font-semibold' => $isLightCard]) href="{{ route('faqs') }}">{{ $labels['faq_link'] }}</a>.
                     @endif
                 </p>
             </div>
@@ -47,7 +48,7 @@
                     'border-white/50 text-white' => $isPlain,
                     'border-teal text-teal' => $isLightCard,
                     'cta-band-ghost border-white/70 text-white' => $isCover,
-                ]) href="https://wa.me/{{ $site->section('contact')['whatsapp'] }}" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                ]) href="https://wa.me/{{ $site->section('contact')['whatsapp'] }}" target="_blank" rel="noopener noreferrer">{{ $site->section('labels')['whatsapp_button'] }}</a>
             </div>
         </div>
     </div>

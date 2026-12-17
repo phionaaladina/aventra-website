@@ -2,7 +2,7 @@
     Shared enquiry form shell: hidden type, programme-specific fields (slot), contact details and submit.
     type: flight | visa | study | trip | hotel | transfer | general (see EnquiryController)
 --}}
-@props(['type', 'prefix', 'submit' => 'Send Enquiry', 'messageLabel' => 'Questions or special requests', 'messageRequired' => false, 'interest' => ''])
+@props(['type', 'prefix', 'messageLabel' => 'Questions or special requests', 'messageRequired' => false, 'interest' => ''])
 <form id="{{ $prefix }}-form" class="enquiry-form form-grid" novalidate method="post" action="{{ route('enquiries.store') }}">
     @csrf
     <input type="hidden" name="form_type" value="{{ $type }}">
@@ -31,8 +31,8 @@
         <textarea id="{{ $prefix }}-message" name="message" rows="3" class="field" @if ($messageRequired) required @endif></textarea>
     </div>
     <div class="wide">
-        <button class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" type="submit">{{ $submit }}</button>
-        <p class="body-copy mt-3 text-[0.9rem]">Give a phone number or an email address (at least one) so Aventra can reply. Do not send sensitive identity documents in this form.</p>
+        <button class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" type="submit">{{ $site->section('enquiry_forms')["{$type}_button"] }}</button>
+        <p class="body-copy mt-3 text-[0.9rem]">{{ $site->section('form_messages')['enquiry_note'] }}</p>
         <p class="form-status mt-3 text-sm" role="status" aria-live="polite"></p>
     </div>
 </form>

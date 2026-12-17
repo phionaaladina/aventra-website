@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Enquiry;
+use App\Models\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -26,7 +27,29 @@ class InternshipProgrammesTest extends TestCase
         foreach (['france', 'hong-kong', 'thailand', 'other-seasonal-opportunities'] as $slug) {
             $page->assertSee(route('internships.show', $slug), false);
         }
-        $page->assertSeeInOrder(['France', 'Hong Kong', 'Thailand', 'Other Seasonal Opportunities']);
+        $page->assertSeeInOrder(['France', 'Hong Kong', 'Thailand', 'Seasonal Opportunities']);
+    }
+
+    public function test_overview_shows_side_by_side_rows_that_link_to_each_programme(): void
+    {
+        $html = $this->get(route('internships'))->assertOk()->assertDontSee('data-enquiry="trip"', false)->getContent();
+
+        $this->assertSame(4, substr_count($html, '<article class="package-row'));
+        $this->assertSame(2, substr_count($html, 'spotlight-collage is-mirrored'));
+        $this->assertSame(4, substr_count($html, 'View Programme<span'));
+    }
+
+    public function test_the_long_introduction_is_shortened_but_a_rewritten_one_is_kept(): void
+    {
+        $migration = require database_path('migrations/2026_12_16_160000_shorten_internships_intro.php');
+        $page = Page::query()->updateOrCreate(['slug' => 'internships'], ['content' => ['intro' => ['title' => 'Choose', 'intro' => 'Explore paid hospitality internships in France, Hong Kong and Thailand, as well as other seasonal opportunities. Open a programme to see its details and apply online.']]]);
+
+        $migration->up();
+        $this->assertStringStartsWith('Gain paid work experience', $page->fresh()->content['intro']['intro']);
+
+        $page->update(['content' => ['intro' => ['title' => 'Choose', 'intro' => 'Our own words.']]]);
+        $migration->up();
+        $this->assertSame('Our own words.', $page->fresh()->content['intro']['intro']);
     }
 
     public function test_main_menu_shows_paid_hospitality_internships_with_each_programme(): void
@@ -108,7 +131,7 @@ class InternshipProgrammesTest extends TestCase
     {
         $fields = [
             'form_type' => 'seasonal',
-            'interest' => 'Other Seasonal Opportunities',
+            'interest' => 'Seasonal Opportunities',
             'full_name' => 'Sam Seasonal',
             'nationality' => 'Kenya',
             'phone' => '+254 700 000 000',

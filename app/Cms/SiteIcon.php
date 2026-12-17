@@ -54,7 +54,7 @@ class SiteIcon
     public function url(int $size): string
     {
         if (! $this->isCustom()) {
-            return asset(self::BUILT_IN[$size]).'?v=2';
+            return asset(self::BUILT_IN[$size]).'?v=3';
         }
 
         $path = $this->resized($size) ?? $this->upload;
@@ -67,7 +67,7 @@ class SiteIcon
      */
     public function icoUrl(): ?string
     {
-        return $this->isCustom() ? null : asset('favicon.ico').'?v=2';
+        return $this->isCustom() ? null : asset('favicon.ico').'?v=3';
     }
 
     /**

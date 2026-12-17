@@ -9,7 +9,7 @@
         <ul class="airline-grid">
             @foreach ($site->items('airlines', 'items') as $airline)
                 <li class="airline-logo" style="--i: {{ $loop->index }}">
-                    <img src="{{ asset($airline['logo']) }}" alt="{{ $airline['name'] }}" title="{{ $airline['name'] }}" width="400" height="160" loading="lazy">
+                    <img {{ \App\Cms\WebPhoto::attributes($airline['logo'], 'logo') }} alt="{{ $airline['name'] }}" title="{{ $airline['name'] }}" width="400" height="160" loading="lazy">
                 </li>
             @endforeach
         </ul>
