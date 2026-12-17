@@ -35,6 +35,9 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
+        // "php artisan optimize" also makes the light copies of any new photos
+        $this->optimizes(optimize: 'photos:optimise', key: 'photos');
+
         // A test copy must never email the office or real clients (the automated tests fake email themselves)
         if (! $this->app->isProduction() && ! $this->app->runningUnitTests()) {
             $this->keepTestCopyEmailsAway();

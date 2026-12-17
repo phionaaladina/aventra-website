@@ -6,7 +6,9 @@ use App\Cms\Blueprints;
 use App\Cms\PageBlueprint;
 use App\Filament\Resources\Pages\Schemas\PageForm;
 use App\Models\Page as WebsitePage;
+use App\Models\PageVersion;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Radio;
 use Filament\Navigation\NavigationItem;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -34,7 +36,12 @@ class EditSection extends Page
     /**
      * The sidebar entry for a page's search engine (Google) title and description.
      */
-    public const SEO = 'seo';
+    public const SEO = PageVersion::SEO;
+
+    /**
+     * The "Earlier versions" choice that puts back the content the website was built with.
+     */
+    private const ORIGINAL = 'original';
 
     protected static ?string $slug = 'content/{page}/{section}';
 
@@ -227,6 +234,7 @@ class EditSection extends Page
         $routeName = $this->getBlueprint()->routeName();
 
         return [
+            $this->earlierVersionsAction(),
             Action::make('previous')
                 ->label('Previous section')
                 ->icon(Heroicon::OutlinedArrowLeft)
@@ -247,6 +255,61 @@ class EditSection extends Page
                 ->openUrlInNewTab()
                 ->visible($routeName !== null),
         ];
+    }
+
+    /**
+     * Puts back what this section said before an earlier change, or the original website content.
+     */
+    protected function earlierVersionsAction(): Action
+    {
+        return Action::make('earlierVersions')
+            ->label('Earlier versions')
+            ->icon(Heroicon::OutlinedClock)
+            ->color('gray')
+            ->modalHeading('Go back to an earlier version')
+            ->modalDescription('Made a mistake? Choose a version to put it back on the website. What is there now is kept too, so you can change your mind.')
+            ->modalSubmitActionLabel('Put it back')
+            ->schema([
+                Radio::make('version')
+                    ->label('Version')
+                    ->options(fn (): array => $this->earlierVersions())
+                    ->required(),
+            ])
+            ->action(function (array $data): void {
+                $record = $this->getRecord();
+                $content = $data['version'] === self::ORIGINAL ? null : PageVersion::query()
+                    ->where('page_id', $record->getKey())
+                    ->where('section', $this->sectionKey)
+                    ->findOrFail($data['version'])
+                    ->content;
+
+                PageVersion::putBack($record, $this->sectionKey, $content);
+
+                Notification::make()
+                    ->success()
+                    ->title('Done. The website now shows that version.')
+                    ->send();
+
+                $this->redirect(static::getUrl(['page' => $this->pageSlug, 'section' => $this->sectionKey]));
+            });
+    }
+
+    /**
+     * @return array<int|string, string>
+     */
+    protected function earlierVersions(): array
+    {
+        return PageVersion::query()
+            ->with('user')
+            ->where('page_id', $this->getRecord()->getKey())
+            ->where('section', $this->sectionKey)
+            ->latest('id')
+            ->get()
+            ->mapWithKeys(fn (PageVersion $version): array => [
+                $version->id => 'Before the change on '.$version->created_at->timezone('Africa/Kampala')->format('j M Y, g:i a')
+                    .($version->user ? " by {$version->user->name}" : ''),
+            ])
+            ->all() + [self::ORIGINAL => 'The original website content, before any changes'];
     }
 
     protected function isSeo(): bool

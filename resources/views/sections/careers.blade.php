@@ -15,9 +15,9 @@
             @php($hasSwap = filled($internships['hospitality_swap']))
             <article id="hospitality" class="intern-row">
                 <div class="intern-media" @if ($hasSwap) data-img-swap @endif>
-                    <img loading="lazy" alt="{{ $internships['hospitality_alt'] }}" src="{{ asset($internships['hospitality_image']) }}"{{ \App\Cms\Media::style($internships, 'hospitality_image') }}>
+                    <img loading="lazy" alt="{{ $internships['hospitality_alt'] }}" {{ \App\Cms\WebPhoto::attributes($internships['hospitality_image']) }}{{ \App\Cms\Media::style($internships, 'hospitality_image') }}>
                     @if ($hasSwap)
-                        <img class="img-swap-alt" loading="lazy" alt="{{ $internships['hospitality_swap_alt'] }}" src="{{ asset($internships['hospitality_swap']) }}"{{ \App\Cms\Media::style($internships, 'hospitality_swap') }}>
+                        <img class="img-swap-alt" loading="lazy" alt="{{ $internships['hospitality_swap_alt'] }}" {{ \App\Cms\WebPhoto::attributes($internships['hospitality_swap']) }}{{ \App\Cms\Media::style($internships, 'hospitality_swap') }}>
                     @endif
                 </div>
                 <div class="intern-panel">

@@ -35,9 +35,9 @@ return [
         ],
     ],
 
-    // Google Analytics counts visits on the live address only, never on the test site or a local copy
+    // Google Analytics counts visits on the live address only, never on the test site or a local copy.
+    // The Measurement ID is in the admin under Site-wide settings → Google Analytics.
     'google_analytics' => [
-        'id' => env('GOOGLE_ANALYTICS_ID', 'G-Y7WSC31D1D'),
         'host' => 'aventraug.com',
     ],
 

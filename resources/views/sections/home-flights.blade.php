@@ -29,7 +29,7 @@
 
         <div class="flight-pass">
             <div class="flight-pass-photo">
-                <img src="{{ asset($flights['image'] ?? 'images/commercial-airliner-approaching-an-airport.jpg') }}"{{ \App\Cms\Media::style($flights, 'image') }} alt="{{ $flights['alt'] ?? '' }}" loading="lazy" width="1280" height="853">
+                <img {{ \App\Cms\WebPhoto::attributes($flights['image'] ?? 'images/commercial-airliner-approaching-an-airport.jpg') }}{{ \App\Cms\Media::style($flights, 'image') }} alt="{{ $flights['alt'] ?? '' }}" loading="lazy" width="1280" height="853">
             </div>
 
             <div class="flight-pass-route" aria-hidden="true">

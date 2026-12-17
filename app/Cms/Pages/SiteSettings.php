@@ -4,6 +4,8 @@ namespace App\Cms\Pages;
 
 use App\Cms\EnquiryEmails;
 use App\Cms\Fields;
+use App\Cms\FormChoices;
+use App\Cms\Menu;
 use App\Cms\PageBlueprint;
 use App\Cms\Socials;
 use App\Cms\TextStyles;
@@ -44,7 +46,7 @@ class SiteSettings extends PageBlueprint
 
     public function summary(): string
     {
-        return 'Phone, email, address, WhatsApp, social media, logo, fonts and colours, footer, airline logos, animals and enquiry pop-ups.';
+        return 'Phone, email, address, WhatsApp, social media, logo, top menu, footer, fonts and colours, airline logos, animals, enquiry forms and Google Analytics.';
     }
 
     public function routeName(): ?string
@@ -72,10 +74,10 @@ class SiteSettings extends PageBlueprint
         return [
             $this->section('contact', 'Contact details', 'Shown in the scrolling top bar, the footer, the Contact page and on every WhatsApp button.', [
                 Fields::text('company', 'Company name', required: true),
-                Fields::text('phone', 'Phone number', 'Write it the way visitors should see it, e.g. +256 786 306 670.', required: true),
+                Fields::text('phone', 'Phone number', 'Write it the way visitors should see it, e.g. +256 732 971247.', required: true),
                 Fields::text('phone_2', 'Second phone number', 'Optional, e.g. the office line. Leave empty to show only one number.'),
                 Fields::text('email', 'Email address', required: true)->email(),
-                Fields::text('whatsapp', 'WhatsApp number', 'Country code and number with no spaces or +, e.g. 256786306670.', required: true)
+                Fields::text('whatsapp', 'WhatsApp number', 'Country code and number with no spaces or +, e.g. 256732971247.', required: true)
                     ->regex('/^\d{7,15}$/'),
                 Fields::text('whatsapp_message', 'WhatsApp greeting', 'The message that is already typed when a visitor taps the green WhatsApp bubble.'),
                 Fields::text('address_short', 'Short address', 'Used in the footer.', required: true),
@@ -99,6 +101,58 @@ class SiteSettings extends PageBlueprint
                     ->columnSpanFull(),
                 Fields::text('footer_tagline', 'Footer tagline', 'The short sentence under the logo in the footer.'),
                 Fields::text('copyright', 'Copyright name', 'Shown as "© [year] [name]. All rights reserved."', required: true),
+            ]),
+            $this->section('menu', 'Top menu', 'The menu at the top of every page, its dropdowns and the button at the end.', Menu::fields()),
+            $this->section('footer', 'Footer', 'The links, headings and payment logos at the bottom of every page. The tagline and copyright name are under "Logo and footer".', [
+                Fields::text('links_heading', 'Links heading', required: true),
+                Fields::text('contact_heading', 'Contact details heading', required: true),
+                Fields::cards('links', 'Links', 'Link', [
+                    Fields::text('label', 'Words', required: true),
+                    Fields::link('link', 'Goes to'),
+                ], 'label'),
+                Fieldset::make('Payment methods')
+                    ->schema([
+                        Fields::text('payments_heading', 'Heading', required: true)->columnSpanFull(),
+                        Toggle::make('show_airtel')->label('Show Airtel Money'),
+                        Toggle::make('show_mtn')->label('Show MTN MoMo'),
+                        Toggle::make('show_cards')->label('Show Visa and Mastercard'),
+                        Fields::cards('extra_payments', 'More payment methods', 'Payment method', [
+                            Fields::text('name', 'Name', required: true),
+                            Fields::image('logo', 'Logo', 'A logo on a transparent or white background.', required: true),
+                        ], 'name'),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
+                Fields::text('rights_text', 'Words after the copyright name'),
+                Fields::text('top_label', '"Back to top" link', required: true),
+            ]),
+            $this->section('labels', 'Small labels and buttons', 'Short words that appear on several pages.', [
+                Fields::text('chat', 'Words beside the green WhatsApp bubble', required: true),
+                Fields::text('whatsapp_topbar', 'WhatsApp link in the top bar', required: true),
+                Fields::text('whatsapp_button', 'WhatsApp button in the closing boxes', required: true),
+                Fields::text('trip_tile', 'Link on the Popular Trips photos', required: true),
+                Fields::text('trip_row', 'Button on each tour and safari', required: true),
+                Fields::text('faq_text', 'Words before the FAQs link in the closing boxes'),
+                Fields::text('faq_link', 'FAQs link in the closing boxes', 'Leave empty to remove the sentence.'),
+                Fieldset::make('Contact page')
+                    ->schema([
+                        Fields::text('call', 'Above the phone number', required: true),
+                        Fields::text('email', 'Above the email address', required: true),
+                        Fields::text('website', 'Above the website', required: true),
+                        Fields::text('follow', 'Above the social media icons', required: true),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
+                Fieldset::make('Flight box on the Home and Our Services pages')
+                    ->schema([
+                        Fields::text('flight_from', 'Start', required: true),
+                        Fields::text('flight_from_text', 'Under the start', required: true),
+                        Fields::text('flight_to', 'End', required: true),
+                        Fields::text('flight_to_text', 'Under the end', required: true),
+                        Fields::text('flight_button', 'Button', required: true),
+                    ])
+                    ->columns(2)
+                    ->columnSpanFull(),
             ]),
             $this->section('theme', 'Fonts and colours', 'The fonts, text sizes and brand colours used across the website. The preview changes as you choose; the website changes when you save.', [
                 Fieldset::make('Headings and page titles')
@@ -181,7 +235,7 @@ class SiteSettings extends PageBlueprint
                 Fields::text('custom_button', 'Custom trip button text', required: true),
                 Fields::paragraph('custom_text', 'Custom trip text'),
             ]),
-            $this->section('enquiry_forms', 'Enquiry pop-up forms', 'The heading and short explanation at the top of each pop-up form.', collect([
+            $this->section('enquiry_forms', 'Enquiry pop-up forms', 'The heading, short explanation and send button of each pop-up form.', collect([
                 'flight' => 'Air ticket form',
                 'visa' => 'Visa form',
                 'study' => 'Study abroad form',
@@ -193,8 +247,18 @@ class SiteSettings extends PageBlueprint
                 ->schema([
                     Fields::text("{$type}_title", 'Heading', required: true),
                     Fields::paragraph("{$type}_intro", 'Explanation', rows: 2),
+                    Fields::text("{$type}_button", 'Send button', required: true),
                 ])
                 ->columns(1))->values()->all()),
+            $this->section('form_choices', 'Form choices', 'The choices visitors pick from on the forms. Open a list to add, remove, rename or reorder its choices.', FormChoices::fields()),
+            $this->section('form_messages', 'Form messages', 'What visitors see after sending a form, and the small notes under the forms.', [
+                Fields::text('thanks_title', 'Thank-you heading', 'The visitor’s first name is added after it, e.g. "Thank you, Grace!".', required: true),
+                Fields::text('thanks_button', 'Thank-you button', required: true),
+                Fields::paragraph('thanks_text', 'Thank-you message', 'Leave an empty line between paragraphs.', rows: 4, required: true),
+                Fields::paragraph('enquiry_note', 'Note under the enquiry forms', rows: 2),
+                Fields::paragraph('application_note', 'Note under the internship application form', rows: 2),
+                Fields::paragraph('seasonal_note', 'Note under the seasonal enquiry form', rows: 2),
+            ]),
             $this->section('enquiry_emails', 'Enquiry emails', 'Who is emailed about each new enquiry, and how replies sent from the admin are signed.', [
                 Fields::text('notify_emails', 'Email new enquiries to', 'One or more addresses, separated by commas. Each new enquiry from the website is emailed here straight away.', required: true)
                     ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
@@ -206,6 +270,10 @@ class SiteSettings extends PageBlueprint
                     }),
                 Fields::paragraph('reply_signature', 'Signature on replies', 'Added to the end of every reply you send to a client from the admin. Put each line on its own line.', rows: 4),
             ]),
+            $this->section('analytics', 'Google Analytics', 'Counts visits to the live website. Work in the dashboard is not counted.', [
+                Fields::text('measurement_id', 'Measurement ID', 'From Google Analytics, e.g. G-Y7WSC31D1D. Leave empty to stop counting visits.')
+                    ->regex('/^G-[A-Z0-9]{4,20}$/'),
+            ]),
         ];
     }
 
@@ -214,7 +282,7 @@ class SiteSettings extends PageBlueprint
         return [
             'contact' => [
                 'company' => 'Aventra International Agency Ltd',
-                'phone' => '+256 786 306 670',
+                'phone' => '+256 732 971247',
                 'phone_2' => '+256 393 003 090',
                 'email' => 'info@aventraug.com',
                 'whatsapp' => '256732971247',
@@ -239,6 +307,56 @@ class SiteSettings extends PageBlueprint
                 'logo_alt' => 'Official Aventra International Agency Ltd logo, with teal aircraft and teal and gold swooshes',
                 'footer_tagline' => 'Connecting flights, destinations and experiences.',
                 'copyright' => 'Aventra International Agency Ltd',
+            ],
+            'menu' => Menu::defaults(),
+            'footer' => [
+                'links_heading' => 'Quick links',
+                'contact_heading' => 'Get in touch',
+                'links' => [
+                    ['label' => 'Our Services', 'link' => 'services'],
+                    ['label' => 'Safaris', 'link' => 'safaris'],
+                    ['label' => 'Tour Packages', 'link' => 'tours'],
+                    ['label' => 'Study Abroad', 'link' => 'study-abroad'],
+                    ['label' => 'About Us', 'link' => 'about'],
+                    ['label' => 'Contact Us', 'link' => 'contact'],
+                ],
+                'payments_heading' => 'Payment methods',
+                'show_airtel' => true,
+                'show_mtn' => true,
+                'show_cards' => true,
+                'extra_payments' => [],
+                'rights_text' => 'All rights reserved.',
+                'top_label' => 'Back to top',
+            ],
+            'labels' => [
+                'chat' => 'Chat with us',
+                'whatsapp_topbar' => 'WhatsApp us',
+                'whatsapp_button' => 'WhatsApp Us',
+                'trip_tile' => 'Enquire now',
+                'trip_row' => 'Enquire About This Trip',
+                'faq_text' => 'You can also',
+                'faq_link' => 'read our FAQs',
+                'call' => 'Call us',
+                'email' => 'Email us',
+                'website' => 'Website',
+                'follow' => 'Follow us',
+                'flight_from' => 'From',
+                'flight_from_text' => 'Any city',
+                'flight_to' => 'To',
+                'flight_to_text' => 'Anywhere',
+                'flight_button' => 'Get a Flight Quote',
+            ],
+            'form_choices' => FormChoices::defaults(),
+            'form_messages' => [
+                'thanks_title' => 'Thank you',
+                'thanks_text' => "We’ve received your enquiry and our team will review your request and get back to you within 1 hour.\n\nWe look forward to assisting you!",
+                'thanks_button' => 'Done',
+                'enquiry_note' => 'Give a phone number or an email address (at least one) so Aventra can reply. Do not send sensitive identity documents in this form.',
+                'application_note' => 'Your application goes directly to Aventra for review. Do not send passport scans or other identity documents in this form.',
+                'seasonal_note' => 'Your enquiry goes directly to Aventra for review.',
+            ],
+            'analytics' => [
+                'measurement_id' => 'G-Y7WSC31D1D',
             ],
             'theme' => [...Theme::DEFAULTS, ...TextStyles::defaults()],
             'airlines' => [
@@ -287,22 +405,29 @@ class SiteSettings extends PageBlueprint
             'enquiry_forms' => [
                 'flight_title' => 'Air Ticket Enquiry',
                 'flight_intro' => 'Tell us where and when you would like to fly. We will check routes and fares and get back to you.',
+                'flight_button' => 'Send Flight Enquiry',
                 'visa_title' => 'Visa Enquiry',
                 'visa_intro' => 'Share your destination and travel plans. Aventra provides advisory and documentation support; visa decisions rest with the embassy.',
+                'visa_button' => 'Send Visa Enquiry',
                 'study_title' => 'Study Abroad Enquiry',
                 'study_intro' => 'Tell us where and what you would like to study and we will guide you through admissions and scholarships.',
+                'study_button' => 'Send Study Enquiry',
                 'trip_title' => 'Check Availability & Get a Quote',
                 'trip_intro' => 'Share your dates and group size. We will check options and send a quotation; this form does not book or reserve travel.',
+                'trip_button' => 'Send Trip Enquiry',
                 'hotel_title' => 'Hotel Enquiry',
                 'hotel_intro' => 'Tell us where and when you need to stay. Rates and availability are confirmed individually.',
+                'hotel_button' => 'Send Hotel Enquiry',
                 'transfer_title' => 'Airport Transfer Enquiry',
                 'transfer_intro' => 'Arrange airport pick-ups, drop-offs and airport-to-hotel transport. Vehicles and prices are confirmed on enquiry.',
+                'transfer_button' => 'Send Transfer Enquiry',
                 'general_title' => 'Send an Enquiry',
                 'general_intro' => 'Tell us what you would like to explore and Aventra will help you understand the next practical step.',
+                'general_button' => 'Send Enquiry',
             ],
             'enquiry_emails' => [
                 'notify_emails' => 'info@aventraug.com',
-                'reply_signature' => "Kind regards,\nAventra International Agency\n+256 786 306 670 · info@aventraug.com\nwww.aventraug.com",
+                'reply_signature' => "Kind regards,\nAventra International Agency\n+256 732 971247 · info@aventraug.com\nwww.aventraug.com",
             ],
         ];
     }

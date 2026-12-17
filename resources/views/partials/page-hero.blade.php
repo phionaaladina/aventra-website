@@ -4,7 +4,7 @@
     @if (filled($hero['video'] ?? null))
         <x-bg-video class="page-hero-img" :src="$hero['video']" :poster="$hero['image']" :media="$hero" media-key="image" legacy-position="position" eager />
     @else
-        <img class="page-hero-img" loading="eager" alt="{{ $hero['alt'] }}" src="{{ asset($hero['image']) }}"{{ \App\Cms\Media::style($hero, 'image', 'position') }}>
+        <img class="page-hero-img" loading="eager" fetchpriority="high" alt="{{ $hero['alt'] }}" {{ \App\Cms\WebPhoto::attributes($hero['image'], 'full') }}{{ \App\Cms\Media::style($hero, 'image', 'position') }}>
     @endif
     {{-- The photo shows in full (no wash or panel); the title has a thin, sharp edge that makes it look raised --}}
     <div class="wrap page-hero-content">

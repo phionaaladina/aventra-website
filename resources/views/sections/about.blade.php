@@ -8,7 +8,7 @@
     <div class="wrap">
         <div class="grid lg:grid-cols-2 gap-10 items-center">
             <div class="image-frame h-[340px] lg:h-[510px]">
-                <img class="object-[center_25%]" loading="eager" alt="{{ $about['alt'] }}" src="{{ asset($about['image']) }}"{{ \App\Cms\Media::style($about, 'image') }}>
+                <img class="object-[center_25%]" loading="eager" alt="{{ $about['alt'] }}" {{ \App\Cms\WebPhoto::attributes($about['image']) }}{{ \App\Cms\Media::style($about, 'image') }}>
             </div>
             <div>
                 @if (filled($about['eyebrow'] ?? null))
@@ -28,7 +28,7 @@
 {{-- Welcome note: text sits on the open sky of the photo on wide screens; on phones the photo sits above the text --}}
 @if ($page->shows('welcome'))
 <section class="welcome-hero" aria-labelledby="welcome-heading">
-    <img class="welcome-hero-img" loading="lazy" alt="" src="{{ asset($welcome['image']) }}"{{ \App\Cms\Media::style($welcome, 'image') }}>
+    <img class="welcome-hero-img" loading="lazy" alt="" {{ \App\Cms\WebPhoto::attributes($welcome['image'], 'full') }}{{ \App\Cms\Media::style($welcome, 'image') }}>
     <div class="wrap welcome-hero-content">
         <div class="welcome-hero-text">
             @if (filled($welcome['eyebrow'] ?? null))

@@ -3,7 +3,7 @@
     {{-- No still photo while the videos load (the teal background shows instead). The fallback photo only appears for
          visitors who have turned off motion or are saving data (app.js) --}}
     @php($everySlideHasVideo = collect($page->items('hero', 'slides'))->every(fn (array $slide): bool => filled($slide['video'] ?? null)))
-    <img @class(['home-hero-video home-hero-still object-cover', 'is-shown' => blank($hero['video']) && ! $everySlideHasVideo]) loading="lazy" alt="" src="{{ asset($hero['poster']) }}"{{ \App\Cms\Media::style($hero, 'poster') }} data-hero-still>
+    <img @class(['home-hero-video home-hero-still object-cover', 'is-shown' => blank($hero['video']) && ! $everySlideHasVideo]) loading="lazy" alt="" {{ \App\Cms\WebPhoto::attributes($hero['poster'], 'full') }}{{ \App\Cms\Media::style($hero, 'poster') }} data-hero-still>
     @if (filled($hero['video']) && ! $everySlideHasVideo)
         <x-bg-video class="home-hero-video" :src="$hero['video']" :media="$hero" eager data-hero-video />
     @endif
@@ -44,7 +44,7 @@
             @foreach ($page->items('hero', 'slides') as $slide)
                 @if (filled($slide['image'] ?? null))
                     <figure class="hero-photo" data-slide-photo="{{ $loop->index }}" aria-hidden="true">
-                        <img loading="lazy" alt="{{ $slide['alt'] ?? '' }}" src="{{ asset($slide['image']) }}"{{ \App\Cms\Media::style($slide, 'image') }}>
+                        <img loading="lazy" alt="{{ $slide['alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($slide['image']) }}{{ \App\Cms\Media::style($slide, 'image') }}>
                     </figure>
                 @endif
             @endforeach

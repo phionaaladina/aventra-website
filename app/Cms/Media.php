@@ -105,7 +105,7 @@ class Media
 
     /**
      * The <source> tags for a video: a smaller phone copy first (videos/x.mp4 → videos/x.mobile.mp4) when one
-     * sits beside it, then the video itself. Phones download the small copy, so the video starts sooner.
+     * sits beside it, then a lighter full-size copy (x.web.mp4) or, without one, the video itself.
      */
     public static function videoSources(string $path): HtmlString
     {
@@ -116,7 +116,10 @@ class Media
             $sources .= '<source src="'.e(asset($mobilePath)).'" type="video/mp4" media="(max-width: 767px)">';
         }
 
-        return new HtmlString($sources.'<source src="'.e(asset($path)).'" type="video/mp4">');
+        $lightPath = preg_replace('/\.mp4$/i', '.web.mp4', $path);
+        $mainPath = is_file(public_path($lightPath)) ? $lightPath : $path;
+
+        return new HtmlString($sources.'<source src="'.e(asset($mainPath)).'" type="video/mp4">');
     }
 
     /**

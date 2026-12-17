@@ -8,12 +8,12 @@
             @foreach ($tripItems as $trip)
                 @php($isSafari = ($trip['type'] ?? null) === 'safari')
                 <a @class(['trip-tile enquiry-link', 'is-feature' => $loop->first, 'is-wide' => $loop->iteration === 2]) data-enquiry="trip" data-kind="{{ $isSafari ? 'Wildlife safari' : 'Tour package' }}" data-destination="{{ $trip['name'] }}" data-interest="{{ $isSafari ? 'Safaris' : 'Tour Packages' }}" href="{{ route('contact') }}">
-                    <img class="trip-tile-img" loading="lazy" alt="{{ $trip['alt'] ?? '' }}" src="{{ asset($trip['image']) }}"{{ \App\Cms\Media::style($trip, 'image') }}>
+                    <img class="trip-tile-img" loading="lazy" alt="{{ $trip['alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($trip['image']) }}{{ \App\Cms\Media::style($trip, 'image') }}>
                     <span class="trip-tile-body">
                         <span class="trip-tile-title">{{ $trip['name'] }}</span>
                         <span class="trip-tile-text">{{ $trip['text'] ?? '' }}</span>
                         <span class="trip-tile-cta">
-                            Enquire now
+                            {{ $site->section('labels')['trip_tile'] }}
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </span>
                     </span>

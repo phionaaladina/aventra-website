@@ -225,6 +225,8 @@
     .payment-tile-cards { grid-column: 1 / -1; flex-direction: row; gap: 26px; height: 88px; background: #fff; }
     .payment-tile-cards img[alt="Visa"] { height: 30px; width: auto; }
     .payment-tile-cards img[alt="Mastercard"] { height: 56px; width: auto; }
+    .payment-tile-extra { background: #fff; }
+    .payment-tile-extra img { max-width: 100%; max-height: 80px; width: auto; height: auto; object-fit: contain; }
     .payment-tile-name { font-family: var(--font-body); font-size: 1.15rem; font-weight: 800; line-height: 1; }
     /* Keep "Back to top" clear of the floating WhatsApp button */
     @media (min-width: 640px) { .footer-bottom-inner { padding-right: 96px; } }

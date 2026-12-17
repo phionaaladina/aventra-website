@@ -8,9 +8,9 @@
             @foreach ($page->items('services', 'items') as $service)
                 @php($hasSwap = filled($service['swap_image'] ?? null))
                 <a class="trip-tile" href="{{ \App\Cms\Links::url($service['link'] ?? null) }}" @if ($hasSwap) data-img-swap @endif>
-                    <img class="trip-tile-img" loading="lazy" alt="{{ $service['alt'] ?? '' }}" src="{{ asset($service['image']) }}"{{ \App\Cms\Media::style($service, 'image') }}>
+                    <img class="trip-tile-img" loading="lazy" alt="{{ $service['alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($service['image']) }}{{ \App\Cms\Media::style($service, 'image') }}>
                     @if ($hasSwap)
-                        <img class="trip-tile-img img-swap-alt" loading="lazy" alt="{{ $service['swap_alt'] ?? '' }}" src="{{ asset($service['swap_image']) }}"{{ \App\Cms\Media::style($service, 'swap_image') }}>
+                        <img class="trip-tile-img img-swap-alt" loading="lazy" alt="{{ $service['swap_alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($service['swap_image']) }}{{ \App\Cms\Media::style($service, 'swap_image') }}>
                     @endif
                     <span class="trip-tile-body">
                         <span class="trip-tile-title">{{ $service['title'] }}</span>

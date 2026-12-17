@@ -3,12 +3,12 @@
     $flip puts the photo on the right; $inset adds a round second photo; $frame / $insetFrame place the photos as set in the admin (App\Cms\Media::style); the button opens the trip enquiry pop-up,
     or the page at $href when one is given.
 --}}
-@props(['title', 'text', 'location' => '', 'image', 'frame' => '', 'alt', 'inset' => null, 'insetAlt' => '', 'insetFrame' => '', 'kind' => '', 'interest' => '', 'href' => null, 'button' => 'Enquire About This Trip', 'flip' => false])
+@props(['title', 'text', 'location' => '', 'image', 'frame' => '', 'alt', 'inset' => null, 'insetAlt' => '', 'insetFrame' => '', 'kind' => '', 'interest' => '', 'href' => null, 'button' => null, 'flip' => false])
 <article {{ $attributes->merge(['class' => 'package-row grid md:grid-cols-2 gap-10 lg:gap-16 items-center']) }}>
     <div @class(['spotlight-collage', 'is-mirrored md:order-2' => $flip])>
-        <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $alt }}" src="{{ asset($image) }}"{{ $frame }}>
+        <img class="spotlight-main" loading="lazy" decoding="async" alt="{{ $alt }}" {{ \App\Cms\WebPhoto::attributes($image) }}{{ $frame }}>
         @if ($inset)
-            <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $insetAlt }}" src="{{ asset($inset) }}"{{ $insetFrame }}>
+            <img class="spotlight-inset" loading="lazy" decoding="async" alt="{{ $insetAlt }}" {{ \App\Cms\WebPhoto::attributes($inset, 'small') }}{{ $insetFrame }}>
         @endif
     </div>
     <div @class(['package-text', 'md:order-1' => $flip])>
@@ -23,7 +23,7 @@
         @if ($href)
             <a class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" href="{{ $href }}">{{ $button }}<span class="sr-only">: {{ $title }}</span></a>
         @else
-            <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="trip" data-kind="{{ $kind }}" data-destination="{{ $title }}" data-interest="{{ $interest }}" href="{{ route('contact') }}">{{ $button }}</a>
+            <a class="btn enquiry-link bg-teal leading-[normal] text-white font-normal text-[1rem]" data-enquiry="trip" data-kind="{{ $kind }}" data-destination="{{ $title }}" data-interest="{{ $interest }}" href="{{ route('contact') }}">{{ $button ?? $site->section('labels')['trip_row'] }}</a>
         @endif
     </div>
 </article>

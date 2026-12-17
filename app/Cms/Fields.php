@@ -2,6 +2,7 @@
 
 namespace App\Cms;
 
+use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
@@ -60,6 +61,20 @@ class Fields
             ->image()
             ->imageEditor()
             ->maxSize(5120)
+            // Straight from a phone or camera a photo is far larger than any screen: shrink it before it is sent
+            ->automaticallyResizeImagesMode('contain')
+            ->automaticallyResizeImagesToWidth('2000')
+            ->automaticallyResizeImagesToHeight('2000')
+            ->automaticallyUpscaleImagesWhenResizing(false)
+            ->saveUploadedFileUsing(function (FileUpload $component, TemporaryUploadedFile $file): ?string {
+                $path = $component->saveUploadedFile($file);
+
+                if ($path !== null) {
+                    WebPhoto::make($path);
+                }
+
+                return $path;
+            })
             ->openable();
     }
 
@@ -67,7 +82,7 @@ class Fields
     {
         return FileUpload::make($name)
             ->label($label)
-            ->helperText('MP4 video, up to 20 MB. Keep it short (10–20 seconds) and without sound so the page stays fast.')
+            ->helperText('MP4 video, up to 20 MB. Keep it short (10–20 seconds), without sound and in 720p quality. Under 4 MB is best: bigger videos start slowly on phones. An online video compressor can make a video smaller.')
             ->disk('site')
             ->directory('videos/uploads')
             ->visibility('public')
@@ -212,9 +227,30 @@ class Fields
     {
         return Select::make($name)
             ->label($label)
-            ->options(Links::options())
+            ->helperText('Not in the list? Press + to use another web address.')
+            // An address typed in by hand is not in the list, so it is added to keep it selected
+            ->options(fn (Select $component): array => Links::options() + self::typedAddress($component->getRawState()))
             ->searchable()
-            ->required($required);
+            ->required($required)
+            ->createOptionForm([
+                TextInput::make('address')
+                    ->label('Web address')
+                    ->helperText('Start with https:// for a website, mailto: for an email address or tel: for a phone number.')
+                    ->required()
+                    ->maxLength(255)
+                    ->regex(Links::ADDRESS),
+            ])
+            ->createOptionModalHeading('Go to another web address')
+            ->createOptionAction(fn (Action $action): Action => $action->tooltip('Use another web address'))
+            ->createOptionUsing(fn (array $data): string => $data['address']);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private static function typedAddress(mixed $link): array
+    {
+        return is_string($link) && preg_match(Links::ADDRESS, $link) ? [$link => $link] : [];
     }
 
     public static function icon(string $name = 'icon'): Select

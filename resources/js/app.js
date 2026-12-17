@@ -57,6 +57,11 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // Thin progress bar under the header showing how far down the page you are
+// Very old phones cannot open the light WebP copies (srcset, see App\Cms\WebPhoto): give them the original photo instead
+const useOriginalPhoto = (photo) => photo.removeAttribute('srcset');
+document.addEventListener('error', (event) => event.target.matches?.('img[srcset]') && useOriginalPhoto(event.target), true);
+document.querySelectorAll('img[srcset]').forEach((photo) => photo.complete && photo.currentSrc && !photo.naturalWidth && useOriginalPhoto(photo));
+
 const progress = document.querySelector('.scroll-progress');
 const onProgress = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -794,7 +799,7 @@ function showThanks(form) {
     form.reset();
     status(form, '');
     if (!thanks?.showModal) {
-        status(form, 'We’ve received your enquiry and our team will review your request and get back to you within 1 hour. We look forward to assisting you!');
+        status(form, thanks?.querySelector('#enquiry-thanks-text')?.textContent ?? 'Thank you! We’ve received your enquiry.');
         return;
     }
     thanks.querySelector('[data-thanks-name]').textContent = firstName ? `, ${firstName}` : '';

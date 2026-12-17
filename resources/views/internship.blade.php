@@ -5,12 +5,13 @@
     @php
         $application = $page->section('application');
         $note = $page->section('note');
+        $labels = $page->section('labels');
         $facts = \App\Cms\Internships::facts($programme);
         $paragraphs = preg_split('/\R\s*\R/', trim($programme['text'] ?? ''));
         $isSeasonal = ($programme['form'] ?? 'application') === 'seasonal';
     @endphp
     <section class="page-hero">
-        <img class="page-hero-img" loading="eager" alt="{{ $programme['alt'] ?? '' }}" src="{{ asset($programme['image']) }}"{{ \App\Cms\Media::style($programme, 'image') }}>
+        <img class="page-hero-img" loading="eager" fetchpriority="high" alt="{{ $programme['alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($programme['image'], 'full') }}{{ \App\Cms\Media::style($programme, 'image') }}>
         <div class="wrap page-hero-content">
             <div class="page-hero-panel">
                 <h1 class="display mb-3 text-white font-heading font-semibold text-[2.25rem] md:text-[2.75rem]">{{ $programme['country'] }}</h1>
@@ -31,7 +32,7 @@
             </div>
             @if ($facts !== [])
                 <aside class="programme-facts" aria-labelledby="programme-facts-title">
-                    <h3 id="programme-facts-title" class="programme-facts-title">Programme at a glance</h3>
+                    <h3 id="programme-facts-title" class="programme-facts-title">{{ $labels['facts_title'] }}</h3>
                     <dl>
                         @foreach ($facts as $fact)
                             <div class="programme-fact">
@@ -66,11 +67,11 @@
     @if ($otherProgrammes->isNotEmpty())
         <section class="section-pad">
             <div class="wrap">
-                <x-section-heading eyebrow="More programmes" title="Other paid hospitality internships" :link="route('internships')" link-label="View all programmes"/>
+                <x-section-heading :eyebrow="$labels['others_eyebrow']" :title="$labels['others_title']" :link="route('internships')" :link-label="$labels['others_button']"/>
                 <div class="internship-grid">
                     @foreach ($otherProgrammes as $other)
                         <a class="trip-tile is-destination" href="{{ route('internships.show', $other['slug']) }}">
-                            <img class="trip-tile-img" loading="lazy" alt="{{ $other['alt'] ?? '' }}" src="{{ asset($other['image']) }}"{{ \App\Cms\Media::style($other, 'image') }}>
+                            <img class="trip-tile-img" loading="lazy" alt="{{ $other['alt'] ?? '' }}" {{ \App\Cms\WebPhoto::attributes($other['image']) }}{{ \App\Cms\Media::style($other, 'image') }}>
                             <span class="trip-tile-body">
                                 <span class="trip-tile-title">{{ $other['country'] }}</span>
                                 <span class="trip-tile-text">{{ $other['summary'] ?? '' }}</span>

@@ -19,14 +19,14 @@
         <label class="field-label" for="{{ $prefix }}-email">Email address</label>
         <input id="{{ $prefix }}-email" name="email" type="email" autocomplete="email" class="field" required>
     </div>
-    <x-form.chips class="wide" name="area_of_interest" label="Area of interest" :options="['Hospitality', 'Agriculture', 'Other']" />
+    <x-form.chips class="wide" name="area_of_interest" label="Area of interest" :options="\App\Cms\FormChoices::options('area_of_interest')" />
     <div class="wide">
         <label class="field-label" for="{{ $prefix }}-message">Tell us what opportunity you are looking for</label>
         <textarea id="{{ $prefix }}-message" name="message" rows="4" class="field" required></textarea>
     </div>
     <div class="wide">
         <button class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" type="submit">{{ $application['seasonal_button'] }}</button>
-        <p class="body-copy mt-3 text-[0.9rem]">Your enquiry goes directly to Aventra for review.</p>
+        <p class="body-copy mt-3 text-[0.9rem]">{{ $site->section('form_messages')['seasonal_note'] }}</p>
         <p class="form-status mt-3 text-sm" role="status" aria-live="polite"></p>
     </div>
 </form>

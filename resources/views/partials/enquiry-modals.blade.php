@@ -1,6 +1,7 @@
 @php
     // Opened by any element with data-enquiry="<type>" (see app.js); headings and intros come from Site-wide settings
     $forms = $site->section('enquiry_forms');
+    $messages = $site->section('form_messages');
     $modals = collect(['flight', 'visa', 'study', 'trip', 'hotel', 'transfer', 'general'])
         ->mapWithKeys(fn (string $type) => [$type => [$forms["{$type}_title"], $forms["{$type}_intro"]]]);
 @endphp
@@ -28,8 +29,8 @@
         <span class="enquiry-thanks-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </span>
-        <h2 id="enquiry-thanks-title" class="display text-ink font-heading heading-size-[1.5rem]">Thank you<span data-thanks-name></span>!</h2>
-        <p id="enquiry-thanks-text" class="body-copy text-body">We’ve received your enquiry and our team will review your request and get back to you within 1 hour.<br><br>We look forward to assisting you!</p>
-        <button type="button" class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" data-close>Done</button>
+        <h2 id="enquiry-thanks-title" class="display text-ink font-heading heading-size-[1.5rem]">{{ $messages['thanks_title'] }}<span data-thanks-name></span>!</h2>
+        <p id="enquiry-thanks-text" class="body-copy text-body">{!! nl2br(e($messages['thanks_text'])) !!}</p>
+        <button type="button" class="btn bg-teal leading-[normal] text-white font-normal text-[1rem]" data-close>{{ $messages['thanks_button'] }}</button>
     </div>
 </dialog>

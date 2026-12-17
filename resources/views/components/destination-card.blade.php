@@ -4,7 +4,7 @@
 {{-- With a place (subtitle) the heading reads on one line as "place, country", e.g. "Masai Mara, Kenya"; a place that already names the country is used as it is --}}
 @php($heading = blank($subtitle) ? $name : (str_contains($subtitle, $name) ? rtrim(trim($subtitle), '.') : rtrim(trim($subtitle), '.').', '.$name))
 <a {{ $attributes->merge(['class' => 'trip-tile is-destination enquiry-link']) }} data-enquiry="trip" data-kind="{{ $kind }}" data-destination="{{ $heading }}" data-interest="{{ $interest }}" href="{{ route('contact') }}">
-    <img class="trip-tile-img" loading="lazy" alt="{{ $alt }}" src="{{ asset($image) }}"{{ $frame }}>
+    <img class="trip-tile-img" loading="lazy" alt="{{ $alt }}" {{ \App\Cms\WebPhoto::attributes($image) }}{{ $frame }}>
     <span class="trip-tile-body">
         <span class="trip-tile-title">{{ $heading }}</span>
         @if (filled($text))

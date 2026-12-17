@@ -86,6 +86,13 @@ class InternshipsPage extends PageBlueprint
             $this->section('note', '5. Small print', 'The note at the bottom of the overview and programme pages.', [
                 Fields::paragraph('text', 'Small print', rows: 2),
             ]),
+            $this->section('labels', '6. Small headings and buttons', 'The short headings and button words around the programmes.', [
+                Fields::text('programme_button', 'Button on each programme', required: true),
+                Fields::text('facts_title', 'Heading above the key facts', required: true),
+                Fields::text('others_eyebrow', 'Small line above the other programmes'),
+                Fields::text('others_title', 'Heading above the other programmes', required: true),
+                Fields::text('others_button', 'Link to all programmes', required: true),
+            ]),
         ];
     }
 
@@ -161,6 +168,13 @@ class InternshipsPage extends PageBlueprint
             ],
             'note' => [
                 'text' => 'Placements, contract terms and requirements are confirmed for each actual opening. Placement and visa outcomes are not guaranteed.',
+            ],
+            'labels' => [
+                'programme_button' => 'View Programme',
+                'facts_title' => 'Programme at a glance',
+                'others_eyebrow' => 'More programmes',
+                'others_title' => 'Other paid hospitality internships',
+                'others_button' => 'View all programmes',
             ],
         ];
     }

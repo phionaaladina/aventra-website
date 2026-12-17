@@ -13,7 +13,7 @@
                     :title="$programme['country']" :text="$programme['summary'] ?? ''"
                     :image="$programme['image']" :frame="\App\Cms\Media::style($programme, 'image')" :alt="$programme['alt'] ?? ''"
                     :inset="filled($programme['inset'] ?? null) ? $programme['inset'] : null" :inset-alt="$programme['inset_alt'] ?? ''" :inset-frame="\App\Cms\Media::style($programme, 'inset')"
-                    :href="route('internships.show', $programme['slug'])" button="View Programme" :flip="$loop->even" />
+                    :href="route('internships.show', $programme['slug'])" :button="$page->section('labels')['programme_button']" :flip="$loop->even" />
             @endforeach
             @if (filled($note['text'] ?? null))
                 <p class="body-copy mt-8 text-[0.88rem]">{{ $note['text'] }}</p>
